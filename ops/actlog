@@ -1,0 +1,4 @@
+#!/bin/bash
+# Append one line to the activity log: actlog "what I did" "result or next step". Append only.
+printf '%s | %s | %s\n' "$(TZ=America/New_York date '+%Y-%m-%d %H:%M') Eastern" "$1" "$2" >> /var/lib/vic/activity.log
+chmod 644 /var/lib/vic/activity.log 2>/dev/null; true

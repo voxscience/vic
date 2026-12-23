@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Vic or its results, please cite it as below."
+title: "Vic: an independent search for transiting planets in public TESS light curves"
+version: 3.0.0rc1
+date-released: 2026-12-14
+authors:
+  - family-names: Carter
+    given-names: R
+    affiliation: "Independent researcher"
+keywords:
+  - TESS
+  - exoplanets
+  - transit search
+  - injection-recovery
+abstract: >-
+  GPU box-least-squares search of TESS SPOC 2-minute and TESS-SPOC full-frame-image light curves, with
+  measured completeness (injected planets) and false-alarm rate (inverted and sector-scrambled light curves),
+  pixel-level and statistical vetting, and full provenance. Built with assistance from Claude (Anthropic);
+  the author is responsible for all methods and results.

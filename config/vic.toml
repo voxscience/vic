@@ -1,0 +1,87 @@
+# Vic settings. Every change here is a method change: record it in docs/decisions/ with its evidence
+# and the gate results (tools/gate.py) before it goes live. The settings hash is stored with every run.
+
+[search]
+bin_min = 10.0            # minutes; switch [phase2].unbinned replaces this when accepted
+detrend_window_d = 1.0
+pmin_d = 0.5
+pmax_d = 100.0
+oversample = 2
+max_signals = 5
+snr_threshold = 7.3       # search continues while a peak exceeds this
+sde_threshold = 8.0
+single_snr = 15.0
+
+[candidate]               # thresholds for the CANDIDATE verdict; Phase 1 measures their false-alarm rate
+snr = 9.0
+sde = 10.0
+min_transits = 3
+
+[truth_meter]             # Phase 1, improvements 1 and 2 (council report)
+enabled = false           # v3: copies are searched by the truth campaign worker, not inside the hunt (decision 0011)
+inject_fraction = 0.03    # share of stars that also get an injected-planet copy
+invert_fraction = 0.03    # share that also get an inverted copy (false-alarm measurement)
+scramble_fraction = 0.03  # share that also get a sector-scrambled copy (false-alarm measurement)
+rp_min_re = 0.7
+rp_max_re = 4.0
+p_min_d = 1.0
+p_max_d = 100.0
+seed = 20261213
+
+[truth_leo]               # v3 measurement (decision 0011), used by the truth campaign and the gate
+p_min_d = 1.0             # period uniform in [p_min_d, min(p_max_d, span / 2)]
+p_max_d = 100.0
+rp_min_re = 0.5           # log-uniform
+rp_max_re = 16.0
+min_transits = 3          # redraw until this many transits are at least half covered by data
+max_redraws = 200
+
+[glitch_veto]             # Phase 1, improvement 3 (decision 0005). Glitch fraction is always measured and stored;
+enabled = false           # rejection stays off: no injected single events yet to show planets are not lost
+min_fraction = 0.5        # reject when this share of a signal's transits falls in flagged instrument windows
+
+[publish]
+license = "CC-BY-4.0"     # licence written into packages (FITS LICENSE keyword, ECSV metadata)
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+
+[phase1]                  # decisions 0012-0015; each switch stays false until its trial gate passes
+transit_safe_filter = true    # 0012: the glitch clip keeps dips of at least safe_run_min minutes
+pink_sde_gate = true          # 0013, rule C: duration/period <= pink_fill, and red-noise SNR > pink_snr with SDE >= pink_sde, or red-noise SNR > pink_alone
+pink_snr_gate = false         # 0013: CANDIDATE and continuation by red-noise SNR instead of SNR and SDE
+fpp_tier_only = false         # 0015: TRICERATOPS decides SILVER/GOLD only, not the package or VETTED
+safe_run_min = 30.0
+pink_snr = 10.5                 # was 9.0 until batch 4 (decision 0013)
+pink_sde = 8.0
+pink_alone = 30.0
+pink_fill = 0.15                # longest duration as a share of the period
+
+[phase2]                  # each switch stays false until tools/gate.py shows a gain at fixed false-alarm rate
+unbinned = false
+transit_template = false
+detrend_biweight_adaptive = false   # wotan biweight, window 3 x longest possible transit per star (decision 0006)
+gaia_dr4_radii = false
+
+[phase3]                  # search changes (decisions 0018-0024); each stays false until its own trial gate passes
+wide_duration = false         # 0018: box durations 0.5-2.0 x the central transit (now 0.3-1.6)
+sturges_detrend = false       # 0019: subtract a median trend in Sturges bins from the BLS spectrum, pick the peak from the result
+pmax_stretch = false          # 0020: signals beyond half the longest continuous stretch (at most pmax_cap_d) go to the LONG track
+alias_check = false           # 0021: test P/2, 2P and 3P after each detection
+masked_redetrend = false      # 0022: detrend again with the transits masked before vetting
+quality_17087 = false         # 0023: drop only cadences with a bit of 17087 set (now: any bit)
+native_vet = false            # 0024: vet on unbinned data
+cadence_count = true          # 0032: count the points of a transit by the real cadence; 30-min sectors never reached the 10-min count
+duration_cut = true           # 0038: the review rejects dips longer than 30% of the orbit
+review_redetrend = false      # 0033: review and verification take the trend again without the transits
+pmax_cap_d = 40.0
+alias_gain = 1.05             # an alias replaces the period when its delta chi2 is this much larger
+
+[phase4]
+exominer_score = false
+
+[phase5]
+dr4_binary = true             # 0028: review rejects a signal whose star has a Gaia DR4 velocity orbit of a star at P or 2P
+dr4_radius = false            # 0029: review uses the Gaia DR4 star size (else the old order: TIC, Gaia DR3, 1 Rsun)
+duotransit = false            # 0030: two matching dips without a third become a DUO signal, a track of its own
+tglc_faint = false            # 0031: stars fainter than Tmag 13.5 from TGLC light curves, a track of its own
+duo_snr = 8.0                 # each dip
+duo_window_d = 3.0            # running median of this track

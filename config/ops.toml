@@ -1,0 +1,90 @@
+# Operations settings (not scientific: not part of settings_hash).
+
+[supervisor]
+tick_s = 5
+probe_s = 60
+stop_grace_s = 90          # SIGTERM -> SIGKILL
+
+[workers]                  # which services this installation runs
+hunt = true
+truth = true
+web = true
+review = true              # second-pass review of new candidates, every review_min
+deep = true                # deep checks (TRICERATOPS, difference images) and outbox packages
+refresh = true             # target queue: weekly, or when MAST releases a new sector
+backup = true              # nightly
+daily = true               # manifest chain + truth report
+feed = true                # refills the star queue before it runs dry (decision 0035)
+
+[schedule]
+review_min = 20
+deep_min = 60
+new_sector_h = 6
+refresh_days = 7
+daily_h = 24
+backup_hour_utc = 7
+
+[heartbeat]                # seconds without progress before a worker is restarted (network breaker closed)
+hunt = 900
+truth = 1800
+web = 120
+review = 1800
+deep = 5400                # one TRICERATOPS star can take 30 min
+refresh = 10800
+backup = 1800
+daily = 3600
+sector_check = 900
+feed = 7200
+
+[deep]
+workers = 3               # leads checked at a time, each in its own process (decision 0045); 1 = serial
+tri_slots = 2             # TRICERATOPS runs at a time across those processes (decision 0057); the rest wait for a slot
+tri_need_gb = 10          # and a run starts only when this much memory is available (waits up to 30 min); peak measured 9.9 GB
+
+[floors]
+disk_gib = 15
+ram_gib = 6                # capped at 15% of total memory
+stars_per_hour = 300       # hunt throughput floor, averaged over the last hour
+queue_min = 500            # QUEUED targets below this: refresh the queue
+queue_hours = 24           # less work than this queued: run the feeder
+error_rate = 0.05          # share of stars failing with one exception class in the last hour
+
+[crash_loop]
+restarts = 3
+window_min = 15
+
+[backup]
+dir = "/var/lib/vic/backup"
+keep = 7
+
+[web]
+host = "0.0.0.0"
+port = 8787
+scoreboard_dir = "/var/lib/vic/scoreboard"   # dashboard goals and history (read only)
+
+[hunt]
+leo_procs = 4              # CPU processes for shadow LEO metrics; TCEs beyond 400 waiting are skipped
+prep_procs = 0             # P1: processes that parse and detrend light curves off the hunt's main thread (0 = in the download threads, as v3)
+lanes = 2                  # decision 0044: hunt processes sharing the GPU (1 = v3); measured 4,500 -> 7,450 stars/h at 2, no gain at 3
+download_workers = 4       # threads that fetch one star's files each (then hand them to prep_procs)
+
+[feeder]
+refill_hours = 72          # work to have queued after a refill
+min_stars_per_hour = 4000  # assumed speed while the hunt is idle or slow
+feed_h = 24                # rank the whole queue again this often
+rules_since = "2026-12-16T17:21"   # UTC time the last change of the search rules went live: stars last searched before it compete again,
+rules_gain = 0.16          # with this share of their score (0032: 64 planets instead of 55)
+rules_slow_only = true     # only stars with 30-minute data, the only ones that change affects
+
+[shadow]                   # measured and stored, never used for a verdict
+ffi_diff_per_run = 20      # signals per deep run that get full-frame difference images (decision 0016); 0 = off
+
+[truth_campaign]
+injections = 60000
+scrambles = 100000
+inject_per_star = 20
+scramble_per_star = 34
+invert_per_star = 1
+duty = 0.3                 # GPU share while the hunt is running; 1.0 when it is not
+leo = true                 # shadow LEO metrics for campaign TCEs
+leo_procs = 3

@@ -1,0 +1,14 @@
+.venv/
+.venv-tri/
+state/
+candidates/
+cache/
+__pycache__/
+*.pyc
+status.html
+submission_*/
+/*.csv
+.uv-python/
+.uv-cache/
+outbox/
+!/candidates/
