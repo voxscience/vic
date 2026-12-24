@@ -342,6 +342,14 @@ def package(tic, sid, sig, fit, reasons, d, verdict_row):
                   "err_ppm": d["sig"][near] * 1e6, "sector": d["sector"][near]}).to_csv(folder / "in_transit_data.csv", index=False)
     (folder / "data_sources.txt").write_text("\n".join(f["urls"]))
     (folder / "fit.json").write_text(json.dumps(f, indent=1, default=float))
+    (folder / "REPORT.md").write_text(render_report(tic, sid, fit, reasons, verdict_row), encoding="utf-8")
+    return str(folder)
+
+
+def render_report(tic, sid, fit, reasons, verdict_row):
+    """REPORT.md text from the stored review fit, reasons and signal row only (no light curve), so stored packages can be re-rendered
+    when the report format changes (trust test B3: tools/rebuild_reports.py)."""
+    f = fit
     v = verdict_row
     blends = "\n".join(f"| {b['source_id']} | {b['sep_arcsec']} | {b['dG']} | {b['needed_depth']} |" for b in f["gaia_blends"]) or "| none | | | |"
     sec = "\n".join(f"| {s} | {dep*1e6:.0f} | {err*1e6:.0f} |" for s, dep, err in f["sector_depths"])
@@ -404,8 +412,7 @@ high-resolution imaging, reconnaissance spectroscopy, and a mass measurement or 
 ## Files
 transit.png, sector_depths.png, exofop_candidate_fields.csv, in_transit_data.csv, fit.json, data_sources.txt
 """
-    (folder / "REPORT.md").write_text(md, encoding="utf-8")
-    return str(folder)
+    return md
 
 def recheck_pending(c, pool, known, run_id=None, beat=lambda *a, **k: None, stopping=lambda: False, limit=25):
     """Decision 0050: reviews completed while Gaia did not answer are reviewed again once it does. Same status, reasons and star

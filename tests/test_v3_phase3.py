@@ -71,3 +71,46 @@ def test_redetrend_removes_shoulders():
     d = A.prepare(star(P=3.0, D=8 / 24, depth=1e-3, noise=3e-3), ROW); n = prep.redetrend(d, 3.0, 2.0, 8 / 24); ph = np.abs((((d["t"] - 2.0) / 3.0 + 0.5) % 1 - 0.5) * 3.0) * 24
     side, far = (ph > 4.5) & (ph < 9), ph > 20; lift = lambda x: x["r"][side].mean() - x["r"][far].mean()
     assert lift(d) > 1.5e-4 and lift(n) < 0.4 * lift(d)
+
+def test_leo_fa_gate_rule(monkeypatch):
+    """Decision 0071: with leo_fa_gate on, SDE no longer decides; the LEO false-alarm tests do."""
+    monkeypatch.setitem(config.SWITCHES, "pink_sde_gate", True); monkeypatch.setitem(config.SWITCHES, "leo_fa_gate", True)
+    monkeypatch.setitem(config.SWITCHES, "leo_fa_gate_0085", False)      # this test is the 0071 rule; trial gates may switch 0085 on
+    assert A.strong_enough(12, 12, 3.0, 0.02, fa_ok=lambda: True) and not A.strong_enough(12, 12, 20.0, 0.02, fa_ok=lambda: False)
+    assert A.strong_enough(12, 35, 3.0, 0.02, fa_ok=lambda: False) and not A.strong_enough(12, 12, 20.0, 0.2, fa_ok=lambda: True)
+
+def test_leo_fa_gate_0085_rule(monkeypatch):
+    """Decision 0085: red-noise SNR > 20 alone, or > 8 with no LEO false-alarm test failing except FA:chases."""
+    monkeypatch.setitem(config.SWITCHES, "pink_sde_gate", True); monkeypatch.setitem(config.SWITCHES, "leo_fa_gate_0085", True)
+    ok = lambda ignore=(): True; bad = lambda ignore=(): False; chases_only = lambda ignore=(): "FA:chases" in ignore
+    assert A.strong_enough(9, 8.5, 0, 0.02, fa_ok=ok) and not A.strong_enough(9, 8.5, 0, 0.02, fa_ok=bad)
+    assert A.strong_enough(9, 8.5, 0, 0.02, fa_ok=chases_only) and A.strong_enough(9, 20.5, 0, 0.02, fa_ok=bad)
+    assert not A.strong_enough(9, 7.9, 0, 0.02, fa_ok=ok) and not A.strong_enough(30, 30, 0, 0.2, fa_ok=ok)
+
+def test_biweight_search_only_vets_production_lc(monkeypatch):
+    """Decision 0078: with biweight + biweight_search_only, the search sees the biweight light curve and vet the 1-day median one."""
+    monkeypatch.setitem(config.SWITCHES, "detrend_biweight_adaptive", True); monkeypatch.setitem(config.SWITCHES, "biweight_search_only", True)
+    d = A.prepare(star(P=3.0, depth=3e-3), ROW)
+    assert "vetlc" in d and len(d["vetlc"]["t"]) == len(d["t"]) and not np.allclose(d["vetlc"]["r"], d["r"])
+    seen = []
+    import vic.analyze as AN
+    real = AN.vet
+    monkeypatch.setattr(AN, "vet", lambda lc, *a, **k: (seen.append(lc), real(lc, *a, **k))[1])
+    r, s, _ = A.analyze(1, d, {}, ROW, [])
+    assert s and seen
+    assert all("vetlc" not in x for x in seen) and np.array_equal(seen[0]["r"], d["vetlc"]["r"])
+    m = __import__("vic.vet", fromlist=["mask"]).mask(d, 3.0, 2.0, 0.1)
+    assert len(m["vetlc"]["t"]) == len(m["t"]) < len(d["t"])
+
+def test_leo_variable_star_replaces_v1_flag(monkeypatch):
+    """Decision 0067: with leo_variable_star on, the variable-star flag comes from LEO's sinusoidal test only."""
+    monkeypatch.setitem(config.SWITCHES, "leo_variable_star", True)
+    import vic.analyze as AN
+    real = AN.vet
+    monkeypatch.setattr(AN, "vet", lambda *a, **k: dict(real(*a, **k), flags=["variable-star"]))
+    monkeypatch.setattr(AN, "_leo_why", lambda *a, **k: [])                     # LEO ran, sinusoidal did not fire
+    d = A.prepare(star(P=3.0, depth=3e-3), ROW); r, s, _ = A.analyze(1, d, {}, ROW, [])
+    assert s and all("variable-star" not in (x.get("flags") or "") for x in s)
+    monkeypatch.setattr(AN, "_leo_why", lambda *a, **k: ["FA:sinusoidal"])
+    r, s, _ = A.analyze(1, d, {}, ROW, [])
+    assert s and "variable-star" in (s[0].get("flags") or "")

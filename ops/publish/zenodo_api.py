@@ -38,7 +38,7 @@ def save(L):
     tmp = LEDGER.with_suffix(".tmp"); json.dump(L, open(tmp, "w"), indent=1); os.replace(tmp, LEDGER)
 
 def gold_tics():   # the scoreboard's GOLD list (newest fully measured package per planet, decision 0046) is the authority
-    return set(json.load(open("~/scoreboard/latest.json"))["live"].get("gold_list") or [])
+    return set(json.load(open("/var/lib/vic/scoreboard/latest.json"))["live"].get("gold_list") or [])
 
 def draft(folder):
     folder = pathlib.Path(folder); meta = json.load(open(folder / "zenodo_metadata.json")); meta = meta.get("metadata", meta)

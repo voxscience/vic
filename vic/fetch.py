@@ -3,7 +3,7 @@
 For each star: every SPOC 2-minute light curve, plus TESS-SPOC full-frame-image light
 curves for sectors with no 2-minute data (this lengthens the baseline beyond what the
 official per-star searches combined)."""
-import io, time, warnings, numpy as np, requests
+import os, io, time, warnings, numpy as np, requests
 from astropy.io import fits
 from concurrent.futures import ThreadPoolExecutor
 
@@ -106,7 +106,7 @@ def _get(uri, strict=False):
         try:
             r = _session.get(url, timeout=(10, 120))      # some archive addresses never answer: without the 10 s a connection hung for 130 s
             if r.status_code == 200 and r.content[:6] == b"SIMPLE":
-                if box is not None: _cache_write(box, r.content)
+                if box is not None and not os.environ.get("VIC_FILE_CACHE_RO"): _cache_write(box, r.content)   # RO: trials read, never fill
                 return r.content
             if r.status_code == 404:
                 if box is not None: _cache_write(box, b"")

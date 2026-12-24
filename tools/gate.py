@@ -19,7 +19,7 @@ Checks:
 Writes state/gate/<utc>-<commit>.json and docs/gate/<utc>-<commit>.md (commit the report)."""
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parents[1]))
 from vic.config import ROOT as DATA
-import sys, json, os, subprocess, pathlib, time, math
+import sys, json, os, subprocess, pathlib, time, math, sqlite3
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -28,7 +28,8 @@ from vic.db import connect
 from vic.fetch import plan, download_star
 from vic.analyze import prepare, analyze, stellar
 from vic.known import load as load_known
-from vic import truth, numbers, campaign
+from vic import truth, numbers, campaign, loss_cause
+from vic.config import CAND_SNR, CAND_SDE
 from vic.known import alias
 from vic.ops.store import NetworkError
 from vic.config import settings_hash, TRIAL_SWITCHES
@@ -119,11 +120,13 @@ def five_numbers(run, c, tag):
             if not r: continue
             row = dict(zip(campaign.COLS, r)); lc = get_star(tic, row, pool)
             if lc is None: continue
-            rx, sigs, _ = analyze(tic, prepare(lc, row), lc["meta"], row, []); n_search += 1; t_search += rx["seconds"]
+            dp = prepare(lc, row); rx, sigs, _ = analyze(tic, dp, lc["meta"], row, []); n_search += 1; t_search += rx["seconds"]
             for b in objs.get(tic, []):
                 hit = [x for x in sigs if x["kind"] == "periodic" and alias(x["period"], b["P"]) == ""]
                 found += bool(hit); ok = bool(hit) and hit[0]["verdict"] == "CANDIDATE"; kept += ok
-                if not ok: lost.append(dict(obj=b["obj"], why=("LONG track" if hit and hit[0]["verdict"] == "LONG" else hit[0]["flags"] or "below candidate SNR/SDE") if hit else "not found"))
+                if not ok:   # trust test A1: a specific cause with its numbers for every loss (vic/loss_cause.py)
+                    lc_ = loss_cause.cause(dp, sigs, b["P"], CAND_SNR, CAND_SDE, rx)
+                    lost.append(dict(obj=b["obj"], tic=tic, P=b["P"], why=lc_["cause"], detail={k: v for k, v in lc_.items() if k != "cause"}))
             if tic in first:
                 todo = [(m, k) for m, n in COPIES.items() for k in range(n)]
                 jobs = ((lambda x=x: next(campaign.copies(lc, row, known.get(tic, []), [x]))) for x in todo)
@@ -151,6 +154,16 @@ def evidence(tag, base):
              for k, v in ref.items() if now_.get(k, {}).get("tier") != v["tier"]]
     return dict(counts={t: sum(x["tier"] == t for x in now_.values()) for t in ("GOLD", "SILVER", "BRONZE")}, members=now_, changed=moved)
 
+def leaks(db, tol=0.01):
+    """Null-copy CANDIDATEs at a catalogued period of their own host (ratio 1, 1/2 or 2 within tol). Decision 0095."""
+    if not db or not _p.Path(db).exists(): return 0
+    kn = load_known(); n = 0
+    s = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    for tic, P in s.execute("SELECT tic, period FROM tces WHERE verdict='CANDIDATE' AND source IN ('scramble','invert')"):
+        if P and any(k.get("period") and any(abs(P / (float(k["period"]) * m) - 1) < tol for m in (1, 0.5, 2)) for k in kn.get(tic, [])):
+            n += 1
+    return n
+
 def compare_v3(now_, base):
     if base is None: return {}, True
     b = base["five"]; ch = {}
@@ -158,7 +171,12 @@ def compare_v3(now_, base):
     (k, n), (k0, n0) = tot(now_), tot(b); p0 = k0 / max(n0, 1); sd = math.sqrt(max(p0 * (1 - p0) * (1 / max(n, 1) + 1 / max(n0, 1)), 1e-9))
     ch["completeness_snr_9_up"] = dict(now=round(k / max(n, 1), 3), baseline=round(p0, 3), ok=k / max(n, 1) >= p0 - 2 * sd)
     fa = lambda x: sum(r["candidates"] for m in ("scramble", "invert") for r in x[m]["bins"])
-    ch["escapes"] = dict(now=fa(now_), baseline=fa(b), ok=fa(now_) <= fa(b) + 2 * math.sqrt(max(fa(b), 1)))
+    # decision 0095 (L36): a CANDIDATE in a null copy at the period of the host's own catalogued object is that object's real
+    # signal surviving the catalogue-ephemeris mask (ephemeris drift), not a false alarm of the search. Counted and reported as a
+    # leak, excluded from the escape count on both sides of the comparison.
+    lk_now, lk_base = leaks(now_.get("_db")), (leaks(GATE / f"{base['utc']}.db") if base.get("utc") else 0)
+    ch["escapes"] = dict(now=fa(now_) - lk_now, baseline=fa(b) - lk_base, leaks_now=lk_now, leaks_baseline=lk_base,
+                         ok=fa(now_) - lk_now <= fa(b) - lk_base + 2 * math.sqrt(max(fa(b) - lk_base, 1)))
     for x in ("found", "kept"): ch[f"known_{x}"] = dict(now=now_["known"][x], baseline=b["known"][x], ok=now_["known"][x] >= b["known"][x] - 4)
     return ch, all(v["ok"] for v in ch.values())
 
@@ -195,7 +213,7 @@ def main():
         base = json.load(open(bpath)) if bpath.exists() else None
         checks, cmp_ok = compare(tr, base)
         b3path = GATE / "baseline_v3.json"; b3 = json.load(open(b3path)) if b3path.exists() else None
-        five = five_numbers(run, c, tag); tiers = evidence(tag, b3); ch3, ok3 = compare_v3(five, b3)
+        five = five_numbers(run, c, tag); five["_db"] = str(GATE / f"{tag}.db"); tiers = evidence(tag, b3); ch3, ok3 = compare_v3(five, b3)
         checks.update(ch3); ok = t_ok and rv["ok"] and cmp_ok and ok3; minutes = (time.time() - t0) / 60
         out = dict(utc=tag, commit=commit, branch=branch, settings_hash=settings_hash(), run_id=run.id,
                    trial_switches=TRIAL_SWITCHES,

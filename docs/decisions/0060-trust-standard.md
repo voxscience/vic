@@ -37,3 +37,30 @@ unmeasured check. It does not mean finding every planet that exists; completenes
 
 The freeze lifts in stages: A complete -> hunt resumes; B complete -> review, deep and grades resume; C complete for a
 candidate -> that candidate may be published.
+
+## Amendment 2026-12-23 (decision 0069)
+Rate pass marks (A4, A5, B2) are judged by 95% bounds: PASS, FAIL or UNRESOLVED. B2's zero-count target is restated as a top-tier false-positive rate with 95% upper bound <= 5% from at least 59 TFOP false positives. See 0069.
+
+## Provenance (added 2026-12-24; the original record gave none, which broke the rule that every threshold states its source)
+| Test | Where it came from | Threshold source |
+|---|---|---|
+| A1, A2, A3 | Failures found in the project's own benchmark on 2026-12-22: losses recorded only as "below SNR/SDE"; planets demoted by their own masking residual; strong known planets ending below CANDIDATE | A3's SNR_red >= 12: project choice (no published source), well above the search threshold |
+| A4 | v1 vetting flags (odd/even > 4 sigma and > 20%, from 140ec0e) had no source or record; practice: Kepler DR25 Robovetter measures each metric on known planets and FPs (Thompson et al. 2018 §4-5; Coughlin et al. 2017) | 2%: project choice, not published |
+| A5 | Kepler DR25 reliability from inverted and scrambled light curves (Thompson et al. 2018 §3; Coughlin et al. 2017) | Baseline 4.1/1000 = Vic's own release 2e15cd4 |
+| A6 | Gates had passed with Gaia look-ups failing silently | 5%: project choice |
+| B1, B2 | The GOLD over-claim before any calibration (project lessons); blind pre-registered calibration as in clinical and survey practice | B2 bound <= 5% from >= 59 FPs: decision 0069 (one-sided 95% Clopper-Pearson) |
+| B3 | Reports printed a density ratio that the deciding check did not use (decision 0059) | 0 cases |
+| B4 | Same failure class as B3, across records | period 1e-4, depth 1 sigma: project choice |
+| C1 | Outside critique R2.A1-A3 (docs/REVIEW_TRACEABILITY.md) | coverage marks: decision 0079 |
+| C2 | Outside critique R1.8, R2.B1-B2 | decisions 0077, 0082 |
+| C3 | Outside critique R2.C1, R2.C3, R2.E5 | decision 0084 |
+| C4 | Outside critique R1.4, R2.C4 | FPP < 0.015 and NFPP < 1e-3: Giacalone et al. 2021 (validation thresholds) |
+| C5 | Outside critique R1.2, R1.3, R1.6, R2.D1-D2 | - |
+| B5, C6 | Project design; deferred by decision 0090 | - |
+Project-choice thresholds (A3 12, A4 2%, A6 5%, B4 tolerances) are open to challenge; changing one needs a decision record.
+
+## Amendment 2026-12-24 (decision 0091)
+A4 is judged on total planet loss across all flags (upper bound <= 5%, target 2%); per-flag rates reported, a flag above 2% is reviewed. To be revisited.
+
+## Amendment 2026-12-24 (decision 0092)
+New scored test D1 (injection completeness of the hunt); gates resumption of the hunt with A1-A6. Trust standard: 16 tests.

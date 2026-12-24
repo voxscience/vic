@@ -1,0 +1,3889 @@
+{
+ "created_utc": "2026-12-23T20:16:22Z",
+ "criterion": "per flag: share of planets flagged (A4: <= 2%) and share of false positives flagged (catch rate), Wilson 95%, flags computed by vet() at the catalogue ephemeris",
+ "decision": "0080",
+ "population": "ExoFOP TOI list: TFOPWG CP/KP (planet) and FP (false_positive), P 0.5-30 d, one TOI per star, not in the benchmark or any calibration sample; all remaining CP/KP and 200 FP, seed 20270103",
+ "sample": [
+  {
+   "depth_ppm": 15110.0,
+   "disposition": "CP",
+   "dur_h": 3.655,
+   "epoch_bjd": 2459245.632019,
+   "label": "planet",
+   "period": 4.0397189,
+   "tic": 151483286,
+   "toi": "2818.01"
+  },
+  {
+   "depth_ppm": 18681.4630567732,
+   "disposition": "KP",
+   "dur_h": 2.87885731406943,
+   "epoch_bjd": 2459450.646766,
+   "label": "planet",
+   "period": 3.65281123782676,
+   "tic": 35022727,
+   "toi": "4530.01"
+  },
+  {
+   "depth_ppm": 6788.51453882957,
+   "disposition": "KP",
+   "dur_h": 4.15882908243568,
+   "epoch_bjd": 2458683.457596,
+   "label": "planet",
+   "period": 1.48109028542409,
+   "tic": 16740101,
+   "toi": "1150.01"
+  },
+  {
+   "depth_ppm": 8131.43426106873,
+   "disposition": "KP",
+   "dur_h": 3.03146657696923,
+   "epoch_bjd": 2458569.66758,
+   "label": "planet",
+   "period": 1.68279170176108,
+   "tic": 15445551,
+   "toi": "747.01"
+  },
+  {
+   "depth_ppm": 350.0,
+   "disposition": "CP",
+   "dur_h": 5.893,
+   "epoch_bjd": 2460660.830697,
+   "label": "planet",
+   "period": 21.2690422,
+   "tic": 219857012,
+   "toi": "1742.01"
+  },
+  {
+   "depth_ppm": 25455.0849850623,
+   "disposition": "KP",
+   "dur_h": 1.81149135712685,
+   "epoch_bjd": 2459475.981707,
+   "label": "planet",
+   "period": 3.79985358153438,
+   "tic": 284326455,
+   "toi": "4618.01"
+  },
+  {
+   "depth_ppm": 11139.7005929238,
+   "disposition": "KP",
+   "dur_h": 3.25570040031924,
+   "epoch_bjd": 2459423.155978,
+   "label": "planet",
+   "period": 7.34056751477665,
+   "tic": 137903329,
+   "toi": "4485.01"
+  },
+  {
+   "depth_ppm": 16490.0,
+   "disposition": "CP",
+   "dur_h": 1.09,
+   "epoch_bjd": 2459989.041517,
+   "label": "planet",
+   "period": 0.9466787,
+   "tic": 268301217,
+   "toi": "1937.01"
+  },
+  {
+   "depth_ppm": 15940.0,
+   "disposition": "KP",
+   "dur_h": 2.369,
+   "epoch_bjd": 2459167.711102,
+   "label": "planet",
+   "period": 2.3506186,
+   "tic": 178289267,
+   "toi": "1936.01"
+  },
+  {
+   "depth_ppm": 9660.0,
+   "disposition": "KP",
+   "dur_h": 5.354,
+   "epoch_bjd": 2459522.948827,
+   "label": "planet",
+   "period": 11.1684037,
+   "tic": 68577662,
+   "toi": "4606.01"
+  },
+  {
+   "depth_ppm": 464.0,
+   "disposition": "CP",
+   "dur_h": 3.1,
+   "epoch_bjd": 2460655.201888,
+   "label": "planet",
+   "period": 3.9813082,
+   "tic": 467651916,
+   "toi": "4602.01"
+  },
+  {
+   "depth_ppm": 1140.0,
+   "disposition": "CP",
+   "dur_h": 2.47,
+   "epoch_bjd": 2459356.164023,
+   "label": "planet",
+   "period": 8.5954792,
+   "tic": 440887364,
+   "toi": "836.01"
+  },
+  {
+   "depth_ppm": 543.838847968583,
+   "disposition": "CP",
+   "dur_h": 3.08715015408809,
+   "epoch_bjd": 2458932.763635,
+   "label": "planet",
+   "period": 5.64195983597199,
+   "tic": 347332255,
+   "toi": "1835.01"
+  },
+  {
+   "depth_ppm": 530.0,
+   "disposition": "CP",
+   "dur_h": 3.551,
+   "epoch_bjd": 2459786.442643,
+   "label": "planet",
+   "period": 16.2134274,
+   "tic": 42883782,
+   "toi": "5788.01"
+  },
+  {
+   "depth_ppm": 189.027556003009,
+   "disposition": "CP",
+   "dur_h": 3.33241620579108,
+   "epoch_bjd": 2458688.985794,
+   "label": "planet",
+   "period": 11.8120707353106,
+   "tic": 160077104,
+   "toi": "2287.01"
+  },
+  {
+   "depth_ppm": 4279.0,
+   "disposition": "KP",
+   "dur_h": 2.184,
+   "epoch_bjd": 2460554.347022,
+   "label": "planet",
+   "period": 4.8878037,
+   "tic": 28230919,
+   "toi": "1144.01"
+  },
+  {
+   "depth_ppm": 6668.80077985208,
+   "disposition": "KP",
+   "dur_h": 3.58477598967792,
+   "epoch_bjd": 2459799.366946,
+   "label": "planet",
+   "period": 3.91568480467045,
+   "tic": 459730973,
+   "toi": "5820.01"
+  },
+  {
+   "depth_ppm": 478.0,
+   "disposition": "CP",
+   "dur_h": 2.51,
+   "epoch_bjd": 2460030.757093,
+   "label": "planet",
+   "period": 4.8847937,
+   "tic": 106402532,
+   "toi": "733.01"
+  },
+  {
+   "depth_ppm": 25465.622299329294,
+   "disposition": "KP",
+   "dur_h": 1.9863723329551066,
+   "epoch_bjd": 2460883.407275,
+   "label": "planet",
+   "period": 1.5435057410809994,
+   "tic": 441422655,
+   "toi": "7683.01"
+  },
+  {
+   "depth_ppm": 7800.0,
+   "disposition": "CP",
+   "dur_h": 4.803,
+   "epoch_bjd": 2459613.379817,
+   "label": "planet",
+   "period": 11.8886495,
+   "tic": 308073360,
+   "toi": "3837.01"
+  },
+  {
+   "depth_ppm": 11173.1929564224,
+   "disposition": "KP",
+   "dur_h": 2.84611104593092,
+   "epoch_bjd": 2459717.232201,
+   "label": "planet",
+   "period": 2.17470623850458,
+   "tic": 162689341,
+   "toi": "1838.01"
+  },
+  {
+   "depth_ppm": 19310.0,
+   "disposition": "KP",
+   "dur_h": 2.59,
+   "epoch_bjd": 2459766.543741,
+   "label": "planet",
+   "period": 1.6453265,
+   "tic": 229791084,
+   "toi": "1864.01"
+  },
+  {
+   "depth_ppm": 780.0,
+   "disposition": "CP",
+   "dur_h": 2.055,
+   "epoch_bjd": 2459631.901476,
+   "label": "planet",
+   "period": 3.6451549,
+   "tic": 368435330,
+   "toi": "1797.01"
+  },
+  {
+   "depth_ppm": 513.0,
+   "disposition": "CP",
+   "dur_h": 4.565,
+   "epoch_bjd": 2460122.700139,
+   "label": "planet",
+   "period": 15.5077855,
+   "tic": 366989877,
+   "toi": "1054.01"
+  },
+  {
+   "depth_ppm": 17803.0,
+   "disposition": "KP",
+   "dur_h": 2.958,
+   "epoch_bjd": 2460552.87974,
+   "label": "planet",
+   "period": 3.5247546,
+   "tic": 420814525,
+   "toi": "5972.01"
+  },
+  {
+   "depth_ppm": 17259.9935362439,
+   "disposition": "KP",
+   "dur_h": 2.16101945681072,
+   "epoch_bjd": 2459798.775459,
+   "label": "planet",
+   "period": 3.86814921752745,
+   "tic": 248853232,
+   "toi": "5823.01"
+  },
+  {
+   "depth_ppm": 289.1108267915546,
+   "disposition": "CP",
+   "dur_h": 4.737564204418592,
+   "epoch_bjd": 2461038.07491,
+   "label": "planet",
+   "period": 12.669400154301178,
+   "tic": 375059587,
+   "toi": "786.01"
+  },
+  {
+   "depth_ppm": 21303.5958288643,
+   "disposition": "KP",
+   "dur_h": 2.32758517417478,
+   "epoch_bjd": 2459825.552259,
+   "label": "planet",
+   "period": 1.48571479660261,
+   "tic": 273874849,
+   "toi": "5794.01"
+  },
+  {
+   "depth_ppm": 22270.0,
+   "disposition": "KP",
+   "dur_h": 2.483,
+   "epoch_bjd": 2459329.902022,
+   "label": "planet",
+   "period": 3.0524018,
+   "tic": 398943781,
+   "toi": "780.01"
+  },
+  {
+   "depth_ppm": 17008.0,
+   "disposition": "KP",
+   "dur_h": 3.125,
+   "epoch_bjd": 2460279.866473,
+   "label": "planet",
+   "period": 3.3326812,
+   "tic": 468987719,
+   "toi": "491.01"
+  },
+  {
+   "depth_ppm": 12273.0056922608,
+   "disposition": "KP",
+   "dur_h": 3.49374627811632,
+   "epoch_bjd": 2459853.85413,
+   "label": "planet",
+   "period": 2.03198834488875,
+   "tic": 291685334,
+   "toi": "6021.01"
+  },
+  {
+   "depth_ppm": 18110.0,
+   "disposition": "KP",
+   "dur_h": 2.733,
+   "epoch_bjd": 2459332.02995,
+   "label": "planet",
+   "period": 4.9816784,
+   "tic": 248075138,
+   "toi": "769.01"
+  },
+  {
+   "depth_ppm": 978.0,
+   "disposition": "CP",
+   "dur_h": 2.709,
+   "epoch_bjd": 2460206.744249,
+   "label": "planet",
+   "period": 4.6517186,
+   "tic": 52368076,
+   "toi": "125.01"
+  },
+  {
+   "depth_ppm": 11162.644816006343,
+   "disposition": "KP",
+   "dur_h": 5.507445979351088,
+   "epoch_bjd": 2459918.199108,
+   "label": "planet",
+   "period": 10.86343937022442,
+   "tic": 353459965,
+   "toi": "6049.01"
+  },
+  {
+   "depth_ppm": 35598.632742179936,
+   "disposition": "CP",
+   "dur_h": 1.6368258026733469,
+   "epoch_bjd": 2459656.499824,
+   "label": "planet",
+   "period": 4.5445569,
+   "tic": 86263325,
+   "toi": "3884.01"
+  },
+  {
+   "depth_ppm": 23775.0,
+   "disposition": "KP",
+   "dur_h": 2.384,
+   "epoch_bjd": 2460228.933083,
+   "label": "planet",
+   "period": 4.0248735,
+   "tic": 610976842,
+   "toi": "4545.01"
+  },
+  {
+   "depth_ppm": 11972.0,
+   "disposition": "CP",
+   "dur_h": 4.007,
+   "epoch_bjd": 2460010.013606,
+   "label": "planet",
+   "period": 4.6616079,
+   "tic": 190496853,
+   "toi": "615.01"
+  },
+  {
+   "depth_ppm": 21920.0,
+   "disposition": "KP",
+   "dur_h": 1.595,
+   "epoch_bjd": 2459854.418388,
+   "label": "planet",
+   "period": 1.4822451,
+   "tic": 233948455,
+   "toi": "3612.01"
+  },
+  {
+   "depth_ppm": 422.0610761192461,
+   "disposition": "CP",
+   "dur_h": 3.343049531413336,
+   "epoch_bjd": 2458383.915624,
+   "label": "planet",
+   "period": 3.3639253966858997,
+   "tic": 63898957,
+   "toi": "261.01"
+  },
+  {
+   "depth_ppm": 1150.28711558521,
+   "disposition": "CP",
+   "dur_h": 0.769464937792613,
+   "epoch_bjd": 2459662.731174,
+   "label": "planet",
+   "period": 0.935189077550389,
+   "tic": 287139872,
+   "toi": "1752.01"
+  },
+  {
+   "depth_ppm": 20690.6684293995,
+   "disposition": "CP",
+   "dur_h": 4.05864182163197,
+   "epoch_bjd": 2458617.479256,
+   "label": "planet",
+   "period": 27.3613778368434,
+   "tic": 360156606,
+   "toi": "1227.01"
+  },
+  {
+   "depth_ppm": 1488.0,
+   "disposition": "CP",
+   "dur_h": 2.239,
+   "epoch_bjd": 2459952.635271,
+   "label": "planet",
+   "period": 6.2262315,
+   "tic": 318022259,
+   "toi": "1730.01"
+  },
+  {
+   "depth_ppm": 1730.0,
+   "disposition": "CP",
+   "dur_h": 2.337,
+   "epoch_bjd": 2459908.090635,
+   "label": "planet",
+   "period": 8.5386633,
+   "tic": 384984325,
+   "toi": "6109.01"
+  },
+  {
+   "depth_ppm": 9960.0,
+   "disposition": "CP",
+   "dur_h": 4.502,
+   "epoch_bjd": 2458839.453257,
+   "label": "planet",
+   "period": 3.397862,
+   "tic": 102713734,
+   "toi": "2580.01"
+  },
+  {
+   "depth_ppm": 28860.8258277955,
+   "disposition": "KP",
+   "dur_h": 2.62159430961908,
+   "epoch_bjd": 2459203.486894,
+   "label": "planet",
+   "period": 2.82803914988691,
+   "tic": 280210963,
+   "toi": "535.01"
+  },
+  {
+   "depth_ppm": 1519.66958700741,
+   "disposition": "CP",
+   "dur_h": 1.03576145099967,
+   "epoch_bjd": 2458791.515001,
+   "label": "planet",
+   "period": 0.989330011005163,
+   "tic": 201186294,
+   "toi": "1634.01"
+  },
+  {
+   "depth_ppm": 31852.807626863356,
+   "disposition": "CP",
+   "dur_h": 1.206730542451604,
+   "epoch_bjd": 2460556.902315,
+   "label": "planet",
+   "period": 1.2529966,
+   "tic": 161687211,
+   "toi": "7394.01"
+  },
+  {
+   "depth_ppm": 16186.1729540338,
+   "disposition": "CP",
+   "dur_h": 2.66737922409819,
+   "epoch_bjd": 2459451.62303,
+   "label": "planet",
+   "period": 15.2664658181527,
+   "tic": 456862677,
+   "toi": "4515.01"
+  },
+  {
+   "depth_ppm": 7983.827051886782,
+   "disposition": "KP",
+   "dur_h": 3.080270494759224,
+   "epoch_bjd": 2460481.357046,
+   "label": "planet",
+   "period": 4.4626646561842485,
+   "tic": 104866616,
+   "toi": "7059.01"
+  },
+  {
+   "depth_ppm": 12763.9935021849,
+   "disposition": "KP",
+   "dur_h": 3.51318220606517,
+   "epoch_bjd": 2460342.99711,
+   "label": "planet",
+   "period": 11.7144469816301,
+   "tic": 271749758,
+   "toi": "6970.01"
+  },
+  {
+   "depth_ppm": 23994.2960408419,
+   "disposition": "CP",
+   "dur_h": 2.56605790197949,
+   "epoch_bjd": 2458470.202595,
+   "label": "planet",
+   "period": 6.38757391099972,
+   "tic": 387690507,
+   "toi": "530.01"
+  },
+  {
+   "depth_ppm": 24081.7810522965,
+   "disposition": "KP",
+   "dur_h": 2.56858693981516,
+   "epoch_bjd": 2458357.394744,
+   "label": "planet",
+   "period": 3.36100125300996,
+   "tic": 204376737,
+   "toi": "231.01"
+  },
+  {
+   "depth_ppm": 8926.43234597098,
+   "disposition": "KP",
+   "dur_h": 3.48709576497255,
+   "epoch_bjd": 2459502.394945,
+   "label": "planet",
+   "period": 3.08017952766776,
+   "tic": 6893917,
+   "toi": "5074.01"
+  },
+  {
+   "depth_ppm": 11170.0,
+   "disposition": "KP",
+   "dur_h": 4.525,
+   "epoch_bjd": 2459351.553003,
+   "label": "planet",
+   "period": 4.5111234,
+   "tic": 125739286,
+   "toi": "1934.01"
+  },
+  {
+   "depth_ppm": 2122.5107053349993,
+   "disposition": "KP",
+   "dur_h": 2.771587520996657,
+   "epoch_bjd": 2459390.87518,
+   "label": "planet",
+   "period": 4.147014389547674,
+   "tic": 237158650,
+   "toi": "7901.01"
+  },
+  {
+   "depth_ppm": 12160.10960429,
+   "disposition": "KP",
+   "dur_h": 2.83418044250338,
+   "epoch_bjd": 2459883.198788,
+   "label": "planet",
+   "period": 1.21983821253186,
+   "tic": 129979528,
+   "toi": "1599.01"
+  },
+  {
+   "depth_ppm": 18162.0,
+   "disposition": "KP",
+   "dur_h": 4.242,
+   "epoch_bjd": 2460539.055031,
+   "label": "planet",
+   "period": 10.338505,
+   "tic": 266593143,
+   "toi": "1283.01"
+  },
+  {
+   "depth_ppm": 9010.0,
+   "disposition": "KP",
+   "dur_h": 5.277,
+   "epoch_bjd": 2459354.693899,
+   "label": "planet",
+   "period": 5.4774433,
+   "tic": 453789494,
+   "toi": "1907.01"
+  },
+  {
+   "depth_ppm": 7765.99732862179,
+   "disposition": "KP",
+   "dur_h": 4.82383217195436,
+   "epoch_bjd": 2459310.764623,
+   "label": "planet",
+   "period": 4.63704787370184,
+   "tic": 248111245,
+   "toi": "770.01"
+  },
+  {
+   "depth_ppm": 20039.5506701346,
+   "disposition": "KP",
+   "dur_h": 2.08128831859655,
+   "epoch_bjd": 2458570.772731,
+   "label": "planet",
+   "period": 1.35413417418112,
+   "tic": 413376180,
+   "toi": "781.01"
+  },
+  {
+   "depth_ppm": 16708.7151957358,
+   "disposition": "KP",
+   "dur_h": 2.38010434405069,
+   "epoch_bjd": 2458326.688916,
+   "label": "planet",
+   "period": 2.79858018416552,
+   "tic": 238176110,
+   "toi": "116.01"
+  },
+  {
+   "depth_ppm": 21355.7850720915,
+   "disposition": "KP",
+   "dur_h": 2.15900956439072,
+   "epoch_bjd": 2458569.538097,
+   "label": "planet",
+   "period": 0.837845275042965,
+   "tic": 14614418,
+   "toi": "750.01"
+  },
+  {
+   "depth_ppm": 11360.0,
+   "disposition": "CP",
+   "dur_h": 3.956,
+   "epoch_bjd": 2459382.232709,
+   "label": "planet",
+   "period": 3.7628372,
+   "tic": 394657039,
+   "toi": "159.01"
+  },
+  {
+   "depth_ppm": 7844.78311984561,
+   "disposition": "CP",
+   "dur_h": 1.64972840248653,
+   "epoch_bjd": 2458470.580837,
+   "label": "planet",
+   "period": 2.32663999020569,
+   "tic": 144700903,
+   "toi": "532.01"
+  },
+  {
+   "depth_ppm": 8819.0,
+   "disposition": "KP",
+   "dur_h": 1.879,
+   "epoch_bjd": 2460532.279247,
+   "label": "planet",
+   "period": 2.1376682,
+   "tic": 244089109,
+   "toi": "7061.01"
+  },
+  {
+   "depth_ppm": 16399.85846405854,
+   "disposition": "KP",
+   "dur_h": 2.944374492197401,
+   "epoch_bjd": 2458626.801546,
+   "label": "planet",
+   "period": 2.1805332714448786,
+   "tic": 16288184,
+   "toi": "1049.01"
+  },
+  {
+   "depth_ppm": 16222.5125043494,
+   "disposition": "KP",
+   "dur_h": 4.71766241292582,
+   "epoch_bjd": 2459770.377734,
+   "label": "planet",
+   "period": 4.43797265828439,
+   "tic": 405717754,
+   "toi": "2175.01"
+  },
+  {
+   "depth_ppm": 11478.1087015052,
+   "disposition": "KP",
+   "dur_h": 4.31761092928198,
+   "epoch_bjd": 2458543.942051,
+   "label": "planet",
+   "period": 4.17806371387911,
+   "tic": 169226822,
+   "toi": "675.01"
+  },
+  {
+   "depth_ppm": 204.855332544592,
+   "disposition": "CP",
+   "dur_h": 1.49853987456756,
+   "epoch_bjd": 2458871.488566,
+   "label": "planet",
+   "period": 2.8009914707958,
+   "tic": 21535395,
+   "toi": "1776.01"
+  },
+  {
+   "depth_ppm": 13710.0,
+   "disposition": "CP",
+   "dur_h": 2.896,
+   "epoch_bjd": 2459457.973621,
+   "label": "planet",
+   "period": 7.327945,
+   "tic": 188570092,
+   "toi": "294.01"
+  },
+  {
+   "depth_ppm": 10456.8418233156,
+   "disposition": "KP",
+   "dur_h": 3.05598357376245,
+   "epoch_bjd": 2459911.851307,
+   "label": "planet",
+   "period": 2.64521208547123,
+   "tic": 453064665,
+   "toi": "6043.01"
+  },
+  {
+   "depth_ppm": 24440.0,
+   "disposition": "CP",
+   "dur_h": 1.47,
+   "epoch_bjd": 2459522.82521,
+   "label": "planet",
+   "period": 3.7927572,
+   "tic": 16005254,
+   "toi": "5344.01"
+  },
+  {
+   "depth_ppm": 10270.0,
+   "disposition": "KP",
+   "dur_h": 3.869,
+   "epoch_bjd": 2458892.510627,
+   "label": "planet",
+   "period": 4.3532339,
+   "tic": 8767448,
+   "toi": "1767.01"
+  },
+  {
+   "depth_ppm": 5787.643294572753,
+   "disposition": "KP",
+   "dur_h": 5.084439149308691,
+   "epoch_bjd": 2460803.446331,
+   "label": "planet",
+   "period": 5.084333977843146,
+   "tic": 71841620,
+   "toi": "7480.01"
+  },
+  {
+   "depth_ppm": 7142.0,
+   "disposition": "CP",
+   "dur_h": 5.059,
+   "epoch_bjd": 2460556.242383,
+   "label": "planet",
+   "period": 2.1031647,
+   "tic": 229510866,
+   "toi": "1181.01"
+  },
+  {
+   "depth_ppm": 2064.0,
+   "disposition": "KP",
+   "dur_h": 2.464,
+   "epoch_bjd": 2460228.758602,
+   "label": "planet",
+   "period": 7.1385672,
+   "tic": 262715204,
+   "toi": "4538.01"
+  },
+  {
+   "depth_ppm": 9493.0,
+   "disposition": "KP",
+   "dur_h": 4.335,
+   "epoch_bjd": 2460361.366521,
+   "label": "planet",
+   "period": 5.5514888,
+   "tic": 349827430,
+   "toi": "1148.01"
+  },
+  {
+   "depth_ppm": 1199.75414831496,
+   "disposition": "CP",
+   "dur_h": 4.42848186915156,
+   "epoch_bjd": 2458661.062711,
+   "label": "planet",
+   "period": 17.4713078237805,
+   "tic": 320004517,
+   "toi": "1055.01"
+  },
+  {
+   "depth_ppm": 4321.46948957413,
+   "disposition": "KP",
+   "dur_h": 3.09616846895627,
+   "epoch_bjd": 2459504.354978,
+   "label": "planet",
+   "period": 8.56232889439015,
+   "tic": 60286662,
+   "toi": "5162.01"
+  },
+  {
+   "depth_ppm": 288.09089303915397,
+   "disposition": "CP",
+   "dur_h": 3.349035744924665,
+   "epoch_bjd": 2460970.919817,
+   "label": "planet",
+   "period": 9.573078691323715,
+   "tic": 100990000,
+   "toi": "411.01"
+  },
+  {
+   "depth_ppm": 289.0,
+   "disposition": "KP",
+   "dur_h": 3.642,
+   "epoch_bjd": 2460364.345637,
+   "label": "planet",
+   "period": 17.8335899,
+   "tic": 164458714,
+   "toi": "4589.01"
+  },
+  {
+   "depth_ppm": 179.224845640238,
+   "disposition": "KP",
+   "dur_h": 4.22817105879977,
+   "epoch_bjd": 2459085.39112,
+   "label": "planet",
+   "period": 9.97833192740438,
+   "tic": 69747919,
+   "toi": "1407.01"
+  },
+  {
+   "depth_ppm": 13852.3979584906,
+   "disposition": "KP",
+   "dur_h": 1.50316800755108,
+   "epoch_bjd": 2459197.575826,
+   "label": "planet",
+   "period": 2.74390294216269,
+   "tic": 32499655,
+   "toi": "437.01"
+  },
+  {
+   "depth_ppm": 12920.0,
+   "disposition": "CP",
+   "dur_h": 1.638,
+   "epoch_bjd": 2459317.272697,
+   "label": "planet",
+   "period": 10.5988743,
+   "tic": 49254857,
+   "toi": "4914.01"
+  },
+  {
+   "depth_ppm": 5301.799823726225,
+   "disposition": "KP",
+   "dur_h": 5.232598328082335,
+   "epoch_bjd": 2460988.126499,
+   "label": "planet",
+   "period": 5.752580381164854,
+   "tic": 166836920,
+   "toi": "267.01"
+  },
+  {
+   "depth_ppm": 6829.42364951378,
+   "disposition": "KP",
+   "dur_h": 3.43038207029443,
+   "epoch_bjd": 2460155.87081,
+   "label": "planet",
+   "period": 2.31096889835692,
+   "tic": 25375553,
+   "toi": "143.01"
+  },
+  {
+   "depth_ppm": 7899.693955525235,
+   "disposition": "CP",
+   "dur_h": 4.7250028791627985,
+   "epoch_bjd": 2460938.773643,
+   "label": "planet",
+   "period": 14.254562319115456,
+   "tic": 364395234,
+   "toi": "1232.01"
+  },
+  {
+   "depth_ppm": 169.0703496815404,
+   "disposition": "CP",
+   "dur_h": 2.3434341494716326,
+   "epoch_bjd": 2460980.806574,
+   "label": "planet",
+   "period": 7.789788618656058,
+   "tic": 279741379,
+   "toi": "186.02"
+  },
+  {
+   "depth_ppm": 11271.858652653262,
+   "disposition": "CP",
+   "dur_h": 2.3769581366523034,
+   "epoch_bjd": 2459064.195632,
+   "label": "planet",
+   "period": 4.313591705794025,
+   "tic": 439366538,
+   "toi": "2374.01"
+  },
+  {
+   "depth_ppm": 7427.72496639624,
+   "disposition": "CP",
+   "dur_h": 0.825728846912796,
+   "epoch_bjd": 2458413.191882,
+   "label": "planet",
+   "period": 2.72990488543893,
+   "tic": 44898913,
+   "toi": "4306.01"
+  },
+  {
+   "depth_ppm": 91558.6353269076,
+   "disposition": "KP",
+   "dur_h": 1.4947874563752,
+   "epoch_bjd": 2459769.924018,
+   "label": "planet",
+   "period": 1.01869894431387,
+   "tic": 138359318,
+   "toi": "4448.01"
+  },
+  {
+   "depth_ppm": 566.2736450510187,
+   "disposition": "CP",
+   "dur_h": 1.3947705454130455,
+   "epoch_bjd": 2460942.112361,
+   "label": "planet",
+   "period": 11.14527843820667,
+   "tic": 70513361,
+   "toi": "262.01"
+  },
+  {
+   "depth_ppm": 769.599682397961,
+   "disposition": "CP",
+   "dur_h": 0.8991981095838988,
+   "epoch_bjd": 2460641.839847,
+   "label": "planet",
+   "period": 5.1396666,
+   "tic": 229650439,
+   "toi": "1438.01"
+  },
+  {
+   "depth_ppm": 5460.0,
+   "disposition": "CP",
+   "dur_h": 4.04,
+   "epoch_bjd": 2459218.231402,
+   "label": "planet",
+   "period": 10.5739824,
+   "tic": 231736113,
+   "toi": "1406.01"
+  },
+  {
+   "depth_ppm": 182.908957177561,
+   "disposition": "CP",
+   "dur_h": 5.58238805098633,
+   "epoch_bjd": 2458930.773235,
+   "label": "planet",
+   "period": 8.43061623951584,
+   "tic": 328934980,
+   "toi": "5739.01"
+  },
+  {
+   "depth_ppm": 17182.0,
+   "disposition": "KP",
+   "dur_h": 3.651,
+   "epoch_bjd": 2460238.657358,
+   "label": "planet",
+   "period": 20.2730282,
+   "tic": 7020254,
+   "toi": "4316.01"
+  },
+  {
+   "depth_ppm": 415.4308910227752,
+   "disposition": "CP",
+   "dur_h": 3.1190657488041773,
+   "epoch_bjd": 2458875.997532,
+   "label": "planet",
+   "period": 6.527388413746004,
+   "tic": 39699648,
+   "toi": "1778.01"
+  },
+  {
+   "depth_ppm": 36850.0,
+   "disposition": "CP",
+   "dur_h": 2.18,
+   "epoch_bjd": 2458485.286309,
+   "label": "planet",
+   "period": 3.5809733,
+   "tic": 95057860,
+   "toi": "4201.01"
+  },
+  {
+   "depth_ppm": 465.0,
+   "disposition": "CP",
+   "dur_h": 4.271,
+   "epoch_bjd": 2459160.014156,
+   "label": "planet",
+   "period": 25.1290153,
+   "tic": 404518509,
+   "toi": "4320.01"
+  },
+  {
+   "depth_ppm": 567.0,
+   "disposition": "CP",
+   "dur_h": 2.898,
+   "epoch_bjd": 2460608.852345,
+   "label": "planet",
+   "period": 5.2544884,
+   "tic": 352413427,
+   "toi": "1473.01"
+  },
+  {
+   "depth_ppm": 3520.69711040168,
+   "disposition": "CP",
+   "dur_h": 2.54132288314916,
+   "epoch_bjd": 2458335.504214,
+   "label": "planet",
+   "period": 12.8900899311885,
+   "tic": 219175972,
+   "toi": "2441.01"
+  },
+  {
+   "depth_ppm": 10380.0,
+   "disposition": "CP",
+   "dur_h": 1.784,
+   "epoch_bjd": 2459766.955834,
+   "label": "planet",
+   "period": 2.88069,
+   "tic": 8599009,
+   "toi": "4463.01"
+  },
+  {
+   "depth_ppm": 24964.5478229721,
+   "disposition": "KP",
+   "dur_h": 3.01840154570759,
+   "epoch_bjd": 2459198.519993,
+   "label": "planet",
+   "period": 4.388851647462,
+   "tic": 78055054,
+   "toi": "434.01"
+  },
+  {
+   "depth_ppm": 14780.300954580605,
+   "disposition": "KP",
+   "dur_h": 2.5766956490895483,
+   "epoch_bjd": 2460481.443181,
+   "label": "planet",
+   "period": 2.9932819744440065,
+   "tic": 110178537,
+   "toi": "7056.01"
+  },
+  {
+   "depth_ppm": 467.14373068761,
+   "disposition": "CP",
+   "dur_h": 5.8168055050842,
+   "epoch_bjd": 2459799.303854,
+   "label": "planet",
+   "period": 15.6146057515396,
+   "tic": 418604868,
+   "toi": "5817.01"
+  },
+  {
+   "depth_ppm": 683.0,
+   "disposition": "CP",
+   "dur_h": 2.736,
+   "epoch_bjd": 2460141.982191,
+   "label": "planet",
+   "period": 15.3419095,
+   "tic": 271478281,
+   "toi": "2194.01"
+  },
+  {
+   "depth_ppm": 17781.0520005207,
+   "disposition": "KP",
+   "dur_h": 2.27181939901218,
+   "epoch_bjd": 2459203.395868,
+   "label": "planet",
+   "period": 1.67515675725508,
+   "tic": 124778445,
+   "toi": "2503.01"
+  },
+  {
+   "depth_ppm": 7477.564103919421,
+   "disposition": "CP",
+   "dur_h": 3.7006948226242704,
+   "epoch_bjd": 2459883.441283,
+   "label": "planet",
+   "period": 3.3773562123786456,
+   "tic": 395393265,
+   "toi": "2152.01"
+  },
+  {
+   "depth_ppm": 15190.0,
+   "disposition": "CP",
+   "dur_h": 1.967,
+   "epoch_bjd": 2459383.760485,
+   "label": "planet",
+   "period": 2.0180196,
+   "tic": 194795551,
+   "toi": "3331.01"
+  },
+  {
+   "depth_ppm": 8056.33402519391,
+   "disposition": "CP",
+   "dur_h": 1.58553648293112,
+   "epoch_bjd": 2459037.564542,
+   "label": "planet",
+   "period": 2.12236725100755,
+   "tic": 401604346,
+   "toi": "2193.01"
+  },
+  {
+   "depth_ppm": 19058.013742325,
+   "disposition": "KP",
+   "dur_h": 1.52543315659562,
+   "epoch_bjd": 2459146.100495,
+   "label": "planet",
+   "period": 2.23598645523921,
+   "tic": 178284730,
+   "toi": "418.01"
+  },
+  {
+   "depth_ppm": 4807.536774901189,
+   "disposition": "KP",
+   "dur_h": 7.4448686612701795,
+   "epoch_bjd": 2459771.019811,
+   "label": "planet",
+   "period": 5.333884787838487,
+   "tic": 169556484,
+   "toi": "7902.01"
+  },
+  {
+   "depth_ppm": 1130.0,
+   "disposition": "CP",
+   "dur_h": 3.416,
+   "epoch_bjd": 2460273.231624,
+   "label": "planet",
+   "period": 10.778833,
+   "tic": 377064495,
+   "toi": "561.01"
+  },
+  {
+   "depth_ppm": 1410.0,
+   "disposition": "CP",
+   "dur_h": 1.452,
+   "epoch_bjd": 2458384.01956,
+   "label": "planet",
+   "period": 0.76566,
+   "tic": 33595516,
+   "toi": "849.01"
+  },
+  {
+   "depth_ppm": 10892.9403037813,
+   "disposition": "KP",
+   "dur_h": 4.2332051613389,
+   "epoch_bjd": 2459500.382137,
+   "label": "planet",
+   "period": 3.54387321128987,
+   "tic": 14770122,
+   "toi": "5098.01"
+  },
+  {
+   "depth_ppm": 22257.118447,
+   "disposition": "KP",
+   "dur_h": 2.759996,
+   "epoch_bjd": 2458572.990673,
+   "label": "planet",
+   "period": 3.764873,
+   "tic": 229047362,
+   "toi": "767.01"
+  },
+  {
+   "depth_ppm": 5274.038554865462,
+   "disposition": "KP",
+   "dur_h": 4.7520364564887885,
+   "epoch_bjd": 2460298.278657,
+   "label": "planet",
+   "period": 12.61181197613828,
+   "tic": 299161524,
+   "toi": "7860.01"
+  },
+  {
+   "depth_ppm": 14947.4387827137,
+   "disposition": "KP",
+   "dur_h": 2.68721776988127,
+   "epoch_bjd": 2458326.127479,
+   "label": "planet",
+   "period": 2.76676000983202,
+   "tic": 29344935,
+   "toi": "109.01"
+  },
+  {
+   "depth_ppm": 297.06444693308873,
+   "disposition": "CP",
+   "dur_h": 7.31295722760626,
+   "epoch_bjd": 2460904.701871,
+   "label": "planet",
+   "period": 29.049680143897646,
+   "tic": 300038935,
+   "toi": "1228.01"
+  },
+  {
+   "depth_ppm": 20291.3838652227,
+   "disposition": "KP",
+   "dur_h": 2.44784935941173,
+   "epoch_bjd": 2458470.661116,
+   "label": "planet",
+   "period": 2.94442730106294,
+   "tic": 170102285,
+   "toi": "477.01"
+  },
+  {
+   "depth_ppm": 8800.0,
+   "disposition": "KP",
+   "dur_h": 4.145,
+   "epoch_bjd": 2459716.992394,
+   "label": "planet",
+   "period": 3.0565259,
+   "tic": 138294130,
+   "toi": "2012.01"
+  },
+  {
+   "depth_ppm": 305.0,
+   "disposition": "CP",
+   "dur_h": 3.56,
+   "epoch_bjd": 2460563.963848,
+   "label": "planet",
+   "period": 14.7126653,
+   "tic": 408469564,
+   "toi": "7182.01"
+  },
+  {
+   "depth_ppm": 6651.998322510755,
+   "disposition": "CP",
+   "dur_h": 1.9136957395277343,
+   "epoch_bjd": 2460936.841589,
+   "label": "planet",
+   "period": 3.99344182704717,
+   "tic": 439456714,
+   "toi": "277.01"
+  },
+  {
+   "depth_ppm": 5960.0,
+   "disposition": "CP",
+   "dur_h": 4.199,
+   "epoch_bjd": 2459363.698425,
+   "label": "planet",
+   "period": 21.4921464,
+   "tic": 277128619,
+   "toi": "4994.01"
+  },
+  {
+   "depth_ppm": 31534.621255675258,
+   "disposition": "CP",
+   "dur_h": 1.4698923117873959,
+   "epoch_bjd": 2460369.408442,
+   "label": "planet",
+   "period": 3.3370666386722765,
+   "tic": 165598669,
+   "toi": "7393.01"
+  },
+  {
+   "depth_ppm": 14429.0,
+   "disposition": "KP",
+   "dur_h": 2.653,
+   "epoch_bjd": 2460362.105227,
+   "label": "planet",
+   "period": 3.2122302,
+   "tic": 252479260,
+   "toi": "1771.01"
+  },
+  {
+   "depth_ppm": 11850.4722606186,
+   "disposition": "KP",
+   "dur_h": 2.85261627639377,
+   "epoch_bjd": 2458470.81672,
+   "label": "planet",
+   "period": 4.03504443843292,
+   "tic": 281909674,
+   "toi": "534.01"
+  },
+  {
+   "depth_ppm": 13405.0,
+   "disposition": "CP",
+   "dur_h": 1.806,
+   "epoch_bjd": 2459849.639834,
+   "label": "planet",
+   "period": 2.3927114,
+   "tic": 210083929,
+   "toi": "6130.01"
+  },
+  {
+   "depth_ppm": 10693.4881603416,
+   "disposition": "KP",
+   "dur_h": 0.640149871039871,
+   "epoch_bjd": 2460209.808352,
+   "label": "planet",
+   "period": 1.51094471179194,
+   "tic": 278892590,
+   "toi": "6838.01"
+  },
+  {
+   "depth_ppm": 23090.0,
+   "disposition": "CP",
+   "dur_h": 2.48,
+   "epoch_bjd": 2459600.45002,
+   "label": "planet",
+   "period": 8.7960328,
+   "tic": 459762279,
+   "toi": "5573.01"
+  },
+  {
+   "depth_ppm": 3814.95089452595,
+   "disposition": "CP",
+   "dur_h": 3.9233956051866,
+   "epoch_bjd": 2460006.078147,
+   "label": "planet",
+   "period": 6.40252947289262,
+   "tic": 83092282,
+   "toi": "622.01"
+  },
+  {
+   "depth_ppm": 13270.5292659393,
+   "disposition": "CP",
+   "dur_h": 4.25083606822295,
+   "epoch_bjd": 2460017.858526,
+   "label": "planet",
+   "period": 6.24622520490738,
+   "tic": 49043968,
+   "toi": "6275.01"
+  },
+  {
+   "depth_ppm": 10774.951205986,
+   "disposition": "CP",
+   "dur_h": 1.32438037042445,
+   "epoch_bjd": 2458326.789691,
+   "label": "planet",
+   "period": 4.90199383996472,
+   "tic": 394357918,
+   "toi": "4184.01"
+  },
+  {
+   "depth_ppm": 14460.0,
+   "disposition": "KP",
+   "dur_h": 2.141,
+   "epoch_bjd": 2459883.369678,
+   "label": "planet",
+   "period": 2.7535993,
+   "tic": 436875934,
+   "toi": "4514.01"
+  },
+  {
+   "depth_ppm": 484643.744138852,
+   "disposition": "CP",
+   "dur_h": 0.306353056989598,
+   "epoch_bjd": 2459419.987351,
+   "label": "planet",
+   "period": 1.40793693333245,
+   "tic": 267574918,
+   "toi": "1690.01"
+  },
+  {
+   "depth_ppm": 10310.0,
+   "disposition": "KP",
+   "dur_h": 2.574,
+   "epoch_bjd": 2459689.309412,
+   "label": "planet",
+   "period": 2.2438471,
+   "tic": 347430350,
+   "toi": "5631.01"
+  },
+  {
+   "depth_ppm": 36105.0,
+   "disposition": "CP",
+   "dur_h": 2.232,
+   "epoch_bjd": 2460503.943244,
+   "label": "planet",
+   "period": 2.8890956,
+   "tic": 18885659,
+   "toi": "7189.01"
+  },
+  {
+   "depth_ppm": 8723.25644591001,
+   "disposition": "CP",
+   "dur_h": 1.59802069233177,
+   "epoch_bjd": 2460537.646846,
+   "label": "planet",
+   "period": 12.9228111305089,
+   "tic": 288421619,
+   "toi": "7166.01"
+  },
+  {
+   "depth_ppm": 45160.0,
+   "disposition": "CP",
+   "dur_h": 2.075,
+   "epoch_bjd": 2459168.476368,
+   "label": "planet",
+   "period": 2.9093856,
+   "tic": 165202476,
+   "toi": "4666.01"
+  },
+  {
+   "depth_ppm": 17738.8625444077,
+   "disposition": "KP",
+   "dur_h": 3.16286478776423,
+   "epoch_bjd": 2459451.521141,
+   "label": "planet",
+   "period": 4.5195089486172,
+   "tic": 293457754,
+   "toi": "4621.01"
+  },
+  {
+   "depth_ppm": 4941.87009134437,
+   "disposition": "KP",
+   "dur_h": 1.10434589988144,
+   "epoch_bjd": 2459420.580429,
+   "label": "planet",
+   "period": 1.54493336286523,
+   "tic": 138644215,
+   "toi": "4455.01"
+  },
+  {
+   "depth_ppm": 907.132452873569,
+   "disposition": "CP",
+   "dur_h": 3.75438268018992,
+   "epoch_bjd": 2459308.481159,
+   "label": "planet",
+   "period": 14.1758947254494,
+   "tic": 260647166,
+   "toi": "1233.01"
+  },
+  {
+   "depth_ppm": 21072.3970721469,
+   "disposition": "KP",
+   "dur_h": 3.58944674310863,
+   "epoch_bjd": 2460509.909088,
+   "label": "planet",
+   "period": 15.3573521576225,
+   "tic": 139158696,
+   "toi": "7067.01"
+  },
+  {
+   "depth_ppm": 7385.310681614854,
+   "disposition": "KP",
+   "dur_h": 0.9793329893469653,
+   "epoch_bjd": 2460775.325905,
+   "label": "planet",
+   "period": 1.2578130051114809,
+   "tic": 50171060,
+   "toi": "7474.01"
+  },
+  {
+   "depth_ppm": 5684.09441443234,
+   "disposition": "KP",
+   "dur_h": 3.53774472234664,
+   "epoch_bjd": 2459166.483051,
+   "label": "planet",
+   "period": 3.61126205809684,
+   "tic": 152476657,
+   "toi": "415.01"
+  },
+  {
+   "depth_ppm": 132105.04351747,
+   "disposition": "KP",
+   "dur_h": 1.11393861404957,
+   "epoch_bjd": 2459500.669114,
+   "label": "planet",
+   "period": 1.98280412480463,
+   "tic": 184892124,
+   "toi": "5090.01"
+  },
+  {
+   "depth_ppm": 8027.61220244377,
+   "disposition": "KP",
+   "dur_h": 5.17435987284438,
+   "epoch_bjd": 2459991.488255,
+   "label": "planet",
+   "period": 3.30239073049626,
+   "tic": 315002523,
+   "toi": "574.01"
+  },
+  {
+   "depth_ppm": 11283.619423,
+   "disposition": "KP",
+   "dur_h": 3.44312,
+   "epoch_bjd": 2458411.901592,
+   "label": "planet",
+   "period": 3.532822,
+   "tic": 257567854,
+   "toi": "403.01"
+  },
+  {
+   "depth_ppm": 21243.38225974169,
+   "disposition": "CP",
+   "dur_h": 2.3832619988076567,
+   "epoch_bjd": 2459421.844387,
+   "label": "planet",
+   "period": 2.7708486892624253,
+   "tic": 441763252,
+   "toi": "4468.01"
+  },
+  {
+   "depth_ppm": 9869.533260381899,
+   "disposition": "CP",
+   "dur_h": 3.4251311105345614,
+   "epoch_bjd": 2459883.864865,
+   "label": "planet",
+   "period": 3.2460701813143618,
+   "tic": 245509452,
+   "toi": "3688.01"
+  },
+  {
+   "depth_ppm": 1393.38148015132,
+   "disposition": "CP",
+   "dur_h": 4.56285298177157,
+   "epoch_bjd": 2459148.098617,
+   "label": "planet",
+   "period": 15.6692322098987,
+   "tic": 318753380,
+   "toi": "2443.01"
+  },
+  {
+   "depth_ppm": 513.7476342516322,
+   "disposition": "CP",
+   "dur_h": 2.9225199512166746,
+   "epoch_bjd": 2460846.026602,
+   "label": "planet",
+   "period": 4.66580218707458,
+   "tic": 391903064,
+   "toi": "3353.01"
+  },
+  {
+   "depth_ppm": 8040.28326740147,
+   "disposition": "CP",
+   "dur_h": 3.11709960148236,
+   "epoch_bjd": 2460291.216212,
+   "label": "planet",
+   "period": 5.54557977349966,
+   "tic": 281196902,
+   "toi": "3755.01"
+  },
+  {
+   "depth_ppm": 19634.9908668172,
+   "disposition": "KP",
+   "dur_h": 1.78762000693986,
+   "epoch_bjd": 2459169.669461,
+   "label": "planet",
+   "period": 1.95509315621449,
+   "tic": 382391899,
+   "toi": "391.01"
+  },
+  {
+   "depth_ppm": 7820.0,
+   "disposition": "CP",
+   "dur_h": 0.952,
+   "epoch_bjd": 2459690.637842,
+   "label": "planet",
+   "period": 1.3641482,
+   "tic": 81247740,
+   "toi": "1855.01"
+  },
+  {
+   "depth_ppm": 12808.394080069,
+   "disposition": "KP",
+   "dur_h": 2.15082366775751,
+   "epoch_bjd": 2459221.888774,
+   "label": "planet",
+   "period": 2.78173786418568,
+   "tic": 306362738,
+   "toi": "479.01"
+  },
+  {
+   "depth_ppm": 8668.442048887897,
+   "disposition": "CP",
+   "dur_h": 1.8069693346963769,
+   "epoch_bjd": 2458546.478904,
+   "label": "planet",
+   "period": 3.633583417231769,
+   "tic": 151825527,
+   "toi": "672.01"
+  },
+  {
+   "depth_ppm": 526.8676749515395,
+   "disposition": "CP",
+   "dur_h": 1.0403705642601775,
+   "epoch_bjd": 2460987.464436,
+   "label": "planet",
+   "period": 0.7827074550330908,
+   "tic": 10837041,
+   "toi": "2411.01"
+  },
+  {
+   "depth_ppm": 13760.0,
+   "disposition": "KP",
+   "dur_h": 1.849,
+   "epoch_bjd": 2459661.5681,
+   "label": "planet",
+   "period": 2.8997405,
+   "tic": 311035838,
+   "toi": "1419.01"
+  },
+  {
+   "depth_ppm": 10361.0,
+   "disposition": "KP",
+   "dur_h": 1.511,
+   "epoch_bjd": 2460229.465961,
+   "label": "planet",
+   "period": 2.4841975,
+   "tic": 36592530,
+   "toi": "4525.01"
+  },
+  {
+   "depth_ppm": 11010.0,
+   "disposition": "CP",
+   "dur_h": 1.405,
+   "epoch_bjd": 2459189.97794,
+   "label": "planet",
+   "period": 4.808498,
+   "tic": 220076110,
+   "toi": "2796.01"
+  },
+  {
+   "depth_ppm": 14146.472440944186,
+   "disposition": "CP",
+   "dur_h": 2.4986472420965224,
+   "epoch_bjd": 2459963.367968,
+   "label": "planet",
+   "period": 3.1122458171442675,
+   "tic": 182405015,
+   "toi": "6105.01"
+  },
+  {
+   "depth_ppm": 9548.28060119954,
+   "disposition": "KP",
+   "dur_h": 2.21393408356751,
+   "epoch_bjd": 2459855.931978,
+   "label": "planet",
+   "period": 2.73248092340943,
+   "tic": 240681314,
+   "toi": "1477.01"
+  },
+  {
+   "depth_ppm": 10273.0,
+   "disposition": "CP",
+   "dur_h": 3.788,
+   "epoch_bjd": 2460359.607231,
+   "label": "planet",
+   "period": 8.157721,
+   "tic": 142394656,
+   "toi": "1268.01"
+  },
+  {
+   "depth_ppm": 42426.11146585287,
+   "disposition": "CP",
+   "dur_h": 0.9135250958873717,
+   "epoch_bjd": 2460934.124059,
+   "label": "planet",
+   "period": 0.5568212477245754,
+   "tic": 120916706,
+   "toi": "263.01"
+  },
+  {
+   "depth_ppm": 842.0,
+   "disposition": "CP",
+   "dur_h": 2.353,
+   "epoch_bjd": 2460284.802643,
+   "label": "planet",
+   "period": 4.2403543,
+   "tic": 437011608,
+   "toi": "5082.01"
+  },
+  {
+   "depth_ppm": 12789.7368576989,
+   "disposition": "KP",
+   "dur_h": 3.9149764099662,
+   "epoch_bjd": 2459394.278533,
+   "label": "planet",
+   "period": 3.7705864541407,
+   "tic": 159725995,
+   "toi": "4595.01"
+  },
+  {
+   "depth_ppm": 8682.24660287776,
+   "disposition": "KP",
+   "dur_h": 3.85451413513856,
+   "epoch_bjd": 2459885.016838,
+   "label": "planet",
+   "period": 5.72385819309734,
+   "tic": 250707118,
+   "toi": "6028.01"
+  },
+  {
+   "depth_ppm": 17481.821644802,
+   "disposition": "KP",
+   "dur_h": 3.07484405344571,
+   "epoch_bjd": 2459422.907793,
+   "label": "planet",
+   "period": 3.24324876796633,
+   "tic": 27318774,
+   "toi": "4471.01"
+  },
+  {
+   "depth_ppm": 8200.0,
+   "disposition": "CP",
+   "dur_h": 1.61,
+   "epoch_bjd": 2459604.77275,
+   "label": "planet",
+   "period": 4.6747218,
+   "tic": 458419328,
+   "toi": "3785.01"
+  },
+  {
+   "depth_ppm": 18848.5607395234,
+   "disposition": "CP",
+   "dur_h": 1.24917514298097,
+   "epoch_bjd": 2459115.976073,
+   "label": "planet",
+   "period": 3.07668346844733,
+   "tic": 212957629,
+   "toi": "2406.01"
+  },
+  {
+   "depth_ppm": 21483.7462243155,
+   "disposition": "KP",
+   "dur_h": 2.73709593885612,
+   "epoch_bjd": 2459853.969135,
+   "label": "planet",
+   "period": 4.00882450354233,
+   "tic": 267650535,
+   "toi": "3597.01"
+  },
+  {
+   "depth_ppm": 34476.0907387218,
+   "disposition": "KP",
+   "dur_h": 2.12249573823356,
+   "epoch_bjd": 2459421.60304,
+   "label": "planet",
+   "period": 2.0523416565289,
+   "tic": 268924036,
+   "toi": "4490.01"
+  },
+  {
+   "depth_ppm": 16934.666549992024,
+   "disposition": "KP",
+   "dur_h": 1.796558786782788,
+   "epoch_bjd": 2460316.692852,
+   "label": "planet",
+   "period": 4.959174000711601,
+   "tic": 26584326,
+   "toi": "7904.01"
+  },
+  {
+   "depth_ppm": 14915.6943721624,
+   "disposition": "KP",
+   "dur_h": 2.45791974336396,
+   "epoch_bjd": 2458656.987874,
+   "label": "planet",
+   "period": 3.13167354483516,
+   "tic": 201642601,
+   "toi": "1067.01"
+  },
+  {
+   "depth_ppm": 11391.7385882465,
+   "disposition": "KP",
+   "dur_h": 3.18065015330919,
+   "epoch_bjd": 2459422.607769,
+   "label": "planet",
+   "period": 3.57875698546331,
+   "tic": 159098316,
+   "toi": "4475.01"
+  },
+  {
+   "depth_ppm": 1048.0,
+   "disposition": "CP",
+   "dur_h": 1.196,
+   "epoch_bjd": 2460011.629018,
+   "label": "planet",
+   "period": 3.9306027,
+   "tic": 413248763,
+   "toi": "562.01"
+  },
+  {
+   "depth_ppm": 11134.570645948068,
+   "disposition": "KP",
+   "dur_h": 1.53648829724326,
+   "epoch_bjd": 2459911.415883,
+   "label": "planet",
+   "period": 1.9023162410332728,
+   "tic": 259506033,
+   "toi": "3705.01"
+  },
+  {
+   "depth_ppm": 10156.5613928313,
+   "disposition": "KP",
+   "dur_h": 3.57108929808516,
+   "epoch_bjd": 2459421.606981,
+   "label": "planet",
+   "period": 3.23469439654228,
+   "tic": 27916356,
+   "toi": "3534.01"
+  },
+  {
+   "depth_ppm": 6060.0,
+   "disposition": "CP",
+   "dur_h": 3.777,
+   "epoch_bjd": 2459736.999544,
+   "label": "planet",
+   "period": 6.5440665,
+   "tic": 258510872,
+   "toi": "1885.01"
+  },
+  {
+   "depth_ppm": 21070.0,
+   "disposition": "KP",
+   "dur_h": 1.967,
+   "epoch_bjd": 2459278.312088,
+   "label": "planet",
+   "period": 1.3666563,
+   "tic": 19684256,
+   "toi": "1901.01"
+  },
+  {
+   "depth_ppm": 7778.0,
+   "disposition": "KP",
+   "dur_h": 2.287,
+   "epoch_bjd": 2460256.812967,
+   "label": "planet",
+   "period": 2.9956366,
+   "tic": 178217113,
+   "toi": "5086.01"
+  },
+  {
+   "depth_ppm": 221.0,
+   "disposition": "CP",
+   "dur_h": 1.035,
+   "epoch_bjd": 2460233.36735,
+   "label": "planet",
+   "period": 0.9260632,
+   "tic": 333657795,
+   "toi": "4524.01"
+  },
+  {
+   "depth_ppm": 7383.186707722045,
+   "disposition": "KP",
+   "dur_h": 3.5663951026824012,
+   "epoch_bjd": 2460803.361443,
+   "label": "planet",
+   "period": 1.915525757560286,
+   "tic": 12611594,
+   "toi": "7493.01"
+  },
+  {
+   "depth_ppm": 9368.38877042408,
+   "disposition": "KP",
+   "dur_h": 3.63413878980795,
+   "epoch_bjd": 2459767.927156,
+   "label": "planet",
+   "period": 3.5539283440893,
+   "tic": 159742538,
+   "toi": "2124.01"
+  },
+  {
+   "depth_ppm": 16316.0231993151,
+   "disposition": "KP",
+   "dur_h": 2.72075803945963,
+   "epoch_bjd": 2459940.374302,
+   "label": "planet",
+   "period": 3.69155898990421,
+   "tic": 147797743,
+   "toi": "6072.01"
+  },
+  {
+   "depth_ppm": 2078.14259812213,
+   "disposition": "CP",
+   "dur_h": 3.31957772886794,
+   "epoch_bjd": 2458440.630295,
+   "label": "planet",
+   "period": 12.4610086397464,
+   "tic": 31374837,
+   "toi": "431.01"
+  },
+  {
+   "depth_ppm": 13144.5900549739,
+   "disposition": "KP",
+   "dur_h": 2.3678870525181,
+   "epoch_bjd": 2459037.141234,
+   "label": "planet",
+   "period": 2.22505138138042,
+   "tic": 467971286,
+   "toi": "2204.01"
+  },
+  {
+   "depth_ppm": 2188.61,
+   "disposition": "FP",
+   "dur_h": 2.871,
+   "epoch_bjd": 2458684.76284,
+   "label": "false_positive",
+   "period": 1.49861,
+   "tic": 287190564,
+   "toi": "1309.01"
+  },
+  {
+   "depth_ppm": 1020.0,
+   "disposition": "FP",
+   "dur_h": 3.32,
+   "epoch_bjd": 2458791.81704,
+   "label": "false_positive",
+   "period": 2.27456,
+   "tic": 245462406,
+   "toi": "1561.01"
+  },
+  {
+   "depth_ppm": 27240.0,
+   "disposition": "FP",
+   "dur_h": 2.723,
+   "epoch_bjd": 2459823.570109,
+   "label": "false_positive",
+   "period": 1.109435,
+   "tic": 380517859,
+   "toi": "5867.01"
+  },
+  {
+   "depth_ppm": 16964.0,
+   "disposition": "FP",
+   "dur_h": 4.537,
+   "epoch_bjd": 2459845.510624,
+   "label": "false_positive",
+   "period": 4.0938735,
+   "tic": 423903685,
+   "toi": "6143.01"
+  },
+  {
+   "depth_ppm": 4090.0,
+   "disposition": "FP",
+   "dur_h": 1.789,
+   "epoch_bjd": 2459212.045265,
+   "label": "false_positive",
+   "period": 1.1472535,
+   "tic": 280212554,
+   "toi": "2743.01"
+  },
+  {
+   "depth_ppm": 2660.0,
+   "disposition": "FP",
+   "dur_h": 2.068,
+   "epoch_bjd": 2458764.94054,
+   "label": "false_positive",
+   "period": 0.8229,
+   "tic": 312259170,
+   "toi": "1529.01"
+  },
+  {
+   "depth_ppm": 6290.0,
+   "disposition": "FP",
+   "dur_h": 4.664,
+   "epoch_bjd": 2458757.57084,
+   "label": "false_positive",
+   "period": 3.0373017,
+   "tic": 295413003,
+   "toi": "3581.01"
+  },
+  {
+   "depth_ppm": 524.852,
+   "disposition": "FP",
+   "dur_h": 0.636,
+   "epoch_bjd": 2458683.94707,
+   "label": "false_positive",
+   "period": 0.73774,
+   "tic": 48188920,
+   "toi": "1159.01"
+  },
+  {
+   "depth_ppm": 39070.0,
+   "disposition": "FP",
+   "dur_h": 3.333,
+   "epoch_bjd": 2459645.758477,
+   "label": "false_positive",
+   "period": 13.0518467,
+   "tic": 373729723,
+   "toi": "5640.01"
+  },
+  {
+   "depth_ppm": 1150.0,
+   "disposition": "FP",
+   "dur_h": 2.706,
+   "epoch_bjd": 2459819.789519,
+   "label": "false_positive",
+   "period": 4.0157492,
+   "tic": 330332501,
+   "toi": "1328.01"
+  },
+  {
+   "depth_ppm": 19601.2829645848,
+   "disposition": "FP",
+   "dur_h": 2.16272291837824,
+   "epoch_bjd": 2460340.791704,
+   "label": "false_positive",
+   "period": 1.97406135772377,
+   "tic": 67247610,
+   "toi": "3528.01"
+  },
+  {
+   "depth_ppm": 1015.0,
+   "disposition": "FP",
+   "dur_h": 2.598,
+   "epoch_bjd": 2459126.7692,
+   "label": "false_positive",
+   "period": 1.10223,
+   "tic": 30312676,
+   "toi": "817.01"
+  },
+  {
+   "depth_ppm": 2800.5248691545107,
+   "disposition": "FP",
+   "dur_h": 1.9593250899678887,
+   "epoch_bjd": 2460772.766105,
+   "label": "false_positive",
+   "period": 1.1882681205393177,
+   "tic": 459850897,
+   "toi": "3503.01"
+  },
+  {
+   "depth_ppm": 9160.0,
+   "disposition": "FP",
+   "dur_h": 1.846,
+   "epoch_bjd": 2458731.568477,
+   "label": "false_positive",
+   "period": 0.8912218,
+   "tic": 373576942,
+   "toi": "3525.01"
+  },
+  {
+   "depth_ppm": 470.0,
+   "disposition": "FP",
+   "dur_h": 2.222,
+   "epoch_bjd": 2458764.8746,
+   "label": "false_positive",
+   "period": 1.83641,
+   "tic": 444415148,
+   "toi": "1585.01"
+  },
+  {
+   "depth_ppm": 1961.318203,
+   "disposition": "FP",
+   "dur_h": 2.012261,
+   "epoch_bjd": 2458711.815604,
+   "label": "false_positive",
+   "period": 1.283251,
+   "tic": 267561446,
+   "toi": "1284.01"
+  },
+  {
+   "depth_ppm": 720.0,
+   "disposition": "FP",
+   "dur_h": 1.589,
+   "epoch_bjd": 2459199.159811,
+   "label": "false_positive",
+   "period": 1.3228701,
+   "tic": 189013222,
+   "toi": "949.01"
+  },
+  {
+   "depth_ppm": 18279.5176542606,
+   "disposition": "FP",
+   "dur_h": 10.6336017912165,
+   "epoch_bjd": 2459692.968529,
+   "label": "false_positive",
+   "period": 27.9102929440988,
+   "tic": 356868487,
+   "toi": "4591.01"
+  },
+  {
+   "depth_ppm": 14130.0,
+   "disposition": "FP",
+   "dur_h": 1.139,
+   "epoch_bjd": 2458814.425212,
+   "label": "false_positive",
+   "period": 3.6923071,
+   "tic": 458876004,
+   "toi": "3677.01"
+  },
+  {
+   "depth_ppm": 5190.0,
+   "disposition": "FP",
+   "dur_h": 2.636,
+   "epoch_bjd": 2458838.180194,
+   "label": "false_positive",
+   "period": 1.6882863,
+   "tic": 27244707,
+   "toi": "3759.01"
+  },
+  {
+   "depth_ppm": 580.0,
+   "disposition": "FP",
+   "dur_h": 1.51,
+   "epoch_bjd": 2458766.42545,
+   "label": "false_positive",
+   "period": 1.45655,
+   "tic": 327577308,
+   "toi": "2061.01"
+  },
+  {
+   "depth_ppm": 4982.0,
+   "disposition": "FP",
+   "dur_h": 4.988,
+   "epoch_bjd": 2459986.476263,
+   "label": "false_positive",
+   "period": 22.6384642,
+   "tic": 131979339,
+   "toi": "586.01"
+  },
+  {
+   "depth_ppm": 4488.0,
+   "disposition": "FP",
+   "dur_h": 1.25,
+   "epoch_bjd": 2460500.349484,
+   "label": "false_positive",
+   "period": 4.9131459,
+   "tic": 18574158,
+   "toi": "7051.01"
+  },
+  {
+   "depth_ppm": 16930.0,
+   "disposition": "FP",
+   "dur_h": 2.032,
+   "epoch_bjd": 2458327.85012,
+   "label": "false_positive",
+   "period": 2.23294,
+   "tic": 260476837,
+   "toi": "935.01"
+  },
+  {
+   "depth_ppm": 3211.46735595023,
+   "disposition": "FP",
+   "dur_h": 1.50847571616982,
+   "epoch_bjd": 2460314.561034,
+   "label": "false_positive",
+   "period": 2.78794504620021,
+   "tic": 153896150,
+   "toi": "4123.01"
+  },
+  {
+   "depth_ppm": 16900.0,
+   "disposition": "FP",
+   "dur_h": 2.454,
+   "epoch_bjd": 2460570.968533,
+   "label": "false_positive",
+   "period": 7.5414411,
+   "tic": 10552342,
+   "toi": "7373.01"
+  },
+  {
+   "depth_ppm": 7460.0,
+   "disposition": "FP",
+   "dur_h": 0.384,
+   "epoch_bjd": 2459786.271014,
+   "label": "false_positive",
+   "period": 3.9997367,
+   "tic": 151728428,
+   "toi": "5850.01"
+  },
+  {
+   "depth_ppm": 9640.0,
+   "disposition": "FP",
+   "dur_h": 3.128,
+   "epoch_bjd": 2459444.951847,
+   "label": "false_positive",
+   "period": 2.5313956,
+   "tic": 291147951,
+   "toi": "3541.01"
+  },
+  {
+   "depth_ppm": 2190.0,
+   "disposition": "FP",
+   "dur_h": 3.414,
+   "epoch_bjd": 2459199.593066,
+   "label": "false_positive",
+   "period": 11.3543085,
+   "tic": 1449756,
+   "toi": "2480.01"
+  },
+  {
+   "depth_ppm": 17479.60533057,
+   "disposition": "FP",
+   "dur_h": 3.55683340369076,
+   "epoch_bjd": 2459230.149086,
+   "label": "false_positive",
+   "period": 8.41348556875335,
+   "tic": 341729521,
+   "toi": "997.01"
+  },
+  {
+   "depth_ppm": 5107.0,
+   "disposition": "FP",
+   "dur_h": 1.162,
+   "epoch_bjd": 2460309.126842,
+   "label": "false_positive",
+   "period": 1.8819016,
+   "tic": 55390413,
+   "toi": "6994.01"
+  },
+  {
+   "depth_ppm": 4065.0,
+   "disposition": "FP",
+   "dur_h": 2.903,
+   "epoch_bjd": 2459848.690225,
+   "label": "false_positive",
+   "period": 3.1256662,
+   "tic": 364408162,
+   "toi": "6116.01"
+  },
+  {
+   "depth_ppm": 95188.55119042545,
+   "disposition": "FP",
+   "dur_h": 0.8232009096553906,
+   "epoch_bjd": 2459036.443185,
+   "label": "false_positive",
+   "period": 0.6743497717337342,
+   "tic": 38680052,
+   "toi": "2208.01"
+  },
+  {
+   "depth_ppm": 390.0,
+   "disposition": "FP",
+   "dur_h": 0.724,
+   "epoch_bjd": 2459086.60982,
+   "label": "false_positive",
+   "period": 0.98656,
+   "tic": 293527670,
+   "toi": "2323.01"
+  },
+  {
+   "depth_ppm": 15002.165962657204,
+   "disposition": "FP",
+   "dur_h": 2.0137345574284895,
+   "epoch_bjd": 2459089.65573,
+   "label": "false_positive",
+   "period": 3.781568327083024,
+   "tic": 2758565,
+   "toi": "287.01"
+  },
+  {
+   "depth_ppm": 192007.95979999262,
+   "disposition": "FP",
+   "dur_h": 0.5003468989543889,
+   "epoch_bjd": 2458738.738252,
+   "label": "false_positive",
+   "period": 0.5732797249602617,
+   "tic": 298666530,
+   "toi": "1729.01"
+  },
+  {
+   "depth_ppm": 8110.0,
+   "disposition": "FP",
+   "dur_h": 4.995,
+   "epoch_bjd": 2459549.304788,
+   "label": "false_positive",
+   "period": 4.6498719,
+   "tic": 247873937,
+   "toi": "4738.01"
+  },
+  {
+   "depth_ppm": 5470.0,
+   "disposition": "FP",
+   "dur_h": 6.549,
+   "epoch_bjd": 2458791.58678,
+   "label": "false_positive",
+   "period": 1.97741,
+   "tic": 348135793,
+   "toi": "1578.01"
+  },
+  {
+   "depth_ppm": 8769.524022129272,
+   "disposition": "FP",
+   "dur_h": 4.519466218274092,
+   "epoch_bjd": 2458931.120263,
+   "label": "false_positive",
+   "period": 9.146835533280864,
+   "tic": 258871793,
+   "toi": "1843.01"
+  },
+  {
+   "depth_ppm": 35800.0,
+   "disposition": "FP",
+   "dur_h": 5.331,
+   "epoch_bjd": 2459327.095663,
+   "label": "false_positive",
+   "period": 4.5300175,
+   "tic": 376740324,
+   "toi": "3085.01"
+  },
+  {
+   "depth_ppm": 4741.301706992707,
+   "disposition": "FP",
+   "dur_h": 4.942178345990159,
+   "epoch_bjd": 2459430.354996,
+   "label": "false_positive",
+   "period": 11.076508089784403,
+   "tic": 405904232,
+   "toi": "1312.01"
+  },
+  {
+   "depth_ppm": 1460.0,
+   "disposition": "FP",
+   "dur_h": 2.39,
+   "epoch_bjd": 2459847.780759,
+   "label": "false_positive",
+   "period": 2.7536237,
+   "tic": 410528770,
+   "toi": "1502.01"
+  },
+  {
+   "depth_ppm": 4500.0,
+   "disposition": "FP",
+   "dur_h": 2.127,
+   "epoch_bjd": 2459801.155922,
+   "label": "false_positive",
+   "period": 15.4159906,
+   "tic": 467006627,
+   "toi": "5920.01"
+  },
+  {
+   "depth_ppm": 42550.0,
+   "disposition": "FP",
+   "dur_h": 2.684,
+   "epoch_bjd": 2459276.406959,
+   "label": "false_positive",
+   "period": 3.190373,
+   "tic": 60074373,
+   "toi": "4817.01"
+  },
+  {
+   "depth_ppm": 8390.203821886387,
+   "disposition": "FP",
+   "dur_h": 1.7830000000000001,
+   "epoch_bjd": 2459093.605469,
+   "label": "false_positive",
+   "period": 5.674832673194568,
+   "tic": 115242351,
+   "toi": "297.01"
+  },
+  {
+   "depth_ppm": 2992.0,
+   "disposition": "FP",
+   "dur_h": 1.897,
+   "epoch_bjd": 2459852.594597,
+   "label": "false_positive",
+   "period": 4.5016419,
+   "tic": 100769500,
+   "toi": "6128.01"
+  },
+  {
+   "depth_ppm": 2192.0,
+   "disposition": "FP",
+   "dur_h": 1.382,
+   "epoch_bjd": 2460555.161485,
+   "label": "false_positive",
+   "period": 1.6831237,
+   "tic": 166099360,
+   "toi": "7255.01"
+  },
+  {
+   "depth_ppm": 6010.0,
+   "disposition": "FP",
+   "dur_h": 7.75,
+   "epoch_bjd": 2459014.36854,
+   "label": "false_positive",
+   "period": 15.64643,
+   "tic": 23389848,
+   "toi": "2151.01"
+  },
+  {
+   "depth_ppm": 790.0,
+   "disposition": "FP",
+   "dur_h": 2.425,
+   "epoch_bjd": 2458491.82839,
+   "label": "false_positive",
+   "period": 1.27997,
+   "tic": 409459226,
+   "toi": "973.01"
+  },
+  {
+   "depth_ppm": 1590.0,
+   "disposition": "FP",
+   "dur_h": 1.607,
+   "epoch_bjd": 2459880.31948,
+   "label": "false_positive",
+   "period": 1.5166573,
+   "tic": 127425841,
+   "toi": "1545.01"
+  },
+  {
+   "depth_ppm": 650.0,
+   "disposition": "FP",
+   "dur_h": 2.169,
+   "epoch_bjd": 2458818.74012,
+   "label": "false_positive",
+   "period": 1.69433,
+   "tic": 368536386,
+   "toi": "1666.01"
+  },
+  {
+   "depth_ppm": 9843.13301154031,
+   "disposition": "FP",
+   "dur_h": 2.30057746692248,
+   "epoch_bjd": 2459549.76003,
+   "label": "false_positive",
+   "period": 3.67548152883421,
+   "tic": 138497780,
+   "toi": "3808.01"
+  },
+  {
+   "depth_ppm": 2745.5,
+   "disposition": "FP",
+   "dur_h": 2.497,
+   "epoch_bjd": 2458518.10991,
+   "label": "false_positive",
+   "period": 0.83707,
+   "tic": 119081096,
+   "toi": "716.01"
+  },
+  {
+   "depth_ppm": 1682.0,
+   "disposition": "FP",
+   "dur_h": 2.462,
+   "epoch_bjd": 2460580.284648,
+   "label": "false_positive",
+   "period": 2.2175244,
+   "tic": 257052211,
+   "toi": "7350.01"
+  },
+  {
+   "depth_ppm": 4248.0,
+   "disposition": "FP",
+   "dur_h": 2.321,
+   "epoch_bjd": 2460146.990136,
+   "label": "false_positive",
+   "period": 2.4545635,
+   "tic": 446549905,
+   "toi": "1110.01"
+  },
+  {
+   "depth_ppm": 6398.606421047776,
+   "disposition": "FP",
+   "dur_h": 10.045156248101673,
+   "epoch_bjd": 2460321.232178,
+   "label": "false_positive",
+   "period": 17.218994006962262,
+   "tic": 273774284,
+   "toi": "5910.01"
+  },
+  {
+   "depth_ppm": 25042.962088987064,
+   "disposition": "FP",
+   "dur_h": 3.202980420170306,
+   "epoch_bjd": 2460880.42294,
+   "label": "false_positive",
+   "period": 4.817068725295287,
+   "tic": 300871545,
+   "toi": "184.01"
+  },
+  {
+   "depth_ppm": 1070.0,
+   "disposition": "FP",
+   "dur_h": 2.649,
+   "epoch_bjd": 2458738.95028,
+   "label": "false_positive",
+   "period": 6.72694,
+   "tic": 387413037,
+   "toi": "1523.01"
+  },
+  {
+   "depth_ppm": 960.0,
+   "disposition": "FP",
+   "dur_h": 2.62,
+   "epoch_bjd": 2459277.091098,
+   "label": "false_positive",
+   "period": 1.3955317,
+   "tic": 132320310,
+   "toi": "3436.01"
+  },
+  {
+   "depth_ppm": 49560.0,
+   "disposition": "FP",
+   "dur_h": 3.278,
+   "epoch_bjd": 2458835.622721,
+   "label": "false_positive",
+   "period": 8.9279009,
+   "tic": 286696848,
+   "toi": "3742.01"
+  },
+  {
+   "depth_ppm": 5155.29731079352,
+   "disposition": "FP",
+   "dur_h": 0.985340200190892,
+   "epoch_bjd": 2459501.092732,
+   "label": "false_positive",
+   "period": 1.05909936358153,
+   "tic": 239136269,
+   "toi": "3810.01"
+  },
+  {
+   "depth_ppm": 504062.379922048,
+   "disposition": "FP",
+   "dur_h": 1.020674321877,
+   "epoch_bjd": 2459175.406024,
+   "label": "false_positive",
+   "period": 1.94260032314713,
+   "tic": 686072378,
+   "toi": "2438.01"
+  },
+  {
+   "depth_ppm": 8182.0,
+   "disposition": "FP",
+   "dur_h": 2.414,
+   "epoch_bjd": 2460421.843189,
+   "label": "false_positive",
+   "period": 3.0436916,
+   "tic": 365712006,
+   "toi": "7114.01"
+  },
+  {
+   "depth_ppm": 290.0,
+   "disposition": "FP",
+   "dur_h": 1.963,
+   "epoch_bjd": 2458327.45003,
+   "label": "false_positive",
+   "period": 2.5852,
+   "tic": 261258875,
+   "toi": "927.01"
+  },
+  {
+   "depth_ppm": 12382.987057581475,
+   "disposition": "FP",
+   "dur_h": 2.856594253538313,
+   "epoch_bjd": 2460749.603077,
+   "label": "false_positive",
+   "period": 3.536582441776401,
+   "tic": 372596796,
+   "toi": "3181.01"
+  },
+  {
+   "depth_ppm": 6051.0,
+   "disposition": "FP",
+   "dur_h": 2.293,
+   "epoch_bjd": 2459905.714944,
+   "label": "false_positive",
+   "period": 4.0104917,
+   "tic": 444413256,
+   "toi": "3989.01"
+  },
+  {
+   "depth_ppm": 954.060325,
+   "disposition": "FP",
+   "dur_h": 0.774288,
+   "epoch_bjd": 2458325.342966,
+   "label": "false_positive",
+   "period": 0.62425,
+   "tic": 316937670,
+   "toi": "221.01"
+  },
+  {
+   "depth_ppm": 10539.0192793982,
+   "disposition": "FP",
+   "dur_h": 9.84641229425166,
+   "epoch_bjd": 2459211.732146,
+   "label": "false_positive",
+   "period": 12.8379689423837,
+   "tic": 140830390,
+   "toi": "1072.01"
+  },
+  {
+   "depth_ppm": 1168.0,
+   "disposition": "FP",
+   "dur_h": 1.656,
+   "epoch_bjd": 2460422.845579,
+   "label": "false_positive",
+   "period": 2.1853174,
+   "tic": 197650870,
+   "toi": "1481.01"
+  },
+  {
+   "depth_ppm": 40640.0,
+   "disposition": "FP",
+   "dur_h": 6.035,
+   "epoch_bjd": 2459262.045754,
+   "label": "false_positive",
+   "period": 8.4915117,
+   "tic": 146261607,
+   "toi": "591.01"
+  },
+  {
+   "depth_ppm": 6100.0,
+   "disposition": "FP",
+   "dur_h": 4.164,
+   "epoch_bjd": 2458760.818232,
+   "label": "false_positive",
+   "period": 6.0027375,
+   "tic": 239638934,
+   "toi": "2571.01"
+  },
+  {
+   "depth_ppm": 28870.0,
+   "disposition": "FP",
+   "dur_h": 2.524,
+   "epoch_bjd": 2460122.219768,
+   "label": "false_positive",
+   "period": 2.5950111,
+   "tic": 299876474,
+   "toi": "6750.01"
+  },
+  {
+   "depth_ppm": 3170.0,
+   "disposition": "FP",
+   "dur_h": 1.962,
+   "epoch_bjd": 2459964.80591,
+   "label": "false_positive",
+   "period": 2.5057108,
+   "tic": 82302240,
+   "toi": "4255.01"
+  },
+  {
+   "depth_ppm": 1105.760867,
+   "disposition": "FP",
+   "dur_h": 2.860293,
+   "epoch_bjd": 2458657.999179,
+   "label": "false_positive",
+   "period": 5.742625,
+   "tic": 112395568,
+   "toi": "1053.01"
+  },
+  {
+   "depth_ppm": 1956.6215347368372,
+   "disposition": "FP",
+   "dur_h": 2.2804171236722213,
+   "epoch_bjd": 2458687.926051,
+   "label": "false_positive",
+   "period": 5.546089293505985,
+   "tic": 158555987,
+   "toi": "4594.01"
+  },
+  {
+   "depth_ppm": 11342.0,
+   "disposition": "FP",
+   "dur_h": 4.407,
+   "epoch_bjd": 2460532.301638,
+   "label": "false_positive",
+   "period": 6.8782937,
+   "tic": 51318828,
+   "toi": "7247.01"
+  },
+  {
+   "depth_ppm": 1948.0,
+   "disposition": "FP",
+   "dur_h": 3.482,
+   "epoch_bjd": 2459974.937344,
+   "label": "false_positive",
+   "period": 10.4137962,
+   "tic": 196286587,
+   "toi": "592.01"
+  },
+  {
+   "depth_ppm": 7420.0,
+   "disposition": "FP",
+   "dur_h": 3.963,
+   "epoch_bjd": 2459380.93326,
+   "label": "false_positive",
+   "period": 5.7626055,
+   "tic": 384386061,
+   "toi": "4281.01"
+  },
+  {
+   "depth_ppm": 8643.10164549566,
+   "disposition": "FP",
+   "dur_h": 2.43775826059659,
+   "epoch_bjd": 2460185.36556,
+   "label": "false_positive",
+   "period": 3.42310017313899,
+   "tic": 220435095,
+   "toi": "147.01"
+  },
+  {
+   "depth_ppm": 384.10923892323086,
+   "disposition": "FP",
+   "dur_h": 1.7788577082245902,
+   "epoch_bjd": 2458712.386403,
+   "label": "false_positive",
+   "period": 1.789117725178543,
+   "tic": 279982557,
+   "toi": "2097.01"
+  },
+  {
+   "depth_ppm": 1420.0,
+   "disposition": "FP",
+   "dur_h": 2.287,
+   "epoch_bjd": 2458813.485731,
+   "label": "false_positive",
+   "period": 1.5492212,
+   "tic": 453230066,
+   "toi": "3643.01"
+  },
+  {
+   "depth_ppm": 16339.534786253173,
+   "disposition": "FP",
+   "dur_h": 2.9029880044961125,
+   "epoch_bjd": 2459967.138723,
+   "label": "false_positive",
+   "period": 7.79254478205127,
+   "tic": 340700241,
+   "toi": "2944.01"
+  },
+  {
+   "depth_ppm": 22150.0,
+   "disposition": "FP",
+   "dur_h": 3.615,
+   "epoch_bjd": 2459210.630135,
+   "label": "false_positive",
+   "period": 3.7804749,
+   "tic": 36574157,
+   "toi": "2775.01"
+  },
+  {
+   "depth_ppm": 8350.0,
+   "disposition": "FP",
+   "dur_h": 3.228,
+   "epoch_bjd": 2459261.801216,
+   "label": "false_positive",
+   "period": 8.30792,
+   "tic": 385624852,
+   "toi": "1041.01"
+  },
+  {
+   "depth_ppm": 15360.0,
+   "disposition": "FP",
+   "dur_h": 2.462,
+   "epoch_bjd": 2458680.4761,
+   "label": "false_positive",
+   "period": 2.3651663,
+   "tic": 58046864,
+   "toi": "3343.01"
+  },
+  {
+   "depth_ppm": 7318.45677888596,
+   "disposition": "FP",
+   "dur_h": 2.62136843449996,
+   "epoch_bjd": 2460286.361991,
+   "label": "false_positive",
+   "period": 2.12631672285692,
+   "tic": 321436679,
+   "toi": "3733.01"
+  },
+  {
+   "depth_ppm": 31095.0,
+   "disposition": "FP",
+   "dur_h": 0.95,
+   "epoch_bjd": 2459935.162255,
+   "label": "false_positive",
+   "period": 1.6197991,
+   "tic": 274002141,
+   "toi": "6368.01"
+  },
+  {
+   "depth_ppm": 23529.8,
+   "disposition": "FP",
+   "dur_h": 1.571,
+   "epoch_bjd": 2458326.05107,
+   "label": "false_positive",
+   "period": 1.55028,
+   "tic": 139285736,
+   "toi": "377.01"
+  },
+  {
+   "depth_ppm": 1370.0,
+   "disposition": "FP",
+   "dur_h": 2.986,
+   "epoch_bjd": 2458822.09874,
+   "label": "false_positive",
+   "period": 9.1505,
+   "tic": 122485078,
+   "toi": "1650.01"
+  },
+  {
+   "depth_ppm": 20750.0,
+   "disposition": "FP",
+   "dur_h": 3.733,
+   "epoch_bjd": 2459544.881796,
+   "label": "false_positive",
+   "period": 8.493027,
+   "tic": 229285649,
+   "toi": "2591.01"
+  },
+  {
+   "depth_ppm": 29281.2259568654,
+   "disposition": "FP",
+   "dur_h": 2.96785421218809,
+   "epoch_bjd": 2459605.774678,
+   "label": "false_positive",
+   "period": 8.20648666119672,
+   "tic": 373614579,
+   "toi": "3799.01"
+  },
+  {
+   "depth_ppm": 1877.0,
+   "disposition": "FP",
+   "dur_h": 3.416,
+   "epoch_bjd": 2460555.836709,
+   "label": "false_positive",
+   "period": 2.503415,
+   "tic": 265887000,
+   "toi": "7314.01"
+  },
+  {
+   "depth_ppm": 24716.69498844005,
+   "disposition": "FP",
+   "dur_h": 6.400684859872037,
+   "epoch_bjd": 2460697.576014,
+   "label": "false_positive",
+   "period": 21.745616865666015,
+   "tic": 132766482,
+   "toi": "7614.01"
+  },
+  {
+   "depth_ppm": 892.0,
+   "disposition": "FP",
+   "dur_h": 2.868,
+   "epoch_bjd": 2459984.008322,
+   "label": "false_positive",
+   "period": 3.0519843,
+   "tic": 35883621,
+   "toi": "6094.01"
+  },
+  {
+   "depth_ppm": 6193.0,
+   "disposition": "FP",
+   "dur_h": 0.884,
+   "epoch_bjd": 2460277.924101,
+   "label": "false_positive",
+   "period": 3.9602774,
+   "tic": 277871306,
+   "toi": "2664.01"
+  },
+  {
+   "depth_ppm": 4970.0,
+   "disposition": "FP",
+   "dur_h": 1.476,
+   "epoch_bjd": 2459252.322453,
+   "label": "false_positive",
+   "period": 1.0435229,
+   "tic": 32408928,
+   "toi": "4213.01"
+  },
+  {
+   "depth_ppm": 3290.0,
+   "disposition": "FP",
+   "dur_h": 1.18,
+   "epoch_bjd": 2459279.259801,
+   "label": "false_positive",
+   "period": 0.9855374,
+   "tic": 268439377,
+   "toi": "4829.01"
+  },
+  {
+   "depth_ppm": 18890.4,
+   "disposition": "FP",
+   "dur_h": 2.713,
+   "epoch_bjd": 2458439.97961,
+   "label": "false_positive",
+   "period": 2.24704,
+   "tic": 38686737,
+   "toi": "432.01"
+  },
+  {
+   "depth_ppm": 310.0,
+   "disposition": "FP",
+   "dur_h": 1.079,
+   "epoch_bjd": 2459304.022578,
+   "label": "false_positive",
+   "period": 0.8133123,
+   "tic": 341272282,
+   "toi": "4268.01"
+  },
+  {
+   "depth_ppm": 2730.0,
+   "disposition": "FP",
+   "dur_h": 1.632,
+   "epoch_bjd": 2458791.36882,
+   "label": "false_positive",
+   "period": 0.99837,
+   "tic": 332154944,
+   "toi": "1577.01"
+  },
+  {
+   "depth_ppm": 15966.444216458365,
+   "disposition": "FP",
+   "dur_h": 2.8106979218590595,
+   "epoch_bjd": 2460830.970144,
+   "label": "false_positive",
+   "period": 3.5504651376552774,
+   "tic": 360816293,
+   "toi": "3146.01"
+  },
+  {
+   "depth_ppm": 26891.1,
+   "disposition": "FP",
+   "dur_h": 2.132,
+   "epoch_bjd": 2458496.16829,
+   "label": "false_positive",
+   "period": 4.79586,
+   "tic": 265077027,
+   "toi": "961.01"
+  },
+  {
+   "depth_ppm": 225793.1060957756,
+   "disposition": "FP",
+   "dur_h": 1.0905964574576812,
+   "epoch_bjd": 2458545.448428,
+   "label": "false_positive",
+   "period": 4.7535387557656765,
+   "tic": 146846569,
+   "toi": "734.01"
+  },
+  {
+   "depth_ppm": 670.0,
+   "disposition": "FP",
+   "dur_h": 2.122,
+   "epoch_bjd": 2459852.148977,
+   "label": "false_positive",
+   "period": 1.748054,
+   "tic": 357457104,
+   "toi": "1330.01"
+  },
+  {
+   "depth_ppm": 1406.0,
+   "disposition": "FP",
+   "dur_h": 2.166,
+   "epoch_bjd": 2460556.995021,
+   "label": "false_positive",
+   "period": 1.8296155,
+   "tic": 294176967,
+   "toi": "1170.01"
+  },
+  {
+   "depth_ppm": 538.0,
+   "disposition": "FP",
+   "dur_h": 4.556,
+   "epoch_bjd": 2460282.740869,
+   "label": "false_positive",
+   "period": 15.1771428,
+   "tic": 377024332,
+   "toi": "6876.01"
+  },
+  {
+   "depth_ppm": 1240.0,
+   "disposition": "FP",
+   "dur_h": 1.844,
+   "epoch_bjd": 2458600.59694,
+   "label": "false_positive",
+   "period": 0.88958,
+   "tic": 334911765,
+   "toi": "1956.01"
+  },
+  {
+   "depth_ppm": 9450.0,
+   "disposition": "FP",
+   "dur_h": 1.019,
+   "epoch_bjd": 2459527.018825,
+   "label": "false_positive",
+   "period": 9.4813433,
+   "tic": 350043412,
+   "toi": "5131.01"
+  },
+  {
+   "depth_ppm": 2880.0,
+   "disposition": "FP",
+   "dur_h": 3.821,
+   "epoch_bjd": 2458981.5001,
+   "label": "false_positive",
+   "period": 2.2437501,
+   "tic": 312548415,
+   "toi": "3981.01"
+  },
+  {
+   "depth_ppm": 22029.0,
+   "disposition": "FP",
+   "dur_h": 6.835,
+   "epoch_bjd": 2460634.945689,
+   "label": "false_positive",
+   "period": 7.8513949,
+   "tic": 1717732429,
+   "toi": "1172.01"
+  },
+  {
+   "depth_ppm": 27860.0,
+   "disposition": "FP",
+   "dur_h": 2.232,
+   "epoch_bjd": 2459252.308895,
+   "label": "false_positive",
+   "period": 2.9646096,
+   "tic": 98286422,
+   "toi": "2835.01"
+  },
+  {
+   "depth_ppm": 660.0,
+   "disposition": "FP",
+   "dur_h": 1.728,
+   "epoch_bjd": 2459910.28504,
+   "label": "false_positive",
+   "period": 1.1062164,
+   "tic": 96165095,
+   "toi": "5345.01"
+  },
+  {
+   "depth_ppm": 1617.22,
+   "disposition": "FP",
+   "dur_h": 3.073,
+   "epoch_bjd": 2458793.38207,
+   "label": "false_positive",
+   "period": 3.01106,
+   "tic": 256414077,
+   "toi": "1566.01"
+  },
+  {
+   "depth_ppm": 565.575422308829,
+   "disposition": "FP",
+   "dur_h": 2.06741640327177,
+   "epoch_bjd": 2459910.5579,
+   "label": "false_positive",
+   "period": 0.680343277777045,
+   "tic": 286561122,
+   "toi": "1658.01"
+  },
+  {
+   "depth_ppm": 7043.27848106574,
+   "disposition": "FP",
+   "dur_h": 5.36399911518071,
+   "epoch_bjd": 2459230.661673,
+   "label": "false_positive",
+   "period": 6.26365006546498,
+   "tic": 144043410,
+   "toi": "2554.01"
+  },
+  {
+   "depth_ppm": 3841.48349684339,
+   "disposition": "FP",
+   "dur_h": 1.45214400200392,
+   "epoch_bjd": 2459989.054751,
+   "label": "false_positive",
+   "period": 0.833497600316224,
+   "tic": 48276576,
+   "toi": "4263.01"
+  },
+  {
+   "depth_ppm": 341.533,
+   "disposition": "FP",
+   "dur_h": 1.588,
+   "epoch_bjd": 2458439.13519,
+   "label": "false_positive",
+   "period": 1.0817,
+   "tic": 143350972,
+   "toi": "440.01"
+  },
+  {
+   "depth_ppm": 3599.10662918903,
+   "disposition": "FP",
+   "dur_h": 1.64348892125475,
+   "epoch_bjd": 2460014.80544,
+   "label": "false_positive",
+   "period": 1.121602114636,
+   "tic": 466318137,
+   "toi": "3153.01"
+  },
+  {
+   "depth_ppm": 9980.0,
+   "disposition": "FP",
+   "dur_h": 5.8,
+   "epoch_bjd": 2458849.115258,
+   "label": "false_positive",
+   "period": 14.9857436,
+   "tic": 393251073,
+   "toi": "3796.01"
+  },
+  {
+   "depth_ppm": 18730.0,
+   "disposition": "FP",
+   "dur_h": 9.504,
+   "epoch_bjd": 2459823.091016,
+   "label": "false_positive",
+   "period": 8.0428575,
+   "tic": 275111900,
+   "toi": "1326.01"
+  },
+  {
+   "depth_ppm": 1446.27536007697,
+   "disposition": "FP",
+   "dur_h": 2.10149144313991,
+   "epoch_bjd": 2459229.684104,
+   "label": "false_positive",
+   "period": 2.65357769264775,
+   "tic": 412259468,
+   "toi": "3357.01"
+  },
+  {
+   "depth_ppm": 760.0,
+   "disposition": "FP",
+   "dur_h": 3.454,
+   "epoch_bjd": 2459932.266567,
+   "label": "false_positive",
+   "period": 3.581083,
+   "tic": 50120414,
+   "toi": "1588.01"
+  },
+  {
+   "depth_ppm": 131000.0,
+   "disposition": "FP",
+   "dur_h": 6.507,
+   "epoch_bjd": 2459183.305376,
+   "label": "false_positive",
+   "period": 17.1217196,
+   "tic": 168871868,
+   "toi": "2442.01"
+  },
+  {
+   "depth_ppm": 6020.0,
+   "disposition": "FP",
+   "dur_h": 4.168,
+   "epoch_bjd": 2459278.824926,
+   "label": "false_positive",
+   "period": 3.5463582,
+   "tic": 190981760,
+   "toi": "3369.01"
+  },
+  {
+   "depth_ppm": 1120.0,
+   "disposition": "FP",
+   "dur_h": 1.67,
+   "epoch_bjd": 2459850.543759,
+   "label": "false_positive",
+   "period": 6.1600888,
+   "tic": 164150539,
+   "toi": "1372.01"
+  },
+  {
+   "depth_ppm": 11750.0,
+   "disposition": "FP",
+   "dur_h": 4.097,
+   "epoch_bjd": 2459273.404704,
+   "label": "false_positive",
+   "period": 11.0701242,
+   "tic": 131036011,
+   "toi": "3372.01"
+  },
+  {
+   "depth_ppm": 420.0,
+   "disposition": "FP",
+   "dur_h": 2.05,
+   "epoch_bjd": 2458791.5299,
+   "label": "false_positive",
+   "period": 0.98999,
+   "tic": 249862365,
+   "toi": "1562.01"
+  },
+  {
+   "depth_ppm": 13145.612134691453,
+   "disposition": "FP",
+   "dur_h": 2.2619245405060537,
+   "epoch_bjd": 2459091.687062,
+   "label": "false_positive",
+   "period": 6.16683440688974,
+   "tic": 9100874,
+   "toi": "307.01"
+  },
+  {
+   "depth_ppm": 3206.60100155666,
+   "disposition": "FP",
+   "dur_h": 1.32611770331108,
+   "epoch_bjd": 2458711.410631,
+   "label": "false_positive",
+   "period": 0.581321957121083,
+   "tic": 408203470,
+   "toi": "1289.01"
+  },
+  {
+   "depth_ppm": 9512.91656191404,
+   "disposition": "FP",
+   "dur_h": 3.23440440847707,
+   "epoch_bjd": 2460287.858395,
+   "label": "false_positive",
+   "period": 4.72622084522307,
+   "tic": 339250695,
+   "toi": "3725.01"
+  },
+  {
+   "depth_ppm": 9840.0,
+   "disposition": "FP",
+   "dur_h": 1.562,
+   "epoch_bjd": 2458708.891857,
+   "label": "false_positive",
+   "period": 1.7113115,
+   "tic": 40779013,
+   "toi": "3512.01"
+  },
+  {
+   "depth_ppm": 22745.5,
+   "disposition": "FP",
+   "dur_h": 5.853,
+   "epoch_bjd": 2458389.0024,
+   "label": "false_positive",
+   "period": 7.06181,
+   "tic": 32283946,
+   "toi": "845.01"
+  },
+  {
+   "depth_ppm": 12982.7214564412,
+   "disposition": "FP",
+   "dur_h": 5.19722263614458,
+   "epoch_bjd": 2459883.679951,
+   "label": "false_positive",
+   "period": 3.68599576499905,
+   "tic": 104195270,
+   "toi": "6696.01"
+  },
+  {
+   "depth_ppm": 11010.0,
+   "disposition": "FP",
+   "dur_h": 2.858,
+   "epoch_bjd": 2458708.663596,
+   "label": "false_positive",
+   "period": 1.7561019,
+   "tic": 86451883,
+   "toi": "3507.01"
+  },
+  {
+   "depth_ppm": 965.317519177823,
+   "disposition": "FP",
+   "dur_h": 0.765739728123979,
+   "epoch_bjd": 2459229.062884,
+   "label": "false_positive",
+   "period": 0.977680523622344,
+   "tic": 219208037,
+   "toi": "2452.01"
+  },
+  {
+   "depth_ppm": 242.63973415984134,
+   "disposition": "FP",
+   "dur_h": 0.6293026507705685,
+   "epoch_bjd": 2460930.858938,
+   "label": "false_positive",
+   "period": 1.1619448085327084,
+   "tic": 280830734,
+   "toi": "188.01"
+  },
+  {
+   "depth_ppm": 8029.88030502311,
+   "disposition": "FP",
+   "dur_h": 3.30793782872049,
+   "epoch_bjd": 2458765.265116,
+   "label": "false_positive",
+   "period": 6.84249829503256,
+   "tic": 17005768,
+   "toi": "1460.01"
+  },
+  {
+   "depth_ppm": 18880.0,
+   "disposition": "FP",
+   "dur_h": 2.177,
+   "epoch_bjd": 2458923.581192,
+   "label": "false_positive",
+   "period": 2.5227786,
+   "tic": 55748194,
+   "toi": "3885.01"
+  },
+  {
+   "depth_ppm": 12400.0,
+   "disposition": "FP",
+   "dur_h": 1.999,
+   "epoch_bjd": 2459518.690795,
+   "label": "false_positive",
+   "period": 3.105654,
+   "tic": 28873762,
+   "toi": "3684.01"
+  },
+  {
+   "depth_ppm": 8800.0,
+   "disposition": "FP",
+   "dur_h": 2.749,
+   "epoch_bjd": 2458601.34368,
+   "label": "false_positive",
+   "period": 1.76442,
+   "tic": 141663460,
+   "toi": "2066.01"
+  },
+  {
+   "depth_ppm": 5224.0,
+   "disposition": "FP",
+   "dur_h": 2.102,
+   "epoch_bjd": 2460609.806852,
+   "label": "false_positive",
+   "period": 3.1239462,
+   "tic": 25624952,
+   "toi": "7417.01"
+  },
+  {
+   "depth_ppm": 3420.0,
+   "disposition": "FP",
+   "dur_h": 4.562,
+   "epoch_bjd": 2458651.973815,
+   "label": "false_positive",
+   "period": 1.862908,
+   "tic": 284254253,
+   "toi": "3466.01"
+  },
+  {
+   "depth_ppm": 5788.0,
+   "disposition": "FP",
+   "dur_h": 2.597,
+   "epoch_bjd": 2459917.090821,
+   "label": "false_positive",
+   "period": 13.7058173,
+   "tic": 96291218,
+   "toi": "1678.01"
+  },
+  {
+   "depth_ppm": 9458.38,
+   "disposition": "FP",
+   "dur_h": 6.893,
+   "epoch_bjd": 2458739.88011,
+   "label": "false_positive",
+   "period": 12.64001,
+   "tic": 387834907,
+   "toi": "1405.01"
+  },
+  {
+   "depth_ppm": 39248.4,
+   "disposition": "FP",
+   "dur_h": 3.16,
+   "epoch_bjd": 2458360.61731,
+   "label": "false_positive",
+   "period": 6.87168,
+   "tic": 155986102,
+   "toi": "337.01"
+  },
+  {
+   "depth_ppm": 3050.0,
+   "disposition": "FP",
+   "dur_h": 6.083,
+   "epoch_bjd": 2458601.33791,
+   "label": "false_positive",
+   "period": 11.47606,
+   "tic": 382331352,
+   "toi": "1093.01"
+  },
+  {
+   "depth_ppm": 1800.0,
+   "disposition": "FP",
+   "dur_h": 3.182,
+   "epoch_bjd": 2458839.923433,
+   "label": "false_positive",
+   "period": 1.8012697,
+   "tic": 284747017,
+   "toi": "3746.01"
+  },
+  {
+   "depth_ppm": 12040.0,
+   "disposition": "FP",
+   "dur_h": 2.123,
+   "epoch_bjd": 2459327.581873,
+   "label": "false_positive",
+   "period": 3.251249,
+   "tic": 457743020,
+   "toi": "4886.01"
+  },
+  {
+   "depth_ppm": 390.0,
+   "disposition": "FP",
+   "dur_h": 2.54,
+   "epoch_bjd": 2458739.59911,
+   "label": "false_positive",
+   "period": 1.67346,
+   "tic": 275501623,
+   "toi": "1358.01"
+  },
+  {
+   "depth_ppm": 9891.36817605287,
+   "disposition": "FP",
+   "dur_h": 2.42343527895289,
+   "epoch_bjd": 2458412.729453,
+   "label": "false_positive",
+   "period": 9.88502437905873,
+   "tic": 308307606,
+   "toi": "517.01"
+  },
+  {
+   "depth_ppm": 5400.0,
+   "disposition": "FP",
+   "dur_h": 1.824,
+   "epoch_bjd": 2459187.795987,
+   "label": "false_positive",
+   "period": 6.7934811,
+   "tic": 449197624,
+   "toi": "4682.01"
+  },
+  {
+   "depth_ppm": 420.0,
+   "disposition": "FP",
+   "dur_h": 2.656,
+   "epoch_bjd": 2458771.77219,
+   "label": "false_positive",
+   "period": 7.57193,
+   "tic": 326919774,
+   "toi": "1552.01"
+  },
+  {
+   "depth_ppm": 4450.0,
+   "disposition": "FP",
+   "dur_h": 2.406,
+   "epoch_bjd": 2458973.711868,
+   "label": "false_positive",
+   "period": 9.4258906,
+   "tic": 155947004,
+   "toi": "3975.01"
+  },
+  {
+   "depth_ppm": 760.0,
+   "disposition": "FP",
+   "dur_h": 1.579,
+   "epoch_bjd": 2459549.122766,
+   "label": "false_positive",
+   "period": 0.8857522,
+   "tic": 6653897,
+   "toi": "5450.01"
+  },
+  {
+   "depth_ppm": 620.0,
+   "disposition": "FP",
+   "dur_h": 2.097,
+   "epoch_bjd": 2459199.670069,
+   "label": "false_positive",
+   "period": 1.1096992,
+   "tic": 7624182,
+   "toi": "412.01"
+  },
+  {
+   "depth_ppm": 16269.256279263,
+   "disposition": "FP",
+   "dur_h": 2.59568271772436,
+   "epoch_bjd": 2458684.221959,
+   "label": "false_positive",
+   "period": 1.48218448305313,
+   "tic": 336267424,
+   "toi": "2138.01"
+  },
+  {
+   "depth_ppm": 2065.0,
+   "disposition": "FP",
+   "dur_h": 1.043,
+   "epoch_bjd": 2460365.995576,
+   "label": "false_positive",
+   "period": 0.8352406,
+   "tic": 288185138,
+   "toi": "1200.01"
+  },
+  {
+   "depth_ppm": 370.0,
+   "disposition": "FP",
+   "dur_h": 3.238,
+   "epoch_bjd": 2459226.246477,
+   "label": "false_positive",
+   "period": 1.6951056,
+   "tic": 147430118,
+   "toi": "2508.01"
+  },
+  {
+   "depth_ppm": 13630.0,
+   "disposition": "FP",
+   "dur_h": 3.334,
+   "epoch_bjd": 2459233.496293,
+   "label": "false_positive",
+   "period": 16.0475029,
+   "tic": 155491828,
+   "toi": "2555.01"
+  },
+  {
+   "depth_ppm": 21146.52629389727,
+   "disposition": "FP",
+   "dur_h": 6.695930944304812,
+   "epoch_bjd": 2458575.745477,
+   "label": "false_positive",
+   "period": 13.27359135243401,
+   "tic": 131081852,
+   "toi": "758.01"
+  },
+  {
+   "depth_ppm": 15867.9920175369,
+   "disposition": "FP",
+   "dur_h": 4.6936290484816,
+   "epoch_bjd": 2458765.042474,
+   "label": "false_positive",
+   "period": 5.222621,
+   "tic": 427654774,
+   "toi": "1474.01"
+  },
+  {
+   "depth_ppm": 1420.0,
+   "disposition": "FP",
+   "dur_h": 1.217,
+   "epoch_bjd": 2459278.794388,
+   "label": "false_positive",
+   "period": 1.680148,
+   "tic": 419419534,
+   "toi": "3389.01"
+  },
+  {
+   "depth_ppm": 1880.0,
+   "disposition": "FP",
+   "dur_h": 1.699,
+   "epoch_bjd": 2459221.101551,
+   "label": "false_positive",
+   "period": 3.9471567,
+   "tic": 100589632,
+   "toi": "2342.01"
+  },
+  {
+   "depth_ppm": 1920.0,
+   "disposition": "FP",
+   "dur_h": 1.543,
+   "epoch_bjd": 2458652.436812,
+   "label": "false_positive",
+   "period": 0.7799194,
+   "tic": 453289469,
+   "toi": "3467.01"
+  },
+  {
+   "depth_ppm": 8970.0,
+   "disposition": "FP",
+   "dur_h": 4.8,
+   "epoch_bjd": 2459163.41477,
+   "label": "false_positive",
+   "period": 7.0114,
+   "tic": 49899799,
+   "toi": "416.01"
+  },
+  {
+   "depth_ppm": 5500.94,
+   "disposition": "FP",
+   "dur_h": 3.395,
+   "epoch_bjd": 2458470.64431,
+   "label": "false_positive",
+   "period": 6.58454,
+   "tic": 37084932,
+   "toi": "879.01"
+  },
+  {
+   "depth_ppm": 15384.17171226183,
+   "disposition": "FP",
+   "dur_h": 4.8182489544612945,
+   "epoch_bjd": 2460751.695956,
+   "label": "false_positive",
+   "period": 6.081043046196433,
+   "tic": 458856474,
+   "toi": "1978.01"
+  },
+  {
+   "depth_ppm": 50623.3,
+   "disposition": "FP",
+   "dur_h": 6.133,
+   "epoch_bjd": 2458495.71336,
+   "label": "false_positive",
+   "period": 7.52118,
+   "tic": 33091633,
+   "toi": "984.01"
+  },
+  {
+   "depth_ppm": 520.0,
+   "disposition": "FP",
+   "dur_h": 1.404,
+   "epoch_bjd": 2458568.22176,
+   "label": "false_positive",
+   "period": 1.0339,
+   "tic": 260849386,
+   "toi": "2400.01"
+  },
+  {
+   "depth_ppm": 9481.211011880114,
+   "disposition": "FP",
+   "dur_h": 3.082167309090062,
+   "epoch_bjd": 2459800.796953,
+   "label": "false_positive",
+   "period": 4.202208162934897,
+   "tic": 16187321,
+   "toi": "3542.01"
+  },
+  {
+   "depth_ppm": 3276.0,
+   "disposition": "FP",
+   "dur_h": 4.366,
+   "epoch_bjd": 2460352.734057,
+   "label": "false_positive",
+   "period": 11.2071839,
+   "tic": 160268701,
+   "toi": "1143.01"
+  },
+  {
+   "depth_ppm": 2190.0,
+   "disposition": "FP",
+   "dur_h": 3.007,
+   "epoch_bjd": 2458732.453924,
+   "label": "false_positive",
+   "period": 1.3298469,
+   "tic": 193708920,
+   "toi": "3562.01"
+  },
+  {
+   "depth_ppm": 22124.544386381218,
+   "disposition": "FP",
+   "dur_h": 3.9313069078205816,
+   "epoch_bjd": 2459963.148107,
+   "label": "false_positive",
+   "period": 2.1481182,
+   "tic": 308396509,
+   "toi": "2625.01"
+  },
+  {
+   "depth_ppm": 1680.0,
+   "disposition": "FP",
+   "dur_h": 4.37,
+   "epoch_bjd": 2459224.056067,
+   "label": "false_positive",
+   "period": 2.0083269,
+   "tic": 142405475,
+   "toi": "2882.01"
+  },
+  {
+   "depth_ppm": 6009.383751233072,
+   "disposition": "FP",
+   "dur_h": 1.8405144109332987,
+   "epoch_bjd": 2460903.186693,
+   "label": "false_positive",
+   "period": 2.1940617709339647,
+   "tic": 278866211,
+   "toi": "189.01"
+  },
+  {
+   "depth_ppm": 655.0,
+   "disposition": "FP",
+   "dur_h": 3.471,
+   "epoch_bjd": 2460065.683162,
+   "label": "false_positive",
+   "period": 2.4018591,
+   "tic": 255851356,
+   "toi": "6542.01"
+  },
+  {
+   "depth_ppm": 18980.0,
+   "disposition": "FP",
+   "dur_h": 1.691,
+   "epoch_bjd": 2459820.897665,
+   "label": "false_positive",
+   "period": 1.7386091,
+   "tic": 241102583,
+   "toi": "5296.01"
+  },
+  {
+   "depth_ppm": 4210.0,
+   "disposition": "FP",
+   "dur_h": 4.299,
+   "epoch_bjd": 2458493.35787,
+   "label": "false_positive",
+   "period": 4.06269,
+   "tic": 141776043,
+   "toi": "962.01"
+  },
+  {
+   "depth_ppm": 3220.0,
+   "disposition": "FP",
+   "dur_h": 3.191,
+   "epoch_bjd": 2459277.893321,
+   "label": "false_positive",
+   "period": 1.0638184,
+   "tic": 418971787,
+   "toi": "4846.01"
+  },
+  {
+   "depth_ppm": 2110.0,
+   "disposition": "FP",
+   "dur_h": 2.664,
+   "epoch_bjd": 2459791.235591,
+   "label": "false_positive",
+   "period": 2.8465928,
+   "tic": 224418572,
+   "toi": "5830.01"
+  },
+  {
+   "depth_ppm": 1063.700888016126,
+   "disposition": "FP",
+   "dur_h": 1.0248899270251688,
+   "epoch_bjd": 2459307.492086,
+   "label": "false_positive",
+   "period": 0.646698774476465,
+   "tic": 242083025,
+   "toi": "1964.01"
+  },
+  {
+   "depth_ppm": 8857.72841475846,
+   "disposition": "FP",
+   "dur_h": 5.40881803874551,
+   "epoch_bjd": 2459285.44868,
+   "label": "false_positive",
+   "period": 6.09884706393276,
+   "tic": 461080504,
+   "toi": "1944.01"
+  },
+  {
+   "depth_ppm": 3720.0,
+   "disposition": "FP",
+   "dur_h": 2.881,
+   "epoch_bjd": 2459331.968016,
+   "label": "false_positive",
+   "period": 2.2866856,
+   "tic": 463754499,
+   "toi": "4874.01"
+  },
+  {
+   "depth_ppm": 11908.906356146135,
+   "disposition": "FP",
+   "dur_h": 2.4813694096141576,
+   "epoch_bjd": 2459826.813014,
+   "label": "false_positive",
+   "period": 3.5382323690299162,
+   "tic": 404610583,
+   "toi": "5966.01"
+  },
+  {
+   "depth_ppm": 8600.0,
+   "disposition": "FP",
+   "dur_h": 0.92,
+   "epoch_bjd": 2459169.299411,
+   "label": "false_positive",
+   "period": 1.0049552,
+   "tic": 142938659,
+   "toi": "4668.01"
+  },
+  {
+   "depth_ppm": 4380.0,
+   "disposition": "FP",
+   "dur_h": 5.957,
+   "epoch_bjd": 2459822.527363,
+   "label": "false_positive",
+   "period": 6.2043746,
+   "tic": 289125016,
+   "toi": "5924.01"
+  },
+  {
+   "depth_ppm": 13420.0,
+   "disposition": "FP",
+   "dur_h": 3.301,
+   "epoch_bjd": 2458846.993395,
+   "label": "false_positive",
+   "period": 13.247777,
+   "tic": 29117085,
+   "toi": "3790.01"
+  },
+  {
+   "depth_ppm": 810.0,
+   "disposition": "FP",
+   "dur_h": 0.803,
+   "epoch_bjd": 2459359.132432,
+   "label": "false_positive",
+   "period": 0.6923563,
+   "tic": 242536549,
+   "toi": "1953.01"
+  },
+  {
+   "depth_ppm": 1751.0,
+   "disposition": "FP",
+   "dur_h": 0.82,
+   "epoch_bjd": 2459934.8744,
+   "label": "false_positive",
+   "period": 1.6513066,
+   "tic": 187532854,
+   "toi": "6377.01"
+  },
+  {
+   "depth_ppm": 2790.01,
+   "disposition": "FP",
+   "dur_h": 2.411,
+   "epoch_bjd": 2458326.37811,
+   "label": "false_positive",
+   "period": 2.51266,
+   "tic": 403136413,
+   "toi": "158.01"
+  },
+  {
+   "depth_ppm": 25160.0,
+   "disposition": "FP",
+   "dur_h": 4.531,
+   "epoch_bjd": 2459658.948928,
+   "label": "false_positive",
+   "period": 7.3845072,
+   "tic": 259126549,
+   "toi": "1401.01"
+  },
+  {
+   "depth_ppm": 8170.0,
+   "disposition": "FP",
+   "dur_h": 4.702,
+   "epoch_bjd": 2459223.264644,
+   "label": "false_positive",
+   "period": 5.4521068,
+   "tic": 81231810,
+   "toi": "2838.01"
+  },
+  {
+   "depth_ppm": 1984.0,
+   "disposition": "FP",
+   "dur_h": 1.175,
+   "epoch_bjd": 2459935.390685,
+   "label": "false_positive",
+   "period": 2.6093167,
+   "tic": 339538183,
+   "toi": "1662.01"
+  },
+  {
+   "depth_ppm": 520.0,
+   "disposition": "FP",
+   "dur_h": 2.702,
+   "epoch_bjd": 2459199.006353,
+   "label": "false_positive",
+   "period": 1.4118418,
+   "tic": 31054498,
+   "toi": "2541.01"
+  },
+  {
+   "depth_ppm": 10790.0,
+   "disposition": "FP",
+   "dur_h": 1.197,
+   "epoch_bjd": 2458732.821053,
+   "label": "false_positive",
+   "period": 1.8532983,
+   "tic": 27844066,
+   "toi": "3536.01"
+  },
+  {
+   "depth_ppm": 1120.0,
+   "disposition": "FP",
+   "dur_h": 1.127,
+   "epoch_bjd": 2458764.79362,
+   "label": "false_positive",
+   "period": 0.50261,
+   "tic": 312469860,
+   "toi": "1530.01"
+  },
+  {
+   "depth_ppm": 4971.14565946034,
+   "disposition": "FP",
+   "dur_h": 1.47474603479654,
+   "epoch_bjd": 2459061.885478,
+   "label": "false_positive",
+   "period": 0.719629069762069,
+   "tic": 197959526,
+   "toi": "2303.01"
+  },
+  {
+   "depth_ppm": 4155.61048250863,
+   "disposition": "FP",
+   "dur_h": 6.61661810808518,
+   "epoch_bjd": 2459092.273962,
+   "label": "false_positive",
+   "period": 12.3750536935672,
+   "tic": 313891529,
+   "toi": "2424.01"
+  },
+  {
+   "depth_ppm": 40070.0,
+   "disposition": "FP",
+   "dur_h": 1.898,
+   "epoch_bjd": 2460022.855249,
+   "label": "false_positive",
+   "period": 14.4896397,
+   "tic": 428685938,
+   "toi": "4856.01"
+  },
+  {
+   "depth_ppm": 8545.45427130378,
+   "disposition": "FP",
+   "dur_h": 1.34233314048373,
+   "epoch_bjd": 2459910.690161,
+   "label": "false_positive",
+   "period": 1.52247059126327,
+   "tic": 354442783,
+   "toi": "3712.01"
+  }
+ ],
+ "test": "FLAG-VALIDATION"
+}

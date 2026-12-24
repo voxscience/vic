@@ -10,7 +10,7 @@ def main():
     if str(ROOT).rstrip("/") in ("/var/lib/vic", r"C:\Vic") or "--yes" not in _s.argv:
         raise SystemExit(f"refused: root {ROOT}; set VIC_ROOT to a test folder and pass --yes")
     c = sqlite3.connect(vpath("state/vic.db"))
-    c.execute("delete from signals"); c.execute("delete from results")
+    c.execute("delete from reviews"); c.execute("delete from signals"); c.execute("delete from results")   # reviews first (m0009 trigger)
     c.execute("update targets set status='QUEUED', tries=0 where status in ('DONE','CLAIMED','NODATA','ERROR')")
     c.commit()
     print(c.execute("select status,count(*) from targets group by status").fetchall())

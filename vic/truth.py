@@ -40,14 +40,17 @@ def _copy(lc):
     out = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in lc.items()}
     return out
 
-def inject(lc, rad, teff, tic):
-    """Return (injected light curve, parameters). rad in solar radii, teff in K."""
-    rng = _rng(tic, "inject")
+def inject(lc, rad, teff, tic, p_range=None, rp_re=None, b_max=0.9, tag="inject"):
+    """Return (injected light curve, parameters). rad in solar radii, teff in K.
+    Optional (defaults reproduce the gate's draws exactly): p_range (min, max) days, fixed rp_re, b_max, tag (seed stream)."""
+    rng = _rng(tic, tag)
     t = lc["t"]; base = float(t.max() - t.min())
-    pmax = min(TRUTH["p_max_d"], max(base / 2, TRUTH["p_min_d"] * 1.01))
-    P = float(np.exp(rng.uniform(np.log(TRUTH["p_min_d"]), np.log(pmax))))
-    rp_re = float(np.exp(rng.uniform(np.log(TRUTH["rp_min_re"]), np.log(TRUTH["rp_max_re"]))))
-    b = float(rng.uniform(0, 0.9))
+    pmin = p_range[0] if p_range else TRUTH["p_min_d"]
+    pmax = min(p_range[1] if p_range else TRUTH["p_max_d"], max(base / 2, pmin * 1.01))
+    P = float(np.exp(rng.uniform(np.log(pmin), np.log(pmax))))
+    rp_draw = float(np.exp(rng.uniform(np.log(TRUTH["rp_min_re"]), np.log(TRUTH["rp_max_re"]))))
+    rp_re = float(rp_re) if rp_re else rp_draw
+    b = float(rng.uniform(0, b_max))
     t0 = float(t.min() + rng.uniform(0, P))
     mass = rad if rad < 1.5 else 1.2
     a_rs = (mass * (P / 365.25) ** 2) ** (1 / 3) * 215.032 / rad

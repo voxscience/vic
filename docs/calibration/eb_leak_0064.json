@@ -1,0 +1,1353 @@
+[
+ {
+  "tic": 260192157,
+  "period": 4.371838849314903,
+  "off": false,
+  "off_flags": [
+   "odd/even,centroid",
+   "variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even,centroid",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 258839862,
+  "period": 4.6539953905021525,
+  "off": false,
+  "off_flags": [
+   "secondary,centroid",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid"
+  ]
+ },
+ {
+  "tic": 123573766,
+  "period": 6.635071130329683,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "centroid,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "centroid,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 301741204,
+  "period": 6.6790284153270285,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 252914221,
+  "period": 19.54682268353141,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 274238240,
+  "period": 6.20625354811073,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 12529950,
+  "period": 2.4004336868118874,
+  "off": false,
+  "off_flags": [
+   "",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 458842028,
+  "period": 7.712468904830568,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "too-few-transits,not-in-both-halves,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 60735803,
+  "period": 21.144472651902312,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 373844472,
+  "period": 1.8391273931023544,
+  "off": false,
+  "off_flags": [
+   "",
+   "variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 356473029,
+  "period": 2.6153632133766007,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 350141132,
+  "period": 4.608943857621642,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 158324245,
+  "period": 3.527165144163082,
+  "off": false,
+  "off_flags": [
+   "",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 84069091,
+  "period": 2.6625298018086845,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 351336681,
+  "period": 5.418262738123296,
+  "off": false,
+  "off_flags": [
+   "odd/even,too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even,too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 50380257,
+  "period": 1.3482850863767435,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 279462605,
+  "period": 4.802449371959646,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "centroid,too-few-transits,not-in-both-halves,variable-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 230114503,
+  "period": 11.518327048164775,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "too-large(EB?),repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "too-large(EB?),repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 177350401,
+  "period": 12.075345387173787,
+  "off": false,
+  "off_flags": [
+   "",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 121604042,
+  "period": 4.442324906436259,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 77320223,
+  "period": 8.606101415686616,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 17206122,
+  "period": 4.45322994113228,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 192587088,
+  "period": 2.40548717426027,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 138819130,
+  "period": 10.788060577000422,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 113098812,
+  "period": 4.896014501295126,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 272086869,
+  "period": 3.982698365148748,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "secondary,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 179308939,
+  "period": 1.883893783620528,
+  "off": false,
+  "off_flags": [
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "duration-vs-star"
+  ]
+ },
+ {
+  "tic": 58540876,
+  "period": 1.383526930695225,
+  "off": false,
+  "off_flags": [
+   "variable-star,duration-vs-star",
+   "odd/even,duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even",
+   "variable-star,duration-vs-star"
+  ]
+ },
+ {
+  "tic": 193971913,
+  "period": 3.7928443799005622,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 70999666,
+  "period": 2.9444457053721935,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 167671107,
+  "period": 3.649794795553761,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 247205466,
+  "period": 1.1528047263226509,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "secondary,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 137516558,
+  "period": 3.8822388911073844,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 365203184,
+  "period": 5.261103618890139,
+  "off": false,
+  "off_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 149603524,
+  "period": 8.823881971904914,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 355010562,
+  "period": 3.25427370956931,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 305466446,
+  "period": 6.599843139673761,
+  "off": false,
+  "off_flags": [
+   "centroid",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 456260162,
+  "period": 1.4823327986789885,
+  "off": false,
+  "off_flags": [
+   "centroid",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid"
+  ]
+ },
+ {
+  "tic": 432549364,
+  "period": 1.2175103215840577,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 150282779,
+  "period": 5.759379307416467,
+  "off": false,
+  "off_flags": [
+   "duration-vs-star",
+   "centroid,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "duration-vs-star",
+   "variable-star,duration-vs-star"
+  ]
+ },
+ {
+  "tic": 273131564,
+  "period": 7.863123507097247,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)"
+  ]
+ },
+ {
+  "tic": 231840927,
+  "period": 1.635757471255504,
+  "off": false,
+  "off_flags": [
+   "odd/even"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even"
+  ]
+ },
+ {
+  "tic": 206439308,
+  "period": 5.52700874040445,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 38677487,
+  "period": 4.080930493452337,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "centroid,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 219882262,
+  "period": 1.0327259907107789,
+  "off": false,
+  "off_flags": [
+   "odd/even",
+   "centroid,duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even",
+   "centroid,duration-vs-star"
+  ]
+ },
+ {
+  "tic": 244252435,
+  "period": 1.8871287808798551,
+  "off": false,
+  "off_flags": [
+   "odd/even",
+   "odd/even,secondary,centroid,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even",
+   "odd/even,secondary,centroid,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 177995472,
+  "period": 2.7543229101278905,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 140691463,
+  "period": 2.0845385032754824,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 301980639,
+  "period": 4.7830501338463804,
+  "off": false,
+  "off_flags": [
+   "centroid,too-large(EB?)",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid,too-large(EB?)",
+   "duration-vs-star"
+  ]
+ },
+ {
+  "tic": 137205922,
+  "period": 3.3001413335750605,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)"
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 153987857,
+  "period": 1.0141965765543666,
+  "off": false,
+  "off_flags": [
+   "odd/even",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 459252372,
+  "period": 1.305455519333472,
+  "off": false,
+  "off_flags": [
+   "odd/even,duration-vs-star",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 263078716,
+  "period": 2.9110170036256218,
+  "off": false,
+  "off_flags": [
+   "odd/even"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even"
+  ]
+ },
+ {
+  "tic": 187930369,
+  "period": 4.9365603131235885,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 238872494,
+  "period": 1.0589855680917666,
+  "off": false,
+  "off_flags": [
+   "centroid",
+   "too-few-transits,not-in-both-halves,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid",
+   "too-few-transits,not-in-both-halves,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 202088205,
+  "period": 3.374013433593185,
+  "off": false,
+  "off_flags": [
+   "centroid,duration-vs-star",
+   "secondary,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid,duration-vs-star",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 150300654,
+  "period": 5.449897233442909,
+  "off": false,
+  "off_flags": [
+   "centroid,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid,too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 280685089,
+  "period": 3.385218963956266,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 39018208,
+  "period": 6.649310381517553,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 201747686,
+  "period": 1.3456286889550746,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 376971463,
+  "period": 1.1374875239200812,
+  "off": false,
+  "off_flags": [
+   "odd/even",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even",
+   "duration-vs-star"
+  ]
+ },
+ {
+  "tic": 219771660,
+  "period": 14.494536821102724,
+  "off": false,
+  "off_flags": [
+   "secondary,centroid",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,centroid",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 306576384,
+  "period": 3.2146433542559705,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 428784674,
+  "period": 2.3867817795298203,
+  "off": false,
+  "off_flags": [
+   "",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 366972961,
+  "period": 2.51271970464124,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 58018570,
+  "period": 2.0288128684626163,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 161577376,
+  "period": 8.284459381253345,
+  "off": false,
+  "off_flags": [
+   "",
+   "secondary,variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "secondary,variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 48191564,
+  "period": 9.568998225453116,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 230088370,
+  "period": 14.007688827380884,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 404804908,
+  "period": 4.41408732280868,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 138171285,
+  "period": 21.498771711451077,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 164558055,
+  "period": 2.4270020479214685,
+  "off": false,
+  "off_flags": [
+   "centroid",
+   "too-few-transits,not-in-both-halves,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid",
+   "too-few-transits,not-in-both-halves,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 166874908,
+  "period": 2.1893104685880385,
+  "off": false,
+  "off_flags": [
+   "odd/even,too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary,variable-star,too-large(EB?)",
+   "too-large(EB?),repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 423220124,
+  "period": 1.5051151948427848,
+  "off": false,
+  "off_flags": [
+   "odd/even",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 253922296,
+  "period": 3.1415459851430962,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 139256217,
+  "period": 2.1992266708208468,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "odd/even,centroid,variable-star,duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "odd/even,secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 306773020,
+  "period": 1.3773899218314027,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 150101472,
+  "period": 3.2785241555933933,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 149010208,
+  "period": 3.4372910628074336,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 103452621,
+  "period": 6.419831878096295,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 116380226,
+  "period": 15.322963935486296,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "centroid,variable-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "centroid,variable-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 318067171,
+  "period": 2.1805537274135225,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "odd/even,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "secondary,variable-star,duration-vs-star"
+  ]
+ },
+ {
+  "tic": 145762697,
+  "period": 9.066397548503772,
+  "off": false,
+  "off_flags": [
+   "odd/even,centroid"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even,centroid"
+  ]
+ },
+ {
+  "tic": 431124333,
+  "period": 1.8806530414894072,
+  "off": false,
+  "off_flags": [
+   "centroid,too-large(EB?)",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid,too-large(EB?)",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 237117591,
+  "period": 6.796689804980577,
+  "off": false,
+  "off_flags": [
+   "centroid",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "centroid",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 240764987,
+  "period": 1.0272832477372278,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "variable-star,too-large(EB?),repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "too-large(EB?),repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 361993750,
+  "period": 1.5991688631987349,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "odd/even,secondary,centroid,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 88380001,
+  "period": 4.433232363474363,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 27654882,
+  "period": 2.2313010198091865,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 280206394,
+  "period": 11.236623197551276,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 259006185,
+  "period": 1.9396542079525358,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 309350921,
+  "period": 4.9826540253858935,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 317191077,
+  "period": 2.191786460914775,
+  "off": false,
+  "off_flags": [
+   "odd/even,too-large(EB?)",
+   "secondary,variable-star,duration-vs-star,repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "odd/even,too-large(EB?)",
+   "secondary,duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 468948126,
+  "period": 2.3064104088071105,
+  "off": false,
+  "off_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "too-large(EB?)",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 120315082,
+  "period": 2.8735969550015037,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "duration-vs-star,repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 422844353,
+  "period": 13.269389740036006,
+  "off": false,
+  "off_flags": [
+   ""
+  ],
+  "on": false,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 186544053,
+  "period": 8.911256021165038,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 393837491,
+  "period": 8.573822015119775,
+  "off": false,
+  "off_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ],
+  "on": false,
+  "on_flags": [
+   "secondary",
+   "repeat-of-earlier-signal"
+  ]
+ },
+ {
+  "tic": 29684896,
+  "period": 1.6053783956913743,
+  "off": true,
+  "off_flags": [
+   ""
+  ],
+  "on": true,
+  "on_flags": [
+   ""
+  ]
+ },
+ {
+  "tic": 270507305,
+  "period": 1.2282335773144757,
+  "off": true,
+  "off_flags": [
+   "",
+   "secondary,variable-star,duration-vs-star"
+  ],
+  "on": false,
+  "on_flags": [
+   "",
+   "odd/even,duration-vs-star"
+  ]
+ }
+]

@@ -1,0 +1,228 @@
+{"tic": 175079720, "toi": "3385.01", "off": ["centroid"], "on": ["centroid"]}
+{"tic": 71854732, "toi": "3658.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 294179389, "toi": "1310.01", "off": [], "on": []}
+{"tic": 335483600, "toi": "1480.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 116608612, "toi": "1649.01", "off": [], "on": []}
+{"tic": 45684223, "toi": "3018.01", "off": [], "on": []}
+{"tic": 26583436, "toi": "6172.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 73244652, "toi": "6396.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 179159972, "toi": "965.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 177722855, "toi": "971.01", "off": [], "on": []}
+{"tic": 377165123, "toi": "4167.01", "off": [], "on": []}
+{"tic": 316236118, "toi": "3212.01", "off": ["centroid"], "on": ["centroid"]}
+{"tic": 15247229, "toi": "1188.01", "off": ["odd/even", "secondary"], "on": ["odd/even", "secondary"]}
+{"tic": 319068154, "toi": "1541.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 337274055, "toi": "3311.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 347011522, "toi": "3996.01", "off": [], "on": []}
+{"tic": 132534906, "toi": "4849.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 388624270, "toi": "1026.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 177612321, "toi": "2845.01", "off": [], "on": []}
+{"tic": 135083444, "toi": "1795.01", "off": [], "on": []}
+{"tic": 279989567, "toi": "2744.01", "off": [], "on": []}
+{"tic": 192372961, "toi": "1593.01", "off": ["variable-star", "duration-vs-star"], "on": ["variable-star", "duration-vs-star"]}
+{"tic": 294173437, "toi": "5901.01", "off": [], "on": []}
+{"tic": 49710555, "toi": "291.01", "off": [], "on": []}
+{"tic": 241174783, "toi": "5381.01", "off": ["variable-star", "duration-vs-star"], "on": ["variable-star", "duration-vs-star"]}
+{"tic": 300810086, "toi": "385.01", "off": ["odd/even", "duration-vs-star"], "on": ["odd/even", "duration-vs-star"]}
+{"tic": 42755801, "toi": "894.01", "off": [], "on": []}
+{"tic": 233390838, "toi": "1341.01", "off": [], "on": []}
+{"tic": 229770036, "toi": "1348.01", "off": [], "on": []}
+{"tic": 354594208, "toi": "1492.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 136971594, "toi": "1368.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 468472950, "toi": "1395.01", "off": [], "on": []}
+{"tic": 121966220, "toi": "1688.01", "off": [], "on": []}
+{"tic": 127476180, "toi": "981.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 144441148, "toi": "1837.01", "off": ["odd/even", "duration-vs-star"], "on": ["odd/even", "duration-vs-star"]}
+{"tic": 256349966, "toi": "6343.01", "off": [], "on": []}
+{"tic": 124515764, "toi": "2355.01", "off": [], "on": []}
+{"tic": 309436531, "toi": "3217.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 271596418, "toi": "868.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 161156159, "toi": "1988.01", "off": [], "on": []}
+{"tic": 347098457, "toi": "976.01", "off": ["secondary", "centroid", "too-large(EB?)", "duration-vs-star"], "on": ["centroid", "too-large(EB?)", "duration-vs-star"]}
+{"tic": 284450803, "toi": "1142.01", "off": [], "on": []}
+{"tic": 219824469, "toi": "1848.01", "off": [], "on": []}
+{"tic": 294283951, "toi": "6084.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 470911286, "toi": "3986.01", "off": [], "on": []}
+{"tic": 454038613, "toi": "4340.01", "off": [], "on": []}
+{"tic": 256621916, "toi": "1342.01", "off": [], "on": []}
+{"tic": 298049015, "toi": "5199.01", "off": ["one-transit-dominates", "variable-star"], "on": ["one-transit-dominates", "variable-star"]}
+{"tic": 90504905, "toi": "1234.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 295354126, "toi": "1965.01", "off": ["odd/even"], "on": ["odd/even"]}
+{"tic": 61980227, "toi": "2316.01", "off": [], "on": []}
+{"tic": 237200747, "toi": "1270.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 364107753, "toi": "909.01", "off": [], "on": []}
+{"tic": 426077080, "toi": "1087.01", "off": ["odd/even", "not-in-both-halves", "variable-star"], "on": ["odd/even", "not-in-both-halves", "variable-star"]}
+{"tic": 369864738, "toi": "1112.01", "off": [], "on": []}
+{"tic": 365781372, "toi": "627.01", "off": ["variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 400476523, "toi": "1867.01", "off": [], "on": []}
+{"tic": 89702406, "toi": "4627.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 461271719, "toi": "838.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 327663613, "toi": "1950.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 382188882, "toi": "276.01", "off": [], "on": []}
+{"tic": 53593457, "toi": "543.01", "off": ["secondary", "variable-star", "duration-vs-star"], "on": ["secondary", "variable-star", "duration-vs-star"]}
+{"tic": 35315453, "toi": "4412.01", "off": ["odd/even"], "on": ["odd/even"]}
+{"tic": 34737413, "toi": "2998.01", "off": [], "on": []}
+{"tic": 65347776, "toi": "2418.01", "off": ["one-transit-dominates", "too-few-transits"], "on": ["one-transit-dominates", "too-few-transits"]}
+{"tic": 172754786, "toi": "3561.01", "off": [], "on": []}
+{"tic": 260271203, "toi": "207.01", "off": ["too-large(EB?)"], "on": ["too-large(EB?)"]}
+{"tic": 92783821, "toi": "1336.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 255760319, "toi": "814.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 147340931, "toi": "1992.01", "off": [], "on": []}
+{"tic": 307956396, "toi": "4044.01", "off": [], "on": []}
+{"tic": 157568289, "toi": "645.01", "off": [], "on": []}
+{"tic": 271900960, "toi": "389.01", "off": ["odd/even", "secondary"], "on": ["odd/even", "secondary"]}
+{"tic": 306547699, "toi": "3216.01", "off": [], "on": []}
+{"tic": 113295476, "toi": "4233.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 169904935, "toi": "1005.01", "off": [], "on": []}
+{"tic": 206466531, "toi": "410.01", "off": [], "on": []}
+{"tic": 374829238, "toi": "785.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 308425348, "toi": "1918.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 357536526, "toi": "1945.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 66151343, "toi": "2846.01", "off": [], "on": []}
+{"tic": 5772442, "toi": "979.01", "off": [], "on": []}
+{"tic": 154927364, "toi": "1647.01", "off": [], "on": []}
+{"tic": 415969574, "toi": "342.01", "off": ["too-few-transits", "not-in-both-halves"], "on": ["too-few-transits", "not-in-both-halves"]}
+{"tic": 17129975, "toi": "6969.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 233569098, "toi": "2148.01", "off": [], "on": []}
+{"tic": 289316336, "toi": "4091.01", "off": [], "on": []}
+{"tic": 274942910, "toi": "1325.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 350044062, "toi": "5503.01", "off": [], "on": []}
+{"tic": 7904580, "toi": "3408.01", "off": ["secondary", "too-few-transits", "not-in-both-halves"], "on": ["secondary", "too-few-transits", "not-in-both-halves"]}
+{"tic": 69672493, "toi": "5079.01", "off": [], "on": []}
+{"tic": 374778982, "toi": "3659.01", "off": [], "on": []}
+{"tic": 1400770435, "toi": "1344.01", "off": [], "on": []}
+{"tic": 298495970, "toi": "2157.01", "off": [], "on": []}
+{"tic": 284528889, "toi": "3999.01", "off": [], "on": []}
+{"tic": 169532369, "toi": "425.01", "off": [], "on": []}
+{"tic": 343442463, "toi": "1387.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 326347927, "toi": "5260.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 137284119, "toi": "1315.01", "off": [], "on": []}
+{"tic": 73723286, "toi": "665.01", "off": [], "on": []}
+{"tic": 341544930, "toi": "1182.01", "off": [], "on": []}
+{"tic": 45465399, "toi": "4879.01", "off": [], "on": []}
+{"tic": 127793615, "toi": "1980.01", "off": ["odd/even", "variable-star"], "on": ["odd/even", "variable-star"]}
+{"tic": 22020459, "toi": "2936.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 302814895, "toi": "5784.01", "off": [], "on": []}
+{"tic": 1405997635, "toi": "4414.01", "off": ["secondary", "variable-star", "duration-vs-star"], "on": ["secondary", "variable-star", "duration-vs-star"]}
+{"tic": 161223358, "toi": "2415.01", "off": [], "on": []}
+{"tic": 43868600, "toi": "2476.01", "off": ["variable-star", "duration-vs-star"], "on": ["variable-star", "duration-vs-star"]}
+{"tic": 61117473, "toi": "3122.01", "off": [], "on": []}
+{"tic": 317507345, "toi": "1615.01", "off": [], "on": []}
+{"tic": 141227133, "toi": "617.01", "off": ["too-large(EB?)", "duration-vs-star"], "on": ["too-large(EB?)", "duration-vs-star"]}
+{"tic": 318828309, "toi": "1960.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 392112968, "toi": "3174.01", "off": [], "on": []}
+{"tic": 345333936, "toi": "6186.01", "off": [], "on": []}
+{"tic": 64531556, "toi": "4477.01", "off": [], "on": []}
+{"tic": 463681005, "toi": "3060.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 230267547, "toi": "2150.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 327210623, "toi": "3313.01", "off": [], "on": []}
+{"tic": 300011941, "toi": "4357.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 44745077, "toi": "436.01", "off": [], "on": []}
+{"tic": 151959065, "toi": "673.01", "off": [], "on": []}
+{"tic": 294599100, "toi": "3537.01", "off": [], "on": []}
+{"tic": 466113537, "toi": "1954.01", "off": [], "on": []}
+{"tic": 281979481, "toi": "274.01", "off": [], "on": []}
+{"tic": 400515645, "toi": "5443.01", "off": [], "on": []}
+{"tic": 140706664, "toi": "1020.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 17150865, "toi": "4634.01", "off": [], "on": []}
+{"tic": 293075732, "toi": "6882.01", "off": [], "on": []}
+{"tic": 71396541, "toi": "4130.01", "off": [], "on": []}
+{"tic": 106997505, "toi": "1003.01", "off": ["variable-star", "duration-vs-star"], "on": ["variable-star", "duration-vs-star"]}
+{"tic": 407146536, "toi": "4279.01", "off": [], "on": []}
+{"tic": 274762761, "toi": "1256.01", "off": ["centroid", "duration-vs-star"], "on": ["centroid", "duration-vs-star"]}
+{"tic": 89643259, "toi": "1193.01", "off": [], "on": []}
+{"tic": 350995812, "toi": "1145.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 394509844, "toi": "1952.01", "off": ["odd/even", "variable-star"], "on": ["odd/even", "variable-star"]}
+{"tic": 274122380, "toi": "5262.01", "off": [], "on": []}
+{"tic": 68322189, "toi": "5016.01", "off": ["centroid"], "on": ["centroid"]}
+{"tic": 329864959, "toi": "1385.01", "off": [], "on": []}
+{"tic": 175310067, "toi": "1016.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 220518305, "toi": "156.01", "off": [], "on": []}
+{"tic": 279212407, "toi": "2117.01", "off": ["secondary"], "on": []}
+{"tic": 162729620, "toi": "6585.01", "off": ["too-few-transits"], "on": ["too-few-transits"]}
+{"tic": 162577466, "toi": "4067.01", "off": [], "on": []}
+{"tic": 30329585, "toi": "1175.01", "off": [], "on": []}
+{"tic": 341186896, "toi": "999.01", "off": [], "on": []}
+{"tic": 313675203, "toi": "4367.01", "off": ["odd/even"], "on": ["odd/even"]}
+{"tic": 306204904, "toi": "5310.01", "off": [], "on": []}
+{"tic": 219379012, "toi": "397.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 361998994, "toi": "3189.01", "off": ["not-in-both-halves", "variable-star"], "on": ["not-in-both-halves", "variable-star"]}
+{"tic": 270841724, "toi": "590.01", "off": ["odd/even", "centroid"], "on": ["odd/even", "secondary", "centroid"]}
+{"tic": 284688043, "toi": "5399.01", "off": [], "on": []}
+{"tic": 1950736, "toi": "4610.01", "off": [], "on": []}
+{"tic": 202468443, "toi": "5268.01", "off": [], "on": []}
+{"tic": 167031605, "toi": "884.01", "off": ["secondary", "variable-star", "duration-vs-star"], "on": ["secondary", "variable-star", "duration-vs-star"]}
+{"tic": 158916431, "toi": "2146.01", "off": [], "on": []}
+{"tic": 58474992, "toi": "6921.01", "off": ["centroid", "too-few-transits"], "on": ["centroid", "too-few-transits"]}
+{"tic": 229536616, "toi": "1297.01", "off": [], "on": []}
+{"tic": 41422753, "toi": "5855.01", "off": [], "on": []}
+{"tic": 349790953, "toi": "632.01", "off": ["odd/even", "too-large(EB?)", "duration-vs-star"], "on": ["odd/even", "too-large(EB?)", "duration-vs-star"]}
+{"tic": 269450900, "toi": "1127.01", "off": [], "on": []}
+{"tic": 250484865, "toi": "895.01", "off": [], "on": []}
+{"tic": 268914377, "toi": "2610.01", "off": [], "on": []}
+{"tic": 74482749, "toi": "584.01", "off": ["odd/even", "variable-star"], "on": ["variable-star"]}
+{"tic": 176778112, "toi": "408.01", "off": ["odd/even"], "on": ["odd/even"]}
+{"tic": 373785851, "toi": "2062.01", "off": [], "on": []}
+{"tic": 383806208, "toi": "3014.01", "off": [], "on": []}
+{"tic": 328750515, "toi": "1403.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 304042899, "toi": "775.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 93594834, "toi": "980.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 100267480, "toi": "2341.01", "off": ["variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 233720539, "toi": "1815.01", "off": ["too-large(EB?)"], "on": ["secondary"]}
+{"tic": 7439481, "toi": "4339.01", "off": [], "on": []}
+{"tic": 292321872, "toi": "1572.01", "off": ["odd/even", "one-transit-dominates", "variable-star"], "on": ["odd/even", "one-transit-dominates", "variable-star"]}
+{"tic": 59859387, "toi": "1881.01", "off": [], "on": []}
+{"tic": 464067218, "toi": "3059.01", "off": [], "on": []}
+{"tic": 335489455, "toi": "3948.01", "off": [], "on": []}
+{"tic": 289539327, "toi": "1186.01", "off": [], "on": []}
+{"tic": 101395259, "toi": "623.01", "off": [], "on": []}
+{"tic": 169448297, "toi": "2720.01", "off": [], "on": []}
+{"tic": 325680697, "toi": "414.01", "off": [], "on": []}
+{"tic": 90544017, "toi": "1038.01", "off": [], "on": []}
+{"tic": 289988797, "toi": "4178.01", "off": [], "on": []}
+{"tic": 117689799, "toi": "3504.01", "off": [], "on": []}
+{"tic": 1133072, "toi": "566.01", "off": ["secondary", "variable-star", "duration-vs-star"], "on": ["secondary", "variable-star", "duration-vs-star"]}
+{"tic": 339733013, "toi": "417.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 341419787, "toi": "2544.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 277014266, "toi": "1308.01", "off": [], "on": []}
+{"tic": 129319156, "toi": "1089.01", "off": ["not-in-both-halves"], "on": ["not-in-both-halves"]}
+{"tic": 80029842, "toi": "4840.01", "off": [], "on": []}
+{"tic": 410245915, "toi": "725.01", "off": [], "on": []}
+{"tic": 305943739, "toi": "4498.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 156991337, "toi": "691.01", "off": ["odd/even", "secondary", "variable-star"], "on": []}
+{"tic": 278726770, "toi": "6654.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 293708935, "toi": "1969.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 278968371, "toi": "3508.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 237808867, "toi": "881.01", "off": ["secondary", "variable-star", "duration-vs-star"], "on": ["secondary", "variable-star", "duration-vs-star"]}
+{"tic": 462162963, "toi": "2959.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 344085117, "toi": "2365.01", "off": [], "on": []}
+{"tic": 167418898, "toi": "383.01", "off": [], "on": []}
+{"tic": 237751146, "toi": "538.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 282498590, "toi": "2492.01", "off": [], "on": []}
+{"tic": 456305193, "toi": "5540.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 355732304, "toi": "5839.01", "off": [], "on": []}
+{"tic": 291013124, "toi": "6783.01", "off": ["odd/even", "secondary", "variable-star"], "on": ["odd/even", "secondary", "variable-star"]}
+{"tic": 303867090, "toi": "3049.01", "off": [], "on": ["variable-star"]}
+{"tic": 356461227, "toi": "3011.01", "off": [], "on": []}
+{"tic": 312899686, "toi": "5266.01", "off": [], "on": []}
+{"tic": 468977648, "toi": "3001.01", "off": [], "on": []}
+{"tic": 255918903, "toi": "4292.01", "off": [], "on": []}
+{"tic": 422838133, "toi": "2116.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 22712134, "toi": "6287.01", "off": [], "on": []}
+{"tic": 138968089, "toi": "1429.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 387664866, "toi": "1331.01", "off": ["odd/even"], "on": ["odd/even"]}
+{"tic": 97158538, "toi": "631.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 348844154, "toi": "916.01", "off": [], "on": []}
+{"tic": 283015592, "toi": "4000.01", "off": [], "on": []}
+{"tic": 12036590, "toi": "2598.01", "off": ["one-transit-dominates", "not-in-both-halves", "variable-star"], "on": ["one-transit-dominates", "not-in-both-halves", "variable-star"]}
+{"tic": 363260203, "toi": "1037.01", "off": ["secondary"], "on": ["secondary"]}
+{"tic": 435861696, "toi": "3621.01", "off": ["variable-star"], "on": ["variable-star"]}
+{"tic": 461662295, "toi": "1711.01", "off": ["odd/even", "secondary", "not-in-both-halves", "variable-star"], "on": ["odd/even", "secondary", "not-in-both-halves", "variable-star"]}
+{"tic": 74197917, "toi": "4261.01", "off": ["secondary", "variable-star"], "on": ["secondary", "variable-star"]}
+{"tic": 449050247, "toi": "951.01", "off": [], "on": []}
+{"tic": 120602501, "toi": "1366.01", "off": ["odd/even", "secondary"], "on": ["odd/even", "secondary"]}
+{"tic": 159510109, "toi": "1141.01", "off": ["too-large(EB?)"], "on": ["too-large(EB?)"]}
+{"tic": 113919944, "toi": "5353.01", "off": [], "on": []}
+{"tic": 317397615, "toi": "1614.01", "off": ["duration-vs-star"], "on": ["duration-vs-star"]}
+{"tic": 115564354, "toi": "5418.01", "off": [], "on": []}
+{"tic": 313408643, "toi": "3533.01", "off": [], "on": []}

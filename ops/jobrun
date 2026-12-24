@@ -1,0 +1,11 @@
+#!/bin/bash
+# G6: run a job and record start, end, duration and exit code as JSON lines in $VIC_LOG_DIR/jobs.jsonl (default /var/lib/vic).
+#   jobrun <name> <command> [args...]     exit code is passed through; a non-zero exit also goes to the activity log.
+L=${VIC_LOG_DIR:-/var/lib/vic}; OPS="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; NAME=$1; shift
+j() { python3 -c 'import json,sys,time; print(json.dumps(dict(utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), job=sys.argv[1], event=sys.argv[2], **({} if sys.argv[3]=="" else dict(exit=int(sys.argv[3]), seconds=float(sys.argv[4]))))))' "$@" >> $L/jobs.jsonl; }
+t0=$(date +%s.%N); j "$NAME" start "" ""
+"$@"; rc=$?
+j "$NAME" end "$rc" "$(echo "$(date +%s.%N) - $t0" | bc)"
+chmod 644 $L/jobs.jsonl 2>/dev/null
+[ $rc -eq 0 ] || ACTLOG_SOURCE=jobrun $OPS/actlog "Error: job $NAME exited with code $rc" "see jobs.jsonl and the job's own log" error
+exit $rc

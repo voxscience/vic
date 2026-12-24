@@ -61,6 +61,15 @@ MAX_SIGNALS = int(_s["max_signals"])
 SNR_THRESHOLD = float(_s["snr_threshold"])
 SDE_THRESHOLD = float(_s["sde_threshold"])
 SINGLE_SNR = float(_s["single_snr"])
+# Transit mask half-width as a multiple of half the fitted box duration (vet.mask f). 1.5 since v1 (no source); decision 0093
+# develops it (A2: residuals of deep transits survive a 1.5x mask). VIC_BENCH_MASK_FACTOR overrides it for benchmarks
+# only and is refused against the live data folder.
+MASK_FACTOR = float(_s.get("mask_factor", 1.5))
+if any(SETTINGS[sec].get("mask_wide_0093") for sec in ("phase1", "phase2", "phase3", "phase4", "phase5")):
+    MASK_FACTOR = 3.0        # decision 0093: mask 3 x box duration (development: CP/KP mask-residual demotions 13 -> 3 of 286)
+if os.environ.get("VIC_BENCH_MASK_FACTOR"):
+    assert str(ROOT).rstrip("/") != "/var/lib/vic", "bench override refused on the live data folder"
+    MASK_FACTOR = float(os.environ["VIC_BENCH_MASK_FACTOR"])
 CAND_SNR = float(_c["snr"])
 CAND_SDE = float(_c["sde"])
 CAND_MIN_TRANSITS = int(_c["min_transits"])

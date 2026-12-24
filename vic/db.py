@@ -129,7 +129,15 @@ def m0008_scores(c):
     """Outside and own scores of signals, shadow only (decisions 0025-0027)."""
     c.execute("CREATE TABLE IF NOT EXISTS scores(signal_id INTEGER, tic INTEGER, model TEXT, score REAL, label TEXT, detail TEXT, utc TEXT, PRIMARY KEY(signal_id, model))")
 
-MIGRATIONS = [m0001_baseline, m0002_runs, m0003_truth_meter, m0004_peaks, m0005_ops_and_tces, m0006_phase1_phase2, m0007_star_props, m0008_scores]
+def m0009_keep_reviewed_signals(c):
+    """Trust tests B3/B4: a reviewed signal is the source of the numbers its package prints. A manual clean-up on 2026-12-21
+    deleted reviewed signal rows and left 37 reviews (2 packages) without their source. The database now refuses it."""
+    c.execute("""CREATE TRIGGER IF NOT EXISTS keep_reviewed_signals BEFORE DELETE ON signals
+                 WHEN EXISTS (SELECT 1 FROM reviews WHERE signal_id = OLD.id)
+                 BEGIN SELECT RAISE(ABORT, 'signal has a review; delete the review first (B4)'); END""")
+
+MIGRATIONS = [m0001_baseline, m0002_runs, m0003_truth_meter, m0004_peaks, m0005_ops_and_tces, m0006_phase1_phase2, m0007_star_props, m0008_scores,
+              m0009_keep_reviewed_signals]
 
 def migrate(c):
     c.execute("CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, name TEXT, applied_utc TEXT)")

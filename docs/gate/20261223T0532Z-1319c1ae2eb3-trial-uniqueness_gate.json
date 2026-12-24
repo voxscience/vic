@@ -1,0 +1,2204 @@
+{
+ "utc": "20261223T0532Z-1319c1ae2eb3-trial-uniqueness_gate",
+ "commit": "1319c1ae2eb3076633eda72c4c7c0b224c03239d",
+ "branch": "v4-report-fix",
+ "settings_hash": "3e15f654e7372a99",
+ "run_id": "20261223T053256Z-gate-913683",
+ "trial_switches": [
+  "uniqueness_gate"
+ ],
+ "unit_tests": {
+  "ok": true,
+  "summary": "214 passed in 119.80s (0:01:59)"
+ },
+ "review": {
+  "reviewed": 168,
+  "passed": 148,
+  "ok": true,
+  "gaia_pending": 0,
+  "degraded": false
+ },
+ "truth": {
+  "inject": 100,
+  "inject_found": 16,
+  "inject_candidate": 11,
+  "invert": 100,
+  "invert_fc": 0,
+  "scramble": 97,
+  "scramble_fc": 2
+ },
+ "checks": {
+  "injection_recovery": {
+   "now": 0.11,
+   "baseline": 0.11,
+   "ok": true
+  },
+  "false_candidates": {
+   "now": 2,
+   "baseline": 1,
+   "ok": true
+  },
+  "completeness_snr_9_up": {
+   "now": 0.617,
+   "baseline": 0.441,
+   "ok": true
+  },
+  "escapes": {
+   "now": 10,
+   "baseline": 2,
+   "ok": false
+  },
+  "known_found": {
+   "now": 195,
+   "baseline": 168,
+   "ok": true
+  },
+  "known_kept": {
+   "now": 153,
+   "baseline": 125,
+   "ok": true
+  }
+ },
+ "five": {
+  "completeness": [
+   {
+    "snr": "0-5",
+    "injected": 265,
+    "detected": 0,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.0037593984962406017
+   },
+   {
+    "snr": "5-7",
+    "injected": 23,
+    "detected": 1,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.041666666666666664
+   },
+   {
+    "snr": "7-8",
+    "injected": 12,
+    "detected": 4,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.07692307692307693
+   },
+   {
+    "snr": "8-9",
+    "injected": 12,
+    "detected": 5,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.07692307692307693
+   },
+   {
+    "snr": "9-10",
+    "injected": 8,
+    "detected": 4,
+    "recovered": 1,
+    "C": 0.125,
+    "lo": 0.04881553646890875,
+    "hi": 0.2845177968644246
+   },
+   {
+    "snr": "10-12",
+    "injected": 13,
+    "detected": 7,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.07142857142857144
+   },
+   {
+    "snr": "12-15",
+    "injected": 17,
+    "detected": 11,
+    "recovered": 4,
+    "C": 0.23529411764705882,
+    "lo": 0.1489434895681946,
+    "hi": 0.3510565104318054
+   },
+   {
+    "snr": "15-20",
+    "injected": 18,
+    "detected": 17,
+    "recovered": 12,
+    "C": 0.6666666666666666,
+    "lo": 0.5493919572205879,
+    "hi": 0.7663975164636225
+   },
+   {
+    "snr": "20-30",
+    "injected": 17,
+    "detected": 11,
+    "recovered": 9,
+    "C": 0.5294117647058824,
+    "lo": 0.41011937236996937,
+    "hi": 0.6454361831855863
+   },
+   {
+    "snr": "30-100",
+    "injected": 62,
+    "detected": 59,
+    "recovered": 52,
+    "C": 0.8387096774193549,
+    "lo": 0.7866842253792313,
+    "hi": 0.8799824412874354
+   },
+   {
+    "snr": ">100",
+    "injected": 53,
+    "detected": 48,
+    "recovered": 38,
+    "C": 0.7169811320754716,
+    "lo": 0.6515308180407521,
+    "hi": 0.7743951078851737
+   }
+  ],
+  "outcomes": {
+   "no_detection": 263,
+   "recovered": 116,
+   "masked_out": 66,
+   "below_threshold": 31,
+   "vetted_out:matches-known-object": 12,
+   "vetted_out:secondary": 3,
+   "vetted_out:centroid": 3,
+   "vetted_out:variable-star": 1,
+   "vetted_out:too-few-transits": 1,
+   "vetted_out:one-transit-dominates+too-few-transits": 1,
+   "vetted_out:odd/even": 1,
+   "vetted_out:centroid+one-transit-dominates+too-few-transits": 1,
+   "alias:P/2": 1
+  },
+  "scramble": {
+   "copies": 488,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 143,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 155,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 81,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "10-12",
+     "tces": 145,
+     "candidates": 1,
+     "per_1000": 2.0491803278688523
+    },
+    {
+     "snr": "12-15",
+     "tces": 127,
+     "candidates": 3,
+     "per_1000": 6.147540983606557
+    },
+    {
+     "snr": "15-20",
+     "tces": 100,
+     "candidates": 1,
+     "per_1000": 2.0491803278688523
+    },
+    {
+     "snr": "20-30",
+     "tces": 84,
+     "candidates": 4,
+     "per_1000": 8.19672131147541
+    },
+    {
+     "snr": "30-100",
+     "tces": 44,
+     "candidates": 1,
+     "per_1000": 2.0491803278688523
+    },
+    {
+     "snr": ">100",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 20.491803278688526
+  },
+  "invert": {
+   "copies": 100,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 25,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 27,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 20,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "10-12",
+     "tces": 31,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "12-15",
+     "tces": 24,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "15-20",
+     "tces": 19,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "20-30",
+     "tces": 15,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "30-100",
+     "tces": 7,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": ">100",
+     "tces": 1,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 0.0
+  },
+  "known": {
+   "objects": 210,
+   "found": 195,
+   "kept": 153,
+   "lost": [
+    {
+     "obj": "TOI-5552.01",
+     "tic": 3224605,
+     "P": 28.6503406883569,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 30.6",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 30.65,
+       "depth_ppm": 6079.1,
+       "dur_h": 3,
+       "n_transits": 5
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-5552.02",
+     "tic": 3224605,
+     "P": 11.867021936911689,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 7.9",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 7.93,
+       "depth_ppm": 907.5,
+       "dur_h": 3,
+       "n_transits": 13
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6833.01",
+     "tic": 4610830,
+     "P": 8.2616616,
+     "why": "below CANDIDATE limit: red-noise SNR 7.3 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 8.262193809040772,
+      "snr": 8.312028650224224,
+      "snr_pink": 7.274488374717965,
+      "sde": 8.495902312084892,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-4322.01",
+     "tic": 13883872,
+     "P": 13.4190971500722,
+     "why": "below CANDIDATE limit: red-noise SNR 8.7 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.41936861122761,
+      "snr": 8.974483802858455,
+      "snr_pink": 8.652050229142636,
+      "sde": 9.941347190160984,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-468.01",
+     "tic": 33521996,
+     "P": 3.32527029011256,
+     "why": "flags centroid (odd_even_sig=0.65, odd_even_diff=0.01, secondary_sig=0.00, rp_re=11.66, dur_ratio=0.81, centroid_sig=9.15, max_single_frac=0.03)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.3252641655198207,
+      "snr": 175.41923357914717,
+      "snr_pink": 163.1817561553539,
+      "sde": 11.362143648027288,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-5701.01",
+     "tic": 43276438,
+     "P": 15.0764899,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 12.8",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 12.79,
+       "depth_ppm": 514.9,
+       "dur_h": 5,
+       "n_transits": 11
+      },
+      "baseline_d": 1523.5,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6018.01",
+     "tic": 67881560,
+     "P": 2.33225242355764,
+     "why": "below CANDIDATE limit: red-noise SNR 10.4 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.332332912240784,
+      "snr": 11.185981915322323,
+      "snr_pink": 10.355612611528201,
+      "sde": 8.58620258109574,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1723.01",
+     "tic": 71431780,
+     "P": 13.7270395,
+     "why": "flags systematic-period (odd_even_sig=0.29, odd_even_diff=0.02, secondary_sig=2.32, rp_re=3.24, dur_ratio=0.81, centroid_sig=0.35, max_single_frac=0.18)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.726930501369123,
+      "snr": 30.38586972078172,
+      "snr_pink": 23.926775031627027,
+      "sde": 9.902988165030026,
+      "flags": "systematic-period"
+     }
+    },
+    {
+     "obj": "TOI-4885.01",
+     "tic": 72504752,
+     "P": 6.9392854,
+     "why": "flags variable-star (odd_even_sig=0.87, odd_even_diff=0.02, secondary_sig=2.40, rp_re=14.94, dur_ratio=1.60, centroid_sig=1.20, max_single_frac=0.11)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 6.939247388029749,
+      "snr": 75.68380745111288,
+      "snr_pink": 52.337193148430714,
+      "sde": 7.869744456986637,
+      "flags": "variable-star"
+     }
+    },
+    {
+     "obj": "TOI-5043.01",
+     "tic": 75522633,
+     "P": 3.8027513,
+     "why": "self-demotion: repeat-of-earlier-signal: P=3.80777 d found again after masking, at phase -0.450 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.802768817449824,
+      "snr": 130.2266977602117,
+      "snr_pink": 50.41934869963495,
+      "sde": 8.391866471022894,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6537.01",
+     "tic": 80384677,
+     "P": 3.6477926,
+     "why": "flags variable-star (odd_even_sig=0.40, odd_even_diff=0.09, secondary_sig=2.79, rp_re=5.00, dur_ratio=0.69, centroid_sig=0.29, max_single_frac=0.12)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.647980008669249,
+      "snr": 9.008721253721939,
+      "snr_pink": 7.469055016021974,
+      "sde": 10.49617003941137,
+      "flags": "variable-star"
+     }
+    },
+    {
+     "obj": "TOI-2888.01",
+     "tic": 80713983,
+     "P": 4.21865204607513,
+     "why": "flags secondary (odd_even_sig=0.37, odd_even_diff=0.05, secondary_sig=6.96, rp_re=10.24, dur_ratio=0.50, centroid_sig=1.77, max_single_frac=0.34)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.218821194842333,
+      "snr": 22.259459194871845,
+      "snr_pink": 7.133021807145858,
+      "sde": 6.008523969561247,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-3339.01",
+     "tic": 86021841,
+     "P": 3.7465541,
+     "why": "flags secondary (odd_even_sig=3.19, odd_even_diff=0.07, secondary_sig=13.95, rp_re=12.75, dur_ratio=0.69, centroid_sig=0.15, max_single_frac=0.07)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.746523658478042,
+      "snr": 89.83251481038229,
+      "snr_pink": 71.11475287387846,
+      "sde": 9.3337056132644,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-560.02",
+     "tic": 101011575,
+     "P": 18.8792871,
+     "why": "flags secondary (odd_even_sig=3.30, odd_even_diff=0.25, secondary_sig=6.35, rp_re=2.21, dur_ratio=0.90, centroid_sig=0.05, max_single_frac=0.30)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 18.87912782272814,
+      "snr": 27.71966404585023,
+      "snr_pink": 13.55813219988793,
+      "sde": 9.899296451212606,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-4393.01",
+     "tic": 107440797,
+     "P": 2.2676081,
+     "why": "below CANDIDATE limit: red-noise SNR 9.5 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.2681743803768764,
+      "snr": 11.547425883852167,
+      "snr_pink": 9.474546032147147,
+      "sde": 9.477882781407196,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-512.02",
+     "tic": 119292328,
+     "P": 20.2749388,
+     "why": "too weak: best box SNR 3.8 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 3.82,
+       "depth_ppm": 144.1,
+       "dur_h": 1,
+       "n_transits": 9
+      },
+      "baseline_d": 2577.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-6461.01",
+     "tic": 123133954,
+     "P": 4.064628,
+     "why": "search stopped at rank 2: next peak (P=12.715 d) spectrum SNR 7.2 < stop limit 7.3, although this planet's box SNR at its period is 9.9",
+     "detail": {
+      "stop": {
+       "rank": 2,
+       "period": 12.715060349743549,
+       "snr": 7.234668731689453,
+       "sde": 3.0637124423253765,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 9.88,
+       "depth_ppm": 2830.8,
+       "dur_h": 1,
+       "n_transits": 6
+      },
+      "baseline_d": 24.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1434.01",
+     "tic": 138588540,
+     "P": 29.871852972519793,
+     "why": "below CANDIDATE limit: not unique (model-shift MS1-MS3: {'sig_pri': 11.554433692365, 'sig_ter': 3.0893238061663, 'sig_pos': 3.0918942563348004, 'Fred': 2.4126526065812706, 'FA1': 5.047035521851291, 'FA2': 2.613029369889612})",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 29.871698483062616,
+      "snr": 23.90573830947778,
+      "snr_pink": 11.582010319010406,
+      "sde": 9.536626321242043,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2048.01",
+     "tic": 159873822,
+     "P": 13.7905315,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 14.2",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 14.15,
+       "depth_ppm": 897.7,
+       "dur_h": 3,
+       "n_transits": 11
+      },
+      "baseline_d": 1713.3,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-5387.01",
+     "tic": 166086403,
+     "P": 2.8037514,
+     "why": "too weak: best box SNR 5.2 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 5.15,
+       "depth_ppm": 29.0,
+       "dur_h": 3,
+       "n_transits": 75
+      },
+      "baseline_d": 1683.1,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6551.01",
+     "tic": 166527623,
+     "P": 6.9593972138038,
+     "why": "search ended at rank 4: 437 points left after masking (< 500); this planet's box SNR at its period is 15.9",
+     "detail": {
+      "stop": {
+       "rank": 4,
+       "reason": "437 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 15.86,
+       "depth_ppm": 5229.4,
+       "dur_h": 8,
+       "n_transits": 14
+      },
+      "baseline_d": 2549.5,
+      "n_signals": 4
+     }
+    },
+    {
+     "obj": "TOI-7911.01",
+     "tic": 167902377,
+     "P": 15.524401880904618,
+     "why": "1 transit(s) in the data at P=15.524 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 21.41,
+       "depth_ppm": 1779.5,
+       "dur_h": 5,
+       "n_transits": 1
+      },
+      "baseline_d": 1469.1,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1066.01",
+     "tic": 201604954,
+     "P": 4.606184,
+     "why": "search stopped at rank 4: next peak (P=0.631 d) spectrum SNR 6.6 < stop limit 7.3, although this planet's box SNR at its period is 19.0",
+     "detail": {
+      "stop": {
+       "rank": 4,
+       "period": 0.6305576531777641,
+       "snr": 6.616750240325928,
+       "sde": 4.931126061995703,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 19.01,
+       "depth_ppm": 6994.7,
+       "dur_h": 5,
+       "n_transits": 26
+      },
+      "baseline_d": 2547.2,
+      "n_signals": 3
+     }
+    },
+    {
+     "obj": "TOI-2259.01",
+     "tic": 219501568,
+     "P": 16.5899262763607,
+     "why": "flags duration-vs-star (odd_even_sig=1.05, odd_even_diff=0.10, secondary_sig=2.83, rp_re=4.30, dur_ratio=0.21, centroid_sig=0.21, max_single_frac=0.19)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 16.589767818167264,
+      "snr": 21.693812960305504,
+      "snr_pink": 15.872149406113572,
+      "sde": 14.401176036471378,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-872.02",
+     "tic": 220459826,
+     "P": 4.97277106509116,
+     "why": "below CANDIDATE limit: red-noise SNR 9.6 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.97271419992647,
+      "snr": 10.952227641170525,
+      "snr_pink": 9.560422232026177,
+      "sde": 11.321239784919872,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1870.01",
+     "tic": 230375747,
+     "P": 2.76339168970877,
+     "why": "self-demotion: repeat-of-earlier-signal: P=2.76281 d found again after masking, at phase -0.473 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.7633822944048503,
+      "snr": 288.93890134772454,
+      "snr_pink": 255.52093375426668,
+      "sde": 58.190008961367646,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1440.02",
+     "tic": 233617847,
+     "P": 4.62742058605696,
+     "why": "below CANDIDATE limit: red-noise SNR 10.5 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.627311938636583,
+      "snr": 14.256117209301461,
+      "snr_pink": 10.465971417033439,
+      "sde": 18.399485187939014,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1559.01",
+     "tic": 241040309,
+     "P": 3.4648951,
+     "why": "flags duration-vs-star (odd_even_sig=0.55, odd_even_diff=0.06, secondary_sig=2.83, rp_re=9.38, dur_ratio=0.13, centroid_sig=0.50, max_single_frac=0.09)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.4648921158616575,
+      "snr": 19.917832630555473,
+      "snr_pink": 19.917832630555473,
+      "sde": 16.20585024847002,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6328.01",
+     "tic": 249884767,
+     "P": 16.672227,
+     "why": "1 transit(s) in the data at P=16.672 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 23.21,
+       "depth_ppm": 5796.3,
+       "dur_h": 2,
+       "n_transits": 1
+      },
+      "baseline_d": 1845.0,
+      "n_signals": 2
+     }
+    },
+    {
+     "obj": "TOI-5216.01",
+     "tic": 256561562,
+     "P": 1.8951273,
+     "why": "search stopped at rank 5: next peak (P=1.319 d) spectrum SNR 5.4 < stop limit 7.3, although this planet's box SNR at its period is 38.3",
+     "detail": {
+      "stop": {
+       "rank": 5,
+       "period": 1.3192246660895663,
+       "snr": 5.445744037628174,
+       "sde": 3.7101019703442217,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 38.34,
+       "depth_ppm": 2970.3,
+       "dur_h": 3,
+       "n_transits": 139
+      },
+      "baseline_d": 810.4,
+      "n_signals": 4
+     }
+    },
+    {
+     "obj": "TOI-993.01",
+     "tic": 259353953,
+     "P": 1.4635019,
+     "why": "flags odd/even (odd_even_sig=4.95, odd_even_diff=0.26, secondary_sig=0.34, rp_re=5.74, dur_ratio=0.32, centroid_sig=0.41, max_single_frac=0.03)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.4605990555238342,
+      "snr": 38.406153467598905,
+      "snr_pink": 34.69358909130017,
+      "sde": 10.093986833702283,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-2904.01",
+     "tic": 267536225,
+     "P": 7.5010022,
+     "why": "flags secondary (odd_even_sig=1.97, odd_even_diff=0.17, secondary_sig=5.77, rp_re=7.33, dur_ratio=0.90, centroid_sig=0.29, max_single_frac=0.12)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.5010366406009314,
+      "snr": 23.05671610742695,
+      "snr_pink": 21.414399609827473,
+      "sde": 21.07576479478942,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6081.01",
+     "tic": 271431851,
+     "P": 7.88642182497306,
+     "why": "below CANDIDATE limit: red-noise SNR 9.1 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.886711055676528,
+      "snr": 10.018211196240705,
+      "snr_pink": 9.060510369994434,
+      "sde": 13.872414344570982,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2214.01",
+     "tic": 272236017,
+     "P": 2.4156482,
+     "why": "self-demotion: repeat-of-earlier-signal: P=2.41582 d found again after masking, at phase -0.400 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.4156507149246913,
+      "snr": 100.99833839416173,
+      "snr_pink": 91.67058301005909,
+      "sde": 76.71156435667916,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6659.01",
+     "tic": 272768631,
+     "P": 7.312090962195565,
+     "why": "below CANDIDATE limit: red-noise SNR 10.1 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.301698819021328,
+      "snr": 10.944798951202639,
+      "snr_pink": 10.143702912299927,
+      "sde": 4.078537683016366,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-795.01",
+     "tic": 278895705,
+     "P": 8.760976217828196,
+     "why": "flags duration-vs-star (odd_even_sig=0.96, odd_even_diff=0.10, secondary_sig=2.75, rp_re=2.85, dur_ratio=0.21, centroid_sig=0.25, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 8.76097869993959,
+      "snr": 19.71651753524327,
+      "snr_pink": 18.655811235331633,
+      "sde": 29.416907490625963,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6652.01",
+     "tic": 283884522,
+     "P": 3.8388774,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 8.0",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 7.98,
+       "depth_ppm": 164.0,
+       "dur_h": 8,
+       "n_transits": 17
+      },
+      "baseline_d": 1845.3,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-2141.01",
+     "tic": 287256467,
+     "P": 18.2616878,
+     "why": "flags centroid (odd_even_sig=1.10, odd_even_diff=0.07, secondary_sig=2.60, rp_re=3.05, dur_ratio=0.70, centroid_sig=11.56, max_single_frac=0.21)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 18.2615718145077,
+      "snr": 32.050517668599966,
+      "snr_pink": 25.864399619243237,
+      "sde": 8.509202878270788,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-5775.01",
+     "tic": 289666986,
+     "P": 2.4369467,
+     "why": "flags duration-vs-star (odd_even_sig=0.42, odd_even_diff=0.04, secondary_sig=3.42, rp_re=5.76, dur_ratio=2.38, centroid_sig=2.83, max_single_frac=0.13)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.4361601250512828,
+      "snr": 18.703110488473982,
+      "snr_pink": 14.802853116920074,
+      "sde": 16.221107138769018,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6318.01",
+     "tic": 292852583,
+     "P": 5.8310296,
+     "why": "flags duration-vs-star (odd_even_sig=1.48, odd_even_diff=0.23, secondary_sig=2.05, rp_re=5.70, dur_ratio=0.24, centroid_sig=0.30, max_single_frac=0.32)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 5.827677818820342,
+      "snr": 14.526302904996882,
+      "snr_pink": 11.751579164498287,
+      "sde": 9.467255273433315,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6199.01",
+     "tic": 302201081,
+     "P": 3.8311803,
+     "why": "below CANDIDATE limit: red-noise SNR 9.3 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.831171331619799,
+      "snr": 14.079364808575423,
+      "snr_pink": 9.30887291151372,
+      "sde": 8.617825451122398,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-4975.01",
+     "tic": 304085024,
+     "P": 4.4834145,
+     "why": "flags secondary (odd_even_sig=0.66, odd_even_diff=0.05, secondary_sig=8.41, rp_re=8.22, dur_ratio=0.90, centroid_sig=0.69, max_single_frac=0.08)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.48341667625094,
+      "snr": 24.693620199034847,
+      "snr_pink": 15.803743846019879,
+      "sde": 8.925339203777334,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6655.01",
+     "tic": 304690618,
+     "P": 6.867121637109874,
+     "why": "flags secondary (odd_even_sig=0.92, odd_even_diff=0.10, secondary_sig=5.11, rp_re=2.46, dur_ratio=0.80, centroid_sig=0.16, max_single_frac=0.17)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 6.867137930279505,
+      "snr": 19.004139280259338,
+      "snr_pink": 10.442967446088051,
+      "sde": 7.957654707880118,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6655.02",
+     "tic": 304690618,
+     "P": 12.958774379784295,
+     "why": "below CANDIDATE limit: red-noise SNR 7.8 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.958740467384786,
+      "snr": 13.601592877951482,
+      "snr_pink": 7.761170200749865,
+      "sde": 5.986772048652432,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-362.01",
+     "tic": 305048116,
+     "P": 14.2337615300677,
+     "why": "found only at the P/2 alias (7.1169 d) as CANDIDATE",
+     "detail": {
+      "found": true,
+      "verdict": "CANDIDATE",
+      "period": 7.11685173836455,
+      "alias": 0.5
+     }
+    },
+    {
+     "obj": "TOI-4631.01",
+     "tic": 313006381,
+     "P": 33.63562522513033,
+     "why": "flags centroid (odd_even_sig=1.55, odd_even_diff=0.15, secondary_sig=2.62, rp_re=2.20, dur_ratio=0.70, centroid_sig=5.78, max_single_frac=0.28)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 33.635292195479366,
+      "snr": 21.08036993819533,
+      "snr_pink": 18.398413958361413,
+      "sde": 19.81016983406575,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-3210.01",
+     "tic": 318668441,
+     "P": 2.2364485,
+     "why": "flags too-large(EB?) (odd_even_sig=0.96, odd_even_diff=0.03, secondary_sig=8.45, rp_re=24.01, dur_ratio=0.57, centroid_sig=2.11, max_single_frac=0.05)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.2364365717967924,
+      "snr": 59.09958508264422,
+      "snr_pink": 39.98537701760142,
+      "sde": 4.5560492200416425,
+      "flags": "too-large(EB?)"
+     }
+    },
+    {
+     "obj": "TOI-5532.02",
+     "tic": 318836983,
+     "P": 2.39298013545685,
+     "why": "below CANDIDATE limit: red-noise SNR 10.2 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.3929925835647814,
+      "snr": 10.65953152081534,
+      "snr_pink": 10.190070422122929,
+      "sde": 13.798147119518417,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-3207.01",
+     "tic": 320994166,
+     "P": 4.0996864,
+     "why": "flags centroid,too-large(EB?) (odd_even_sig=6.87, odd_even_diff=0.10, secondary_sig=0.00, rp_re=22.35, dur_ratio=1.20, centroid_sig=5.38, max_single_frac=0.07)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.099597831521752,
+      "snr": 131.74913552759338,
+      "snr_pink": 109.13522365098851,
+      "sde": 10.535779589251023,
+      "flags": "centroid,too-large(EB?)"
+     }
+    },
+    {
+     "obj": "TOI-5282.01",
+     "tic": 329346586,
+     "P": 1.392516,
+     "why": "flags odd/even (odd_even_sig=4.32, odd_even_diff=0.32, secondary_sig=1.90, rp_re=8.99, dur_ratio=0.45, centroid_sig=1.08, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.3925033659204182,
+      "snr": 27.03545215432701,
+      "snr_pink": 26.24608688960517,
+      "sde": 23.906481049277104,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-1422.01",
+     "tic": 333473672,
+     "P": 13.001789009595,
+     "why": "flags odd/even (odd_even_sig=5.13, odd_even_diff=0.42, secondary_sig=1.66, rp_re=3.36, dur_ratio=1.00, centroid_sig=0.10, max_single_frac=0.22)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.998724263880957,
+      "snr": 24.55854882084888,
+      "snr_pink": 18.695053380731586,
+      "sde": 4.412912983177315,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-5112.01",
+     "tic": 337385330,
+     "P": 15.532806,
+     "why": "flags secondary (odd_even_sig=2.82, odd_even_diff=0.27, secondary_sig=5.73, rp_re=2.09, dur_ratio=1.00, centroid_sig=0.18, max_single_frac=0.28)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 15.53272713849046,
+      "snr": 20.754966947268983,
+      "snr_pink": 12.784040486490245,
+      "sde": 12.039495323135029,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-5158.01",
+     "tic": 337647366,
+     "P": 4.7464485,
+     "why": "too weak: best box SNR 4.5 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 4.46,
+       "depth_ppm": 2049.5,
+       "dur_h": 2,
+       "n_transits": 4
+      },
+      "baseline_d": 23.0,
+      "n_signals": 0
+     }
+    },
+    {
+     "obj": "TOI-2043.01",
+     "tic": 346929661,
+     "P": 12.0135752,
+     "why": "flags odd/even (odd_even_sig=4.15, odd_even_diff=0.26, secondary_sig=4.25, rp_re=4.42, dur_ratio=0.83, centroid_sig=0.80, max_single_frac=0.12)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.013563299873141,
+      "snr": 31.953643612207294,
+      "snr_pink": 18.016933237752692,
+      "sde": 16.36994366751184,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-5582.01",
+     "tic": 392064198,
+     "P": 4.51125,
+     "why": "below CANDIDATE limit: red-noise SNR 7.8 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.511213956666164,
+      "snr": 11.17156806968163,
+      "snr_pink": 7.755416612049608,
+      "sde": 9.661742227635651,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2068.01",
+     "tic": 417931300,
+     "P": 7.769088748267731,
+     "why": "below CANDIDATE limit: red-noise SNR 9.2 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.769118555706628,
+      "snr": 14.067264345753845,
+      "snr_pink": 9.240015766057054,
+      "sde": 9.093875221814066,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-5019.01",
+     "tic": 420829332,
+     "P": 1.090295,
+     "why": "flags odd/even (odd_even_sig=7.48, odd_even_diff=0.34, secondary_sig=0.00, rp_re=10.58, dur_ratio=0.60, centroid_sig=0.91, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.0886804547134623,
+      "snr": 42.534375369274244,
+      "snr_pink": 39.65909588914216,
+      "sde": 8.519975446868129,
+      "flags": "odd/even"
+     }
+    }
+   ]
+  },
+  "runtime": {
+   "searches": 1288,
+   "search_s": 1652.8,
+   "s_per_search": 1.283,
+   "part4_s": 1690
+  }
+ },
+ "tiers": {
+  "counts": {
+   "GOLD": 0,
+   "SILVER": 0,
+   "BRONZE": 59
+  },
+  "members": {
+   "17825": {
+    "tic": 29778632,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "12584": {
+    "tic": 353855214,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "782": {
+    "tic": 306990399,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "5414": {
+    "tic": 288390777,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "968": {
+    "tic": 55450156,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "17864": {
+    "tic": 309616710,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver"
+    ]
+   },
+   "17826": {
+    "tic": 29778632,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "6993": {
+    "tic": 422517429,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "7084": {
+    "tic": 167525987,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "11927": {
+    "tic": 219100040,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "450": {
+    "tic": 383313006,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "16498": {
+    "tic": 4161599,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "10431": {
+    "tic": 235935861,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "824": {
+    "tic": 298070500,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "9880": {
+    "tic": 220036349,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "6274": {
+    "tic": 271795373,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "9613": {
+    "tic": 470984719,
+    "tier": "BRONZE",
+    "short": [
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A2:silver"
+    ]
+   },
+   "11270": {
+    "tic": 259274468,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "452": {
+    "tic": 340458804,
+    "tier": "BRONZE",
+    "short": [
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "4685": {
+    "tic": 160489326,
+    "tier": "BRONZE",
+    "short": [
+     "D3:FAIL",
+     "C5:silver",
+     "S5:not measured",
+     "A1:silver"
+    ]
+   },
+   "10930": {
+    "tic": 141642933,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S6:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "1071": {
+    "tic": 149302744,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7103": {
+    "tic": 274954711,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:silver",
+     "A1:silver",
+     "K2:FAIL"
+    ]
+   },
+   "16453": {
+    "tic": 38680704,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "7342": {
+    "tic": 235685318,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "17755": {
+    "tic": 288508925,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "597": {
+    "tic": 154437244,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18546": {
+    "tic": 229481033,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "955": {
+    "tic": 82452140,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1185": {
+    "tic": 160585062,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "C2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18852": {
+    "tic": 445858337,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18059": {
+    "tic": 198478908,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1099": {
+    "tic": 445837596,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "14008": {
+    "tic": 234341528,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "12321": {
+    "tic": 38952118,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "20717": {
+    "tic": 422771673,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "K1:not measured"
+    ]
+   },
+   "458": {
+    "tic": 76228620,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "3329": {
+    "tic": 177236262,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "C2:silver",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "10783": {
+    "tic": 96025853,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7692": {
+    "tic": 105262398,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "14720": {
+    "tic": 391892370,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "C5:silver",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver",
+     "K2:FAIL"
+    ]
+   },
+   "16454": {
+    "tic": 38680704,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7211": {
+    "tic": 273396582,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1186": {
+    "tic": 160585062,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "C2:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "39055": {
+    "tic": 231725883,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "S5:not measured",
+     "A1:not measured",
+     "K1:not measured"
+    ]
+   },
+   "27660": {
+    "tic": 308096030,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "K1:not measured",
+     "K2:FAIL"
+    ]
+   },
+   "26799": {
+    "tic": 20627022,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "24543": {
+    "tic": 12377308,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D3:not measured",
+     "S5:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "17811": {
+    "tic": 424426625,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "3834": {
+    "tic": 154940895,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "22768": {
+    "tic": 259791932,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "13954": {
+    "tic": 296859215,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "C1:silver",
+     "C3:silver",
+     "S5:not measured",
+     "S6:silver",
+     "S3:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "23534": {
+    "tic": 423021847,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "25279": {
+    "tic": 329262690,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "23119": {
+    "tic": 220423277,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "D3:not measured",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "5297": {
+    "tic": 21125612,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "D3:not measured",
+     "C1:silver",
+     "C3:silver",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "30406": {
+    "tic": 220026229,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "C1:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "36781": {
+    "tic": 50104281,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "S5:not measured",
+     "S3:silver",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "20728": {
+    "tic": 41402714,
+    "tier": "BRONZE",
+    "short": [
+     "D1:FAIL",
+     "D2:silver",
+     "D3:not measured",
+     "C2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   }
+  },
+  "changed": [
+   {
+    "signal_id": "17825",
+    "tic": 29778632,
+    "was": "GOLD",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "12584",
+    "tic": 353855214,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "5414",
+    "tic": 288390777,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "782",
+    "tic": 306990399,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "9613",
+    "tic": 470984719,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "968",
+    "tic": 55450156,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "17826",
+    "tic": 29778632,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "6993",
+    "tic": 422517429,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "450",
+    "tic": 383313006,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "16498",
+    "tic": 4161599,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "824",
+    "tic": 298070500,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "9880",
+    "tic": 220036349,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "6274",
+    "tic": 271795373,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "C2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "17864",
+    "tic": 309616710,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver"
+    ]
+   },
+   {
+    "signal_id": "452",
+    "tic": 340458804,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1071",
+    "tic": 149302744,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "955",
+    "tic": 82452140,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1185",
+    "tic": 160585062,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "C2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "16454",
+    "tic": 38680704,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "18852",
+    "tic": 445858337,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "18059",
+    "tic": 198478908,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1099",
+    "tic": 445837596,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "12321",
+    "tic": 38952118,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "7211",
+    "tic": 273396582,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "3834",
+    "tic": 154940895,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   }
+  ]
+ },
+ "minutes": 33.4,
+ "passed": false
+}

@@ -60,13 +60,23 @@ def deep_dips(t, r, sig, ok, min_minutes):
     return keep
 
 def redetrend(d, P, t0, D, f=1.5):
-    """The same running median, but taken from out-of-transit points only, so it cannot follow the transit (decision 0022).
-    Where a window holds no such points the trend is interpolated. d is a detrended light curve."""
-    if "f" not in d or d.get("detrend", ("median",))[0] != "median": return d
+    """The same detrender (running median, or the biweight with the same window), but fitted to out-of-transit points only, so it
+    cannot follow the transit (decision 0022; biweight branch added 2026-12-23, before it this returned d unchanged and a 0.5-d
+    biweight erased a 9-h transit). Where a window holds no such points the trend is interpolated. d is a detrended light curve."""
+    if "f" not in d: return d
+    method, w = (tuple(d.get("detrend", ("median", DETREND_WINDOW_D))) + (DETREND_WINDOW_D,))[:2]
+    if method not in ("median", "biweight"): return d
     ph = ((d["t"] - t0) / P + 0.5) % 1 - 0.5; out = np.abs(ph * P) > f * D / 2
     if out.sum() < 100: return d
-    s = pd.Series(np.where(out, d["f"], np.nan), index=pd.to_datetime(d["t"], unit="D"))
-    tr = s.rolling(f"{int(DETREND_WINDOW_D * 1440)}min", center=True, min_periods=12).median().values; ok = np.isfinite(tr)
+    if method == "biweight":            # same biweight and window, fitted to out-of-transit points only (wotan transit masking, Hippke et al. 2019 sec. 3)
+        from wotan import flatten
+        tr = np.full(len(d["t"]), np.nan)
+        _, tr_out = flatten(d["t"][out], d["f"][out], method="biweight", window_length=float(w or DETREND_WINDOW_D), edge_cutoff=0,
+                            break_tolerance=0.5, return_trend=True)
+        tr[out] = tr_out; ok = np.isfinite(tr)
+    else:
+        s = pd.Series(np.where(out, d["f"], np.nan), index=pd.to_datetime(d["t"], unit="D"))
+        tr = s.rolling(f"{int(DETREND_WINDOW_D * 1440)}min", center=True, min_periods=12).median().values; ok = np.isfinite(tr)
     if ok.sum() < 100: return d
     r = d["f"] / np.interp(d["t"], d["t"][ok], tr[ok]) - 1; n = dict(d, r=r)
     if d.get("native"): n["native"] = dict(d["native"], r=d["native"]["r"] + np.interp(d["native"]["t"], d["t"], r - d["r"]))
@@ -127,3 +137,63 @@ def cdpp_ppm(d, hours=1.0):
         return float("nan")
     m = np.convolve(r, np.ones(n) / n, mode="valid")
     return float(1.4826 * np.median(np.abs(m - np.median(m))) * 1e6)
+
+
+def prewhiten(b, snr_min=4.0, amp_min=1.0, max_terms=12, fmax=12.0, iters=4):
+    """Decision 0064 (switch harmonic_prewhiten): remove coherent stellar variability before detrending, as the Kepler
+    Transiting Planet Search removes strong coherent oscillations before its adaptive filter (Jenkins et al. 2010).
+    Per sector: repeatedly take the highest Lomb-Scargle amplitude peak (1/(span/2) to fmax per day); keep it while its
+    amplitude S/N >= snr_min against the median residual amplitude spectrum within 1 c/d (Breger et al. 1993) and its
+    semi-amplitude is at least amp_min x the point-to-point noise ("strong" oscillations only: a transit train's harmonics
+    are far below the point noise, so they are never removed); each frequency is refined on a fine local grid. Comb guard:
+    a narrow periodic dip (transit or eclipse) spreads its power over many harmonics k/P of similar amplitude, rotation
+    over a fundamental and one or two harmonics; a frequency f whose base f/m (m = 1-4) has >= 4 of its first 8 multiples
+    at S/N >= snr_min is a dip train, and that whole comb is protected (never removed: keeps transits and binary evidence); all kept
+    sinusoids are fitted together by iteratively reweighted least squares with Tukey biweight weights, so transits and
+    flares are outliers, not signal. Returns a copy of b with f divided by (1 + model) and the terms in b['prewhiten']."""
+    from astropy.timeseries import LombScargle
+    out = dict(b); f = b["f"].astype(float).copy(); terms = []
+    for sec in np.unique(b["sector"]):
+        m = (b["sector"] == sec) & np.isfinite(f)
+        if m.sum() < 200: continue
+        t = b["t"][m]; y = f[m] / np.nanmedian(f[m]) - 1; span = t.max() - t.min()
+        if span < 2: continue
+        freq = np.linspace(2 / span, fmax, int(fmax * span * 5))
+        fr = []; model = np.zeros_like(y)
+        sp = 1.4826 * np.median(np.abs(np.diff(y) - np.median(np.diff(y)))) / np.sqrt(2)   # point-to-point noise
+        def fit(fr, w):
+            X = np.column_stack([np.ones_like(t)] + [g(2 * np.pi * v * t) for v in fr for g in (np.sin, np.cos)])
+            for _ in range(iters):
+                sw = np.sqrt(w); coef = np.linalg.lstsq(X * sw[:, None], y * sw, rcond=None)[0]
+                res = y - X @ coef; s = 1.4826 * np.median(np.abs(res - np.median(res))) or 1e-9
+                u = res / (6 * s); w = np.where(np.abs(u) < 1, (1 - u ** 2) ** 2, 0.0)
+            return X[:, 1:] @ coef[1:], w
+        df = 1 / span; protected = []          # comb base frequencies (dip trains): never removed
+        skip = []                              # refined frequencies that landed on a protected comb
+        def on_comb(v): return any(abs(v / c - round(v / c)) * c < 1.5 * df and round(v / c) >= 1 for c in protected) or \
+                               any(abs(v - x) < 1.5 * df for x in skip)
+        for _ in range(4 * max_terms):
+            if len(fr) >= max_terms: break
+            res = y - model
+            amp = np.sqrt(LombScargle(t, res).power(freq, normalization="psd") * 4 / len(t))
+            if protected or skip: amp = np.where([on_comb(v) for v in freq], 0.0, amp)
+            def loc(v):                        # median amplitude within 1 c/d, protected (zeroed) bins left out
+                z = amp[(np.abs(freq - v) < 1.0) & (amp > 0)]; return np.median(z) if len(z) else np.inf
+            i = int(np.argmax(amp)); snr = amp[i] / loc(freq[i])
+            if snr < snr_min: break
+            sn_at = lambda v: (np.interp(v, freq, amp) / loc(v)) if v <= freq[-1] else 0.0
+            comb = next((freq[i] / m for m in (1, 2, 3, 4) if freq[i] / m >= freq[0] and
+                         sum(sn_at(k * freq[i] / m) >= snr_min for k in range(1, 9)) >= 4), None)
+            if comb is not None: protected.append(comb); continue
+            fine = np.linspace(freq[i] - 1 / span, freq[i] + 1 / span, 401)
+            pf = LombScargle(t, res).power(fine, normalization="psd"); j = int(np.argmax(pf))
+            a_fine = np.sqrt(pf[j] * 4 / len(t))
+            if on_comb(fine[j]): skip.append(float(freq[i])); continue
+            if a_fine < amp_min * sp: break
+            if any(abs(fine[j] - v) < df for v in fr): break     # the fit cannot remove it further: stop, do not repeat
+            fr.append(float(fine[j])); model, _ = fit(fr, np.ones_like(y))
+        if fr:
+            f[m] = f[m] / (1 + model); terms.append(dict(sector=int(sec), freqs=[round(float(v), 5) for v in fr], protected=[round(float(v), 5) for v in protected],
+                                                         amp_ppm=round(float(np.std(model)) * 1e6 * 1.414, 1)))
+    out["f"] = f; out["prewhiten"] = terms
+    return out

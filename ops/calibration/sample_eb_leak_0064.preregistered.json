@@ -1,0 +1,909 @@
+{
+ "created_utc": "2026-12-23T04:58:42Z",
+ "criterion": "periodic CANDIDATE at the catalogue period (or 1/2, 2x) with harmonic_prewhiten on vs off, paired; McNemar exact, one-sided 5%",
+ "decision": "0064",
+ "population": "TESS EB catalogue, 0062 filters, 2-min data, not benchmark or any calibration sample: 553 eligible; 100 drawn, seed 20261226",
+ "sample": [
+  {
+   "depth_frac": 0.0232036816605316,
+   "epoch_bjd": 1601.067275175448,
+   "label": "eclipsing_binary",
+   "morph": 0.3162012,
+   "period": 4.371838849314903,
+   "tic": 260192157,
+   "tmag": 12.1316
+  },
+  {
+   "depth_frac": 0.0008777187323010001,
+   "epoch_bjd": 1602.4749936226874,
+   "label": "eclipsing_binary",
+   "morph": 0.5341834,
+   "period": 4.6539953905021525,
+   "tic": 258839862,
+   "tmag": 9.9772
+  },
+  {
+   "depth_frac": 0.0037603185615644,
+   "epoch_bjd": 1472.063047963426,
+   "label": "eclipsing_binary",
+   "morph": 0.14952564,
+   "period": 6.635071130329683,
+   "tic": 123573766,
+   "tmag": 12.0598
+  },
+  {
+   "depth_frac": 0.0060119595239016,
+   "epoch_bjd": 1798.853341271015,
+   "label": "eclipsing_binary",
+   "morph": 0.43329483,
+   "period": 6.6790284153270285,
+   "tic": 301741204,
+   "tmag": 10.0571
+  },
+  {
+   "depth_frac": 0.0060711068470027,
+   "epoch_bjd": 1847.8609694557665,
+   "label": "eclipsing_binary",
+   "morph": 0.07593839999999999,
+   "period": 19.54682268353141,
+   "tic": 252914221,
+   "tmag": 10.1348
+  },
+  {
+   "depth_frac": 0.0087180528793435,
+   "epoch_bjd": 1961.3533650654897,
+   "label": "eclipsing_binary",
+   "morph": 0.37063736,
+   "period": 6.20625354811073,
+   "tic": 274238240,
+   "tmag": 9.9716
+  },
+  {
+   "depth_frac": 0.0124091398461843,
+   "epoch_bjd": 1411.5720585411675,
+   "label": "eclipsing_binary",
+   "morph": 0.3078998,
+   "period": 2.4004336868118874,
+   "tic": 12529950,
+   "tmag": 12.0634
+  },
+  {
+   "depth_frac": 0.0374103381408024,
+   "epoch_bjd": 1790.8073847281846,
+   "label": "eclipsing_binary",
+   "morph": 0.23093931,
+   "period": 7.712468904830568,
+   "tic": 458842028,
+   "tmag": 9.738
+  },
+  {
+   "depth_frac": 0.021253659859481,
+   "epoch_bjd": 1607.633469533174,
+   "label": "eclipsing_binary",
+   "morph": 0.051805824,
+   "period": 21.144472651902312,
+   "tic": 60735803,
+   "tmag": 9.37948
+  },
+  {
+   "depth_frac": 0.0107419512620972,
+   "epoch_bjd": 1326.0569274287234,
+   "label": "eclipsing_binary",
+   "morph": 0.35230452,
+   "period": 1.8391273931023544,
+   "tic": 373844472,
+   "tmag": 11.0611
+  },
+  {
+   "depth_frac": 0.0021429068556564,
+   "epoch_bjd": 1843.216971707572,
+   "label": "eclipsing_binary",
+   "morph": 0.3092005,
+   "period": 2.6153632133766007,
+   "tic": 356473029,
+   "tmag": 10.4164
+  },
+  {
+   "depth_frac": 0.0447265414722366,
+   "epoch_bjd": 1548.2342624758433,
+   "label": "eclipsing_binary",
+   "morph": 0.359464,
+   "period": 4.608943857621642,
+   "tic": 350141132,
+   "tmag": 11.0484
+  },
+  {
+   "depth_frac": 0.0042126245217358,
+   "epoch_bjd": 1685.3180537490766,
+   "label": "eclipsing_binary",
+   "morph": 0.40340474,
+   "period": 3.527165144163082,
+   "tic": 158324245,
+   "tmag": 9.567
+  },
+  {
+   "depth_frac": 0.0336922735764628,
+   "epoch_bjd": 1712.6588385915588,
+   "label": "eclipsing_binary",
+   "morph": 0.4582718,
+   "period": 2.6625298018086845,
+   "tic": 84069091,
+   "tmag": 10.5172
+  },
+  {
+   "depth_frac": 0.024377031591711004,
+   "epoch_bjd": 1659.3805298858701,
+   "label": "eclipsing_binary",
+   "morph": 0.24124426,
+   "period": 5.418262738123296,
+   "tic": 351336681,
+   "tmag": 10.5273
+  },
+  {
+   "depth_frac": 0.0084891337532726,
+   "epoch_bjd": 1325.5996860499306,
+   "label": "eclipsing_binary",
+   "morph": 0.5975888,
+   "period": 1.3482850863767435,
+   "tic": 50380257,
+   "tmag": 9.2377
+  },
+  {
+   "depth_frac": 0.0078132437039855,
+   "epoch_bjd": 1817.066659011819,
+   "label": "eclipsing_binary",
+   "morph": 0.32160032,
+   "period": 4.802449371959646,
+   "tic": 279462605,
+   "tmag": 10.4928
+  },
+  {
+   "depth_frac": 0.0489209852163776,
+   "epoch_bjd": 1689.1425837651873,
+   "label": "eclipsing_binary",
+   "morph": 0.19461470000000003,
+   "period": 11.518327048164775,
+   "tic": 230114503,
+   "tmag": 11.2445
+  },
+  {
+   "depth_frac": 0.0060121728725743,
+   "epoch_bjd": 1627.8260538328275,
+   "label": "eclipsing_binary",
+   "morph": 0.19145799,
+   "period": 12.075345387173787,
+   "tic": 177350401,
+   "tmag": 11.04
+  },
+  {
+   "depth_frac": 0.0443046569887712,
+   "epoch_bjd": 1684.9949437884165,
+   "label": "eclipsing_binary",
+   "morph": 0.18312591,
+   "period": 4.442324906436259,
+   "tic": 121604042,
+   "tmag": 11.289
+  },
+  {
+   "depth_frac": 0.0125144763020514,
+   "epoch_bjd": 1799.1006838992816,
+   "label": "eclipsing_binary",
+   "morph": 0.24905700000000003,
+   "period": 8.606101415686616,
+   "tic": 77320223,
+   "tmag": 10.1513
+  },
+  {
+   "depth_frac": 0.0306150918204834,
+   "epoch_bjd": 1870.5520777999482,
+   "label": "eclipsing_binary",
+   "morph": 0.25989872,
+   "period": 4.45322994113228,
+   "tic": 17206122,
+   "tmag": 10.6557
+  },
+  {
+   "depth_frac": 0.0140823013497666,
+   "epoch_bjd": 1792.9893400964636,
+   "label": "eclipsing_binary",
+   "morph": 0.49397162,
+   "period": 2.40548717426027,
+   "tic": 192587088,
+   "tmag": 10.5274
+  },
+  {
+   "depth_frac": 0.0035944618153287,
+   "epoch_bjd": 1898.7764825940217,
+   "label": "eclipsing_binary",
+   "morph": 0.23944798,
+   "period": 10.788060577000422,
+   "tic": 138819130,
+   "tmag": 11.5076
+  },
+  {
+   "depth_frac": 0.0330701705369875,
+   "epoch_bjd": 1682.191900209332,
+   "label": "eclipsing_binary",
+   "morph": 0.28660908,
+   "period": 4.896014501295126,
+   "tic": 113098812,
+   "tmag": 9.45069
+  },
+  {
+   "depth_frac": 0.0162650254008921,
+   "epoch_bjd": 1627.9815175321085,
+   "label": "eclipsing_binary",
+   "morph": 0.19291121,
+   "period": 3.982698365148748,
+   "tic": 272086869,
+   "tmag": 10.4932
+  },
+  {
+   "depth_frac": 0.0066826051087822,
+   "epoch_bjd": 1355.3837078371616,
+   "label": "eclipsing_binary",
+   "morph": 0.58505,
+   "period": 1.883893783620528,
+   "tic": 179308939,
+   "tmag": 10.0621
+  },
+  {
+   "depth_frac": 0.0490290715601398,
+   "epoch_bjd": 1817.570509754163,
+   "label": "eclipsing_binary",
+   "morph": 0.5800951999999999,
+   "period": 1.383526930695225,
+   "tic": 58540876,
+   "tmag": 10.429
+  },
+  {
+   "depth_frac": 0.0206441694591639,
+   "epoch_bjd": 1901.4778933473667,
+   "label": "eclipsing_binary",
+   "morph": 0.3654487,
+   "period": 3.7928443799005622,
+   "tic": 193971913,
+   "tmag": 9.3755
+  },
+  {
+   "depth_frac": 0.0236426976045507,
+   "epoch_bjd": 1817.0820527299566,
+   "label": "eclipsing_binary",
+   "morph": 0.5146095,
+   "period": 2.9444457053721935,
+   "tic": 70999666,
+   "tmag": 11.1369
+  },
+  {
+   "depth_frac": 0.0145544414659717,
+   "epoch_bjd": 1438.670947708443,
+   "label": "eclipsing_binary",
+   "morph": 0.37743634,
+   "period": 3.649794795553761,
+   "tic": 167671107,
+   "tmag": 9.7982
+  },
+  {
+   "depth_frac": 0.0075065292159923,
+   "epoch_bjd": 1712.300815672387,
+   "label": "eclipsing_binary",
+   "morph": 0.39136523,
+   "period": 1.1528047263226509,
+   "tic": 247205466,
+   "tmag": 9.03614
+  },
+  {
+   "depth_frac": 0.0062723883456863,
+   "epoch_bjd": 1713.656531534535,
+   "label": "eclipsing_binary",
+   "morph": 0.29104412,
+   "period": 3.8822388911073844,
+   "tic": 137516558,
+   "tmag": 12.1388
+  },
+  {
+   "depth_frac": 0.0343183063794816,
+   "epoch_bjd": 1930.3660334525168,
+   "label": "eclipsing_binary",
+   "morph": 0.17968917,
+   "period": 5.261103618890139,
+   "tic": 365203184,
+   "tmag": 9.20352
+  },
+  {
+   "depth_frac": 0.0121972572611759,
+   "epoch_bjd": 1599.6187290692997,
+   "label": "eclipsing_binary",
+   "morph": 0.24597137,
+   "period": 8.823881971904914,
+   "tic": 149603524,
+   "tmag": 9.7109
+  },
+  {
+   "depth_frac": 0.0166251762028437,
+   "epoch_bjd": 1817.9496828339984,
+   "label": "eclipsing_binary",
+   "morph": 0.40287876,
+   "period": 3.25427370956931,
+   "tic": 355010562,
+   "tmag": 10.4951
+  },
+  {
+   "depth_frac": 0.0344036511874894,
+   "epoch_bjd": 1711.5135358469386,
+   "label": "eclipsing_binary",
+   "morph": 0.19407187,
+   "period": 6.599843139673761,
+   "tic": 305466446,
+   "tmag": 10.8725
+  },
+  {
+   "depth_frac": 0.0130664593521558,
+   "epoch_bjd": 1843.7539703297152,
+   "label": "eclipsing_binary",
+   "morph": 0.5488496,
+   "period": 1.4823327986789885,
+   "tic": 456260162,
+   "tmag": 10.1978
+  },
+  {
+   "depth_frac": 0.0028283468636537,
+   "epoch_bjd": 1765.5526702196923,
+   "label": "eclipsing_binary",
+   "morph": 0.5795573,
+   "period": 1.2175103215840577,
+   "tic": 432549364,
+   "tmag": 10.2242
+  },
+  {
+   "depth_frac": 0.0019118246856740001,
+   "epoch_bjd": 1493.729510455451,
+   "label": "eclipsing_binary",
+   "morph": 0.5884805999999999,
+   "period": 5.759379307416467,
+   "tic": 150282779,
+   "tmag": 9.5005
+  },
+  {
+   "depth_frac": 0.0232384598534376,
+   "epoch_bjd": 1684.0454803974415,
+   "label": "eclipsing_binary",
+   "morph": 0.16424370000000002,
+   "period": 7.863123507097247,
+   "tic": 273131564,
+   "tmag": 12.0156
+  },
+  {
+   "depth_frac": 0.0011347180270435,
+   "epoch_bjd": 1326.6047322228287,
+   "label": "eclipsing_binary",
+   "morph": 0.26053655,
+   "period": 1.635757471255504,
+   "tic": 231840927,
+   "tmag": 10.0031
+  },
+  {
+   "depth_frac": 0.0108218099627706,
+   "epoch_bjd": 2062.7740150286418,
+   "label": "eclipsing_binary",
+   "morph": 0.22608052,
+   "period": 5.52700874040445,
+   "tic": 206439308,
+   "tmag": 11.8372
+  },
+  {
+   "depth_frac": 0.0208710713966482,
+   "epoch_bjd": 1438.1792624007946,
+   "label": "eclipsing_binary",
+   "morph": 0.34333217,
+   "period": 4.080930493452337,
+   "tic": 38677487,
+   "tmag": 10.2703
+  },
+  {
+   "depth_frac": 0.0009194474616305,
+   "epoch_bjd": 1765.4094748140394,
+   "label": "eclipsing_binary",
+   "morph": 0.40185982,
+   "period": 1.0327259907107789,
+   "tic": 219882262,
+   "tmag": 9.9411
+  },
+  {
+   "depth_frac": 0.007820564620971,
+   "epoch_bjd": 1439.5712497161526,
+   "label": "eclipsing_binary",
+   "morph": 0.40925809999999996,
+   "period": 1.8871287808798551,
+   "tic": 244252435,
+   "tmag": 11.0503
+  },
+  {
+   "depth_frac": 0.0079033725120951,
+   "epoch_bjd": 1792.7413699195981,
+   "label": "eclipsing_binary",
+   "morph": 0.498551,
+   "period": 2.7543229101278905,
+   "tic": 177995472,
+   "tmag": 10.5241
+  },
+  {
+   "depth_frac": 0.0118106751746687,
+   "epoch_bjd": 1620.4675600101841,
+   "label": "eclipsing_binary",
+   "morph": 0.30030334,
+   "period": 2.0845385032754824,
+   "tic": 140691463,
+   "tmag": 12.0166
+  },
+  {
+   "depth_frac": 0.0198304853922905,
+   "epoch_bjd": 1326.787871486905,
+   "label": "eclipsing_binary",
+   "morph": 0.21098062,
+   "period": 4.7830501338463804,
+   "tic": 301980639,
+   "tmag": 11.8352
+  },
+  {
+   "depth_frac": 0.0044355962112456,
+   "epoch_bjd": 1791.6910185318484,
+   "label": "eclipsing_binary",
+   "morph": 0.43048640000000005,
+   "period": 3.3001413335750605,
+   "tic": 137205922,
+   "tmag": 10.595
+  },
+  {
+   "depth_frac": 0.012779010522856,
+   "epoch_bjd": 1739.7179267166648,
+   "label": "eclipsing_binary",
+   "morph": 0.4664803,
+   "period": 1.0141965765543666,
+   "tic": 153987857,
+   "tmag": 10.5286
+  },
+  {
+   "depth_frac": 0.0150709776915221,
+   "epoch_bjd": 1739.2140571370455,
+   "label": "eclipsing_binary",
+   "morph": 0.5480109000000001,
+   "period": 1.305455519333472,
+   "tic": 459252372,
+   "tmag": 11.5258
+  },
+  {
+   "depth_frac": 0.0060513178250349,
+   "epoch_bjd": 1326.0956370240012,
+   "label": "eclipsing_binary",
+   "morph": 0.3023114,
+   "period": 2.9110170036256218,
+   "tic": 263078716,
+   "tmag": 10.8651
+  },
+  {
+   "depth_frac": 0.0258900393919816,
+   "epoch_bjd": 1543.5735595808194,
+   "label": "eclipsing_binary",
+   "morph": 0.2934155,
+   "period": 4.9365603131235885,
+   "tic": 187930369,
+   "tmag": 9.64749
+  },
+  {
+   "depth_frac": 0.0042874914894097,
+   "epoch_bjd": 2036.5303626841833,
+   "label": "eclipsing_binary",
+   "morph": 0.34209117,
+   "period": 1.0589855680917666,
+   "tic": 238872494,
+   "tmag": 11.0931
+  },
+  {
+   "depth_frac": 0.0393016191336317,
+   "epoch_bjd": 1767.5268405201368,
+   "label": "eclipsing_binary",
+   "morph": 0.5633234,
+   "period": 3.374013433593185,
+   "tic": 202088205,
+   "tmag": 11.2346
+  },
+  {
+   "depth_frac": 0.0194589418461852,
+   "epoch_bjd": 1599.4590169497806,
+   "label": "eclipsing_binary",
+   "morph": 0.36594328,
+   "period": 5.449897233442909,
+   "tic": 150300654,
+   "tmag": 10.7823
+  },
+  {
+   "depth_frac": 0.0158058285733488,
+   "epoch_bjd": 1654.1638746795707,
+   "label": "eclipsing_binary",
+   "morph": 0.3772521,
+   "period": 3.385218963956266,
+   "tic": 280685089,
+   "tmag": 10.6466
+  },
+  {
+   "depth_frac": 0.0248820214600311,
+   "epoch_bjd": 1337.762395212239,
+   "label": "eclipsing_binary",
+   "morph": 0.14299208,
+   "period": 6.649310381517553,
+   "tic": 39018208,
+   "tmag": 11.1032
+  },
+  {
+   "depth_frac": 0.0203632961927862,
+   "epoch_bjd": 1654.0511614772645,
+   "label": "eclipsing_binary",
+   "morph": 0.4999349,
+   "period": 1.3456286889550746,
+   "tic": 201747686,
+   "tmag": 9.3991
+  },
+  {
+   "depth_frac": 0.0030716606094172,
+   "epoch_bjd": 1792.5794789341378,
+   "label": "eclipsing_binary",
+   "morph": 0.5318441999999999,
+   "period": 1.1374875239200812,
+   "tic": 376971463,
+   "tmag": 9.95989
+  },
+  {
+   "depth_frac": 0.0160004051817195,
+   "epoch_bjd": 1934.1827307685787,
+   "label": "eclipsing_binary",
+   "morph": 0.15022598,
+   "period": 14.494536821102724,
+   "tic": 219771660,
+   "tmag": 10.9888
+  },
+  {
+   "depth_frac": 0.0032341137622626,
+   "epoch_bjd": 1601.0460221260782,
+   "label": "eclipsing_binary",
+   "morph": 0.25274575,
+   "period": 3.2146433542559705,
+   "tic": 306576384,
+   "tmag": 11.5399
+  },
+  {
+   "depth_frac": 0.0136772124824844,
+   "epoch_bjd": 1793.7802277991996,
+   "label": "eclipsing_binary",
+   "morph": 0.43775344,
+   "period": 2.3867817795298203,
+   "tic": 428784674,
+   "tmag": 10.1175
+  },
+  {
+   "depth_frac": 0.0379877107290747,
+   "epoch_bjd": 1766.0546981529542,
+   "label": "eclipsing_binary",
+   "morph": 0.45529813,
+   "period": 2.51271970464124,
+   "tic": 366972961,
+   "tmag": 11.032
+  },
+  {
+   "depth_frac": 0.0027488505766859,
+   "epoch_bjd": 1765.9820699949514,
+   "label": "eclipsing_binary",
+   "morph": 0.43621040000000005,
+   "period": 2.0288128684626163,
+   "tic": 58018570,
+   "tmag": 9.98834
+  },
+  {
+   "depth_frac": 0.0041235617059633,
+   "epoch_bjd": 1412.9470350964764,
+   "label": "eclipsing_binary",
+   "morph": 0.18245578,
+   "period": 8.284459381253345,
+   "tic": 161577376,
+   "tmag": 11.3119
+  },
+  {
+   "depth_frac": 0.0165500917290231,
+   "epoch_bjd": 1679.8630171150035,
+   "label": "eclipsing_binary",
+   "morph": 0.24816617,
+   "period": 9.568998225453116,
+   "tic": 48191564,
+   "tmag": 11.7404
+  },
+  {
+   "depth_frac": 0.0016781920557598,
+   "epoch_bjd": 1933.495662272116,
+   "label": "eclipsing_binary",
+   "morph": 0.18433636,
+   "period": 14.007688827380884,
+   "tic": 230088370,
+   "tmag": 10.1772
+  },
+  {
+   "depth_frac": 0.0158607234580712,
+   "epoch_bjd": 1551.7627369091842,
+   "label": "eclipsing_binary",
+   "morph": 0.2034348,
+   "period": 4.41408732280868,
+   "tic": 404804908,
+   "tmag": 10.869
+  },
+  {
+   "depth_frac": 0.0184139473489608,
+   "epoch_bjd": 1821.4533649009052,
+   "label": "eclipsing_binary",
+   "morph": 0.16915837,
+   "period": 21.498771711451077,
+   "tic": 138171285,
+   "tmag": 11.8074
+  },
+  {
+   "depth_frac": 0.0133532052805853,
+   "epoch_bjd": 2011.378565828441,
+   "label": "eclipsing_binary",
+   "morph": 0.51907945,
+   "period": 2.4270020479214685,
+   "tic": 164558055,
+   "tmag": 11.6571
+  },
+  {
+   "depth_frac": 0.040026407630417996,
+   "epoch_bjd": 1411.566346204649,
+   "label": "eclipsing_binary",
+   "morph": 0.5711451999999999,
+   "period": 2.1893104685880385,
+   "tic": 166874908,
+   "tmag": 10.1725
+  },
+  {
+   "depth_frac": 0.0010374282534688,
+   "epoch_bjd": 1626.3151601033085,
+   "label": "eclipsing_binary",
+   "morph": 0.5142354,
+   "period": 1.5051151948427848,
+   "tic": 423220124,
+   "tmag": 9.111
+  },
+  {
+   "depth_frac": 0.0032696214472096,
+   "epoch_bjd": 1324.637972226796,
+   "label": "eclipsing_binary",
+   "morph": 0.5295825,
+   "period": 3.1415459851430962,
+   "tic": 253922296,
+   "tmag": 9.92411
+  },
+  {
+   "depth_frac": 0.0041218529051267,
+   "epoch_bjd": 1325.3493812079705,
+   "label": "eclipsing_binary",
+   "morph": 0.5542526,
+   "period": 2.1992266708208468,
+   "tic": 139256217,
+   "tmag": 10.9972
+  },
+  {
+   "depth_frac": 0.0285366056067557,
+   "epoch_bjd": 1355.462540268876,
+   "label": "eclipsing_binary",
+   "morph": 0.5147507,
+   "period": 1.3773899218314027,
+   "tic": 306773020,
+   "tmag": 11.2946
+  },
+  {
+   "depth_frac": 0.0023388575046825,
+   "epoch_bjd": 1547.3317210766863,
+   "label": "eclipsing_binary",
+   "morph": 0.3516818,
+   "period": 3.2785241555933933,
+   "tic": 150101472,
+   "tmag": 9.8773
+  },
+  {
+   "depth_frac": 0.0055944479641709,
+   "epoch_bjd": 1356.6179482754208,
+   "label": "eclipsing_binary",
+   "morph": 0.48938224,
+   "period": 3.4372910628074336,
+   "tic": 149010208,
+   "tmag": 11.681
+  },
+  {
+   "depth_frac": 0.0214527054151858,
+   "epoch_bjd": 1819.789813042298,
+   "label": "eclipsing_binary",
+   "morph": 0.1905427,
+   "period": 6.419831878096295,
+   "tic": 103452621,
+   "tmag": 10.3885
+  },
+  {
+   "depth_frac": 0.0133826875547242,
+   "epoch_bjd": 1934.2828308838489,
+   "label": "eclipsing_binary",
+   "morph": 0.13968922,
+   "period": 15.322963935486296,
+   "tic": 116380226,
+   "tmag": 10.9633
+  },
+  {
+   "depth_frac": 0.0370205413555666,
+   "epoch_bjd": 1844.5344975669827,
+   "label": "eclipsing_binary",
+   "morph": 0.32521307,
+   "period": 2.1805537274135225,
+   "tic": 318067171,
+   "tmag": 11.5104
+  },
+  {
+   "depth_frac": 0.0050796541067583,
+   "epoch_bjd": 1498.8933093304138,
+   "label": "eclipsing_binary",
+   "morph": 0.27601647,
+   "period": 9.066397548503772,
+   "tic": 145762697,
+   "tmag": 12.0666
+  },
+  {
+   "depth_frac": 0.016818942076215003,
+   "epoch_bjd": 1740.1995747910737,
+   "label": "eclipsing_binary",
+   "morph": 0.49556613,
+   "period": 1.8806530414894072,
+   "tic": 431124333,
+   "tmag": 10.9481
+  },
+  {
+   "depth_frac": 0.0112829067971866,
+   "epoch_bjd": 1955.5506268329373,
+   "label": "eclipsing_binary",
+   "morph": 0.30508918,
+   "period": 6.796689804980577,
+   "tic": 237117591,
+   "tmag": 9.3262
+  },
+  {
+   "depth_frac": 0.0488539671779566,
+   "epoch_bjd": 1354.1948310045814,
+   "label": "eclipsing_binary",
+   "morph": 0.5973642,
+   "period": 1.0272832477372278,
+   "tic": 240764987,
+   "tmag": 10.2472
+  },
+  {
+   "depth_frac": 0.018724115184316003,
+   "epoch_bjd": 1412.7677311274865,
+   "label": "eclipsing_binary",
+   "morph": 0.4158327,
+   "period": 1.5991688631987349,
+   "tic": 361993750,
+   "tmag": 9.3432
+  },
+  {
+   "depth_frac": 0.0184032758136396,
+   "epoch_bjd": 1413.2556628289246,
+   "label": "eclipsing_binary",
+   "morph": 0.14721079,
+   "period": 4.433232363474363,
+   "tic": 88380001,
+   "tmag": 9.20996
+  },
+  {
+   "depth_frac": 0.0311335962758152,
+   "epoch_bjd": 1493.3872153725436,
+   "label": "eclipsing_binary",
+   "morph": 0.47873875,
+   "period": 2.2313010198091865,
+   "tic": 27654882,
+   "tmag": 9.85216
+  },
+  {
+   "depth_frac": 0.0026437945286517,
+   "epoch_bjd": 1547.47469811291,
+   "label": "eclipsing_binary",
+   "morph": 0.08721639,
+   "period": 11.236623197551276,
+   "tic": 280206394,
+   "tmag": 9.2714
+  },
+  {
+   "depth_frac": 0.0370421098354825,
+   "epoch_bjd": 1901.8601479899764,
+   "label": "eclipsing_binary",
+   "morph": 0.34587657,
+   "period": 1.9396542079525358,
+   "tic": 259006185,
+   "tmag": 9.11642
+  },
+  {
+   "depth_frac": 0.043267846020143,
+   "epoch_bjd": 1601.5899832405494,
+   "label": "eclipsing_binary",
+   "morph": 0.24000227,
+   "period": 4.9826540253858935,
+   "tic": 309350921,
+   "tmag": 10.2051
+  },
+  {
+   "depth_frac": 0.0377325093487618,
+   "epoch_bjd": 1469.538058894572,
+   "label": "eclipsing_binary",
+   "morph": 0.56521475,
+   "period": 2.191786460914775,
+   "tic": 317191077,
+   "tmag": 9.2072
+  },
+  {
+   "depth_frac": 0.042171674967733,
+   "epoch_bjd": 1493.9016751213508,
+   "label": "eclipsing_binary",
+   "morph": 0.5168003,
+   "period": 2.3064104088071105,
+   "tic": 468948126,
+   "tmag": 10.4343
+  },
+  {
+   "depth_frac": 0.00436804148904,
+   "epoch_bjd": 1684.1080264318466,
+   "label": "eclipsing_binary",
+   "morph": 0.27494097,
+   "period": 2.8735969550015037,
+   "tic": 120315082,
+   "tmag": 9.8529
+  },
+  {
+   "depth_frac": 0.0144697630478902,
+   "epoch_bjd": 1406.5710743988668,
+   "label": "eclipsing_binary",
+   "morph": 0.19147032,
+   "period": 13.269389740036006,
+   "tic": 422844353,
+   "tmag": 9.8623
+  },
+  {
+   "depth_frac": 0.0143146033112628,
+   "epoch_bjd": 1518.1569877871525,
+   "label": "eclipsing_binary",
+   "morph": 0.14376286,
+   "period": 8.911256021165038,
+   "tic": 186544053,
+   "tmag": 11.24
+  },
+  {
+   "depth_frac": 0.0100177993702459,
+   "epoch_bjd": 1548.5975065021933,
+   "label": "eclipsing_binary",
+   "morph": 0.110809356,
+   "period": 8.573822015119775,
+   "tic": 393837491,
+   "tmag": 11.5708
+  },
+  {
+   "depth_frac": 0.0010234632894106,
+   "epoch_bjd": 1517.5808144303585,
+   "label": "eclipsing_binary",
+   "morph": 0.45340562,
+   "period": 1.6053783956913743,
+   "tic": 29684896,
+   "tmag": 10.2856
+  },
+  {
+   "depth_frac": 0.0072431769140473,
+   "epoch_bjd": 1598.6963944542126,
+   "label": "eclipsing_binary",
+   "morph": 0.32706535,
+   "period": 1.2282335773144757,
+   "tic": 270507305,
+   "tmag": 11.5746
+  }
+ ],
+ "test": "EB-LEAK"
+}

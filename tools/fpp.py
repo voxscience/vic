@@ -3,6 +3,11 @@ Usage: .venv-tri\\Scripts\\python.exe tools\\fpp.py <item folder> <TIC> [contras
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parents[1]))
 from vic.config import vpath
 import sys, io, json, time, hashlib, pathlib, warnings, gc
+import socket
+# 2026-12-23: TRICERATOPS runs hung for 30 min at 0% CPU on an open connection to MAST (calibrations 0058/0062: 6 INCOMPLETE). Libraries
+# that pass no timeout (TESScut via lightkurve/astroquery, catalogue queries) inherit this one, so a stalled read raises and the
+# existing retry loops (init(), skipped-sector retry) take over instead of waiting for the 30-min kill.
+socket.setdefaulttimeout(300)
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, requests, os
 TAG = ("_" + os.environ["FPP_TAG"]) if os.environ.get("FPP_TAG") else ""
@@ -97,6 +102,24 @@ def main():
             if f.exists():
                 try: return [_Cut(fits.open(f))]
                 except OSError: f.unlink()
+            # 2026-12-23: lightkurve's search_tesscut first queries the MAST Discovery Portal, which intermittently never answers
+            # (stack dump: astroquery discovery_portal waiting for the HTTP status line; 6 calibration runs killed at 30 min).
+            # The cutout itself comes from the TESScut API, so ask it directly (bounded timeouts, 3 tries); the portal route stays
+            # as the fallback, with astroquery's MAST timeout lowered from 600 s to 120 s.
+            for k in range(3):
+                try:
+                    import zipfile
+                    r = requests.get("https://mast.stsci.edu/tesscut/api/v0.1/astrocut", timeout=(30, 300), params=dict(
+                        ra=f"{self.coord.ra.deg:.6f}", dec=f"{self.coord.dec.deg:.6f}", y=n or 15, x=n or 15, sector=int(self.sector)))
+                    if r.status_code == 200 and r.content[:2] == b"PK":
+                        z = zipfile.ZipFile(io.BytesIO(r.content)); name = [x for x in z.namelist() if x.endswith(".fits")][0]
+                        tmp = f.with_suffix(".tmp"); tmp.write_bytes(z.read(name)); os.replace(tmp, f)
+                        return [_Cut(fits.open(f))]
+                    print(f"TESScut direct: HTTP {r.status_code} for sector {self.sector}", flush=True)
+                except Exception as e: print(f"TESScut direct try {k + 1}:", repr(e)[:120], flush=True)
+                time.sleep(20 * (k + 1))
+            from astroquery.mast import conf as _mconf
+            _mconf.timeout = 120
             got = self.real.search_tesscut(target=self.coord, sector=self.sector).download_all(cutout_size=cutout_size, **kw)
             try:
                 tmp = f.with_suffix(".tmp"); got[0].hdu.writeto(tmp, overwrite=True); os.replace(tmp, f)

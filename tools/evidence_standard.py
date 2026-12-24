@@ -9,8 +9,8 @@ Tiers
 A criterion that was not measured never counts as passed (decision 0007).
 Writes state/evidence/scorecards.json, scorecards.ecsv and SCORECARD.md."""
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parents[1]))
-from vic.config import vpath, localize
-import os, sys, json, glob, sqlite3, pathlib, requests, io, time
+from vic.config import vpath, localize, SWITCHES
+import os, sys, re, html, json, glob, sqlite3, pathlib, requests, io, time
 import pandas as pd, numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 STATE = pathlib.Path(vpath("state")); OUT = pathlib.Path(os.environ.get("VIC_EVIDENCE_OUT") or STATE / "evidence"); OUT.mkdir(exist_ok=True, parents=True)
@@ -49,8 +49,11 @@ CRITERIA = [
  # the image WCS (2026-12-14: the brightest-pixel assumption measured a brighter neighbour on TIC 29778632).
  ("A2", "difference image on target: WCS position, offset < 3 sigma, peak on target",
         # decision 0042: when the 2-minute image gives no offset, a clean full-frame ON_TARGET (0016) is gold; a 2-minute fail always wins
-        lambda e: (True if e.get("ffi_on") else None) if num(e["diff_sigma"]) is None else (e["diff_sigma"] <= 3 and e["diff_peak_all"] and e["diff_wcs"]),
-        lambda e: True if num(e["diff_sigma"]) is None else e["diff_sigma"] <= 3),
+        # decision 0077 (switch diffimg_rule_0077): gold = on_target from the WCS position; silver = not off_target; inconclusive is not measured
+        lambda e: ((e["d77"] == "on_target" and e["diff_wcs"]) if e["d77"] != "inconclusive" else (True if e.get("ffi_on") else None))
+                  if e.get("d77") else
+                  (True if e.get("ffi_on") else None) if num(e["diff_sigma"]) is None else (e["diff_sigma"] <= 3 and e["diff_peak_all"] and e["diff_wcs"]),
+        lambda e: (e["d77"] != "off_target") if e.get("d77") else (True if num(e["diff_sigma"]) is None else e["diff_sigma"] <= 3)),
  ("K1", "no prior report (ExoFOP) and no confirmed planet at this period (NASA Exoplanet Archive)",
         lambda e: e["prior_clear"], lambda e: e["prior_clear"]),
  ("K2", "not in the TESS eclipsing binary catalogue (Prsa et al. 2022)", lambda e: e["eb_clear"],
@@ -58,6 +61,21 @@ CRITERIA = [
 ]
 
 EB_SOURCES = []
+# Villanova live catalogue: every syndicated target has a page, also stars whose signals were REJECTED, so a page alone is not
+# membership (fixed 2026-12-23: 5 of the 8 confirmed planets that failed K2 in calibration 0058 failed only this way, e.g. TOI-269.01,
+# whose page lists its signal as 'In catalog? False'). Member = a signal row marked True, or the system staged for inclusion.
+def villanova_member(t, get=None):
+    r = (get or requests.get)(f"https://tessebs.villanova.edu/{t:010d}", timeout=30)
+    if r.status_code != 200: return None
+    txt = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", r.text)))
+    if "is not in the catalog" in txt: return False
+    if "staged for inclusion" in txt: return True
+    if f"TIC {t} details" not in txt: return None
+    i = txt.find("Last modification date")
+    if i < 0: return False                 # a syndicated target with no signal table: no signal in the catalogue
+    rows = re.findall(r"\b\d+ (True|False) ", txt[i:])
+    return ("True" in rows) if rows else None
+
 def eb_catalogue(tics):
     """Set of TICs listed as eclipsing binaries, from two independent sources: the Prsa et al. (2022) catalogue on
     VizieR (CDS TAP, or the CfA mirror) and the Villanova TESS EB catalogue (per-star pages, which include later
@@ -78,19 +96,16 @@ def eb_catalogue(tics):
                 rows = [l.strip() for l in r.text.splitlines() if l.strip() and not l.startswith("#")]
                 found |= {int(x) for x in rows if x.isdigit()}; ok_viz = True; EB_SOURCES.append("VizieR asu-tsv (CfA mirror)")
         except Exception: pass
-    # Positive control (decision 0008): a known catalogue member must be detected, or the check counts as not run.
-    try:
-        ctl = requests.get("https://tessebs.villanova.edu/0048089827", timeout=30).text
-        ok_vil = "is not in the catalog" not in ctl and "TIC 48089827" in ctl
-    except Exception:
-        ok_vil = False
+    # Controls (decision 0008): a catalogued EB must read as a member and a confirmed-planet host with a rejected signal must not.
+    try: ok_vil = villanova_member(38023570) is True and villanova_member(220479565) is False
+    except Exception: ok_vil = False
     for t in (tics if ok_vil else []):
         try:
-            r = requests.get(f"https://tessebs.villanova.edu/{t:010d}", timeout=30)
-            if r.status_code != 200: ok_vil = False; continue
-            if "is not in the catalog" not in r.text and f"TIC {t}" in r.text: found.add(t)
+            m = villanova_member(t)
+            if m is None: ok_vil = False; continue
+            if m: found.add(t)
         except Exception: ok_vil = False
-    if ok_vil: EB_SOURCES.append("Villanova live TESS EB catalogue (per-star pages; positive control TIC 48089827 passed)")
+    if ok_vil: EB_SOURCES.append("Villanova live TESS EB catalogue (signal rows marked In catalog; controls TIC 38023570 member, TIC 220479565 not)")
     # The Villanova site is the live version of the Prsa et al. (2022) catalogue, so it alone satisfies K2;
     # the VizieR copy is added when reachable.
     return found if ok_vil else None
@@ -130,6 +145,7 @@ for m in mans:
              diff_peak_all=(lambda s: bool(s) and s.split("/")[0] == s.split("/")[1] and s.split("/")[1] != "0")(
                  v.get("diff_image_sectors_peak_on_target") or ""),
              diff_wcs=v.get("diff_image_target_from") == "wcs",
+             d77=((v.get("diff_image_0077") or {}).get("verdict") if SWITCHES.get("diffimg_rule_0077") else None),
              rstar_known=((not str(f.get("rstar_source", "")).startswith("assumed")) if "rstar_source" in f
                           else not (f.get("rstar") == 1.0 and f.get("teff") is None))   # old packages: 1.0 + no Teff = fallback
                          and not set(f.get("gaia_pending") or ()) & {"Gaia DR4", "Gaia DR3 radius"},   # 0050: star not yet checked in Gaia
@@ -144,6 +160,23 @@ for m in mans:
     missing = [k for k, r in res.items() if r != "gold"]
     cards.append(dict(tic=tic, signal_id=sid, period=round(m["period"], 4), rp=round(m["rp_re"], 2), outbox_status=m["status"],
                       tier=tier, short_of_gold=missing, results=res, evidence={k: (round(x, 4) if num(x) is not None else x) for k, x in e.items()}))
+def dedupe(cards, tol=1e-3):
+    """L43: one card per star and period. A star searched twice leaves two outbox packages for one object; the latest signal
+    (highest id) is kept and lists the ids it replaces. Counts of tiers are counts of objects."""
+    rank = {"GOLD": 0, "SILVER": 1, "BRONZE": 2}
+    keep = {}
+    for x in sorted(cards, key=lambda x: -x["signal_id"]):
+        k = next((k for k in keep if k[0] == x["tic"] and abs(x["period"] / k[1] - 1) < tol), None)
+        if k is None: keep[(x["tic"], x["period"])] = dict(x, duplicates=[], tiers_seen=[x["tier"]])
+        else: keep[k]["duplicates"].append(x["signal_id"]); keep[k]["tiers_seen"].append(x["tier"])
+    for x in keep.values():
+        # a tier that one search of the same object reaches and another does not is not reproducible: the object takes the
+        # lowest tier seen and is marked unstable (a result counts only if repeating the search gives it again)
+        worst = max(x["tiers_seen"], key=rank.get)
+        x["tier_unstable"] = len(set(x["tiers_seen"])) > 1
+        if x["tier_unstable"]: x["tier"] = worst
+    return list(keep.values())
+cards = dedupe(cards)
 # Companion rule (decision 0010): a SILVER signal on a star that has a GOLD signal
 # may be reported with it, labelled as a lower-confidence companion, only if the pair passes the two-planet tests.
 from multiplicity import two_planet_tests

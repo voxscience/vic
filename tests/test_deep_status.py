@@ -22,3 +22,8 @@ def test_numeric_fpp_is_strong():
 def test_reasons_and_prior_take_precedence():
     assert final_status(["difference image offset"], dict(prior_reports=[], FPP=0.01, NFPP=1e-5)) == "DEMOTED"
     assert final_status([], dict(prior_reports=[{"who": "x"}], FPP="failed")) == "CHECK_PRIOR"
+
+
+def test_offtarget_difference_image_is_held_not_strong():
+    assert final_status([], dict(needs_review="difference image: source 30\" from target", FPP=0.001, NFPP=1e-5)) == "CHECK_PIXELS"
+    assert final_status([], dict(FPP=0.001, NFPP=1e-5)) == "STRONG"

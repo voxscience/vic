@@ -110,7 +110,13 @@ def vet(d, P, t0, D, rho, rstar, known):
     h = len(s2) // 2
     halves = min(np.sqrt(s2[:h].sum()), np.sqrt(s2[h:].sum())) if len(s2) >= 2 else 0.0
     # odd / even depths
-    odd = [(dep, er) for e, dep, er in tr if e % 2]; even = [(dep, er) for e, dep, er in tr if not e % 2]
+    from .config import SWITCHES as _SW0
+    v5 = bool(_SW0.get("flags_v5_0094"))
+    rn = bool(_SW0.get("flags_red_noise")) or v5
+    # decision 0081: each transit's depth error includes the correlated noise on the transit timescale (sig_r, as in the red-noise
+    # SNR and in LEO-Vetter), so odd/even does not treat red noise as a depth difference
+    tr_e = [(e, dep, float(np.hypot(er, sig_r)) if rn else er) for e, dep, er in tr]
+    odd = [(dep, er) for e, dep, er in tr_e if e % 2]; even = [(dep, er) for e, dep, er in tr_e if not e % 2]
     def comb(v):
         if not v: return np.nan, np.nan
         wv = np.array([1 / er**2 for _, er in v]); return np.sum(wv * [x for x, _ in v]) / wv.sum(), 1 / np.sqrt(wv.sum())
@@ -120,13 +126,35 @@ def vet(d, P, t0, D, rho, rstar, known):
     sec, sec_depth = 0.0, 0.0
     for ph in np.linspace(0.25, 0.75, 41):
         s = box_fit(t, r, w, P, t0 + ph * P, D)
-        if s["depth"] > 0 and s["depth"] / s["err"] > sec:
-            sec, sec_depth = s["depth"] / s["err"], s["depth"]
+        er_s = float(np.sqrt(s["err"] ** 2 + sig_r ** 2 / max(ntr, 1))) if rn else s["err"]
+        if s["depth"] > 0 and s["depth"] / er_s > sec:
+            sec, sec_depth = s["depth"] / er_s, s["depth"]
+    sec_req = 5.0
+    if rn:
+        # look-elsewhere: the best of the independent phase windows in 0.25-0.75 (about 0.5 P / D of them) must reach the
+        # one-sided 5-sigma false-alarm level after a Bonferroni correction
+        from scipy.stats import norm
+        n_eff = max(1.0, 0.5 * P / max(D, 1e-6)); sec_req = float(norm.isf(norm.sf(5.0) / n_eff))
     # centroid shift in transit vs nearby out of transit
     ep = np.round((t - t0) / P); dt = np.abs(t - t0 - ep * P)
     inn = dt < D / 2; near = (dt > D) & (dt < 3 * D)
-    cen = 0.0
-    if inn.sum() > 5 and near.sum() > 10:
+    cen = 0.0; cshift = {}
+    from .config import SWITCHES as _SW
+    if _SW.get("centroid_per_transit") and inn.sum() > 5 and near.sum() > 10:
+        # Decision 0076: one shift per transit (in-transit median minus that transit's own neighbourhood), and the error from the
+        # scatter of those shifts, so slow pointing drift and red noise in the centroids widen the error instead of making a
+        # signal look off target (white-noise errors flagged 6% of flux-only injections, 0070 long-duration run).
+        for c in ("cx", "cy"):
+            v = d[c]
+            if np.all(v == 0): continue
+            sh = []
+            for e in np.unique(ep[inn]):
+                ie = inn & (ep == e); ne = near & (ep == e)
+                if ie.sum() >= 3 and ne.sum() >= 6: sh.append(np.median(v[ie]) - np.median(v[ne]))
+            if len(sh) >= 3:
+                sh = np.asarray(sh); se = np.std(sh, ddof=1) / np.sqrt(len(sh))
+                if se > 0: cen = max(cen, abs(sh.mean()) / se); cshift[c] = (float(sh.mean()), float(se))
+    elif inn.sum() > 5 and near.sum() > 10:
         for c in ("cx", "cy"):
             v = d[c]
             if np.all(v == 0): continue
@@ -151,15 +179,35 @@ def vet(d, P, t0, D, rho, rstar, known):
     flags = []
     depth = max(fit["depth"], 1e-9)
     # Each check needs both statistical significance and an effect that is large next to the transit.
-    if oe > 4 and abs(do - de) > 0.2 * depth: flags.append("odd/even")
-    if sec > 5 and sec_depth > 0.15 * depth: flags.append("secondary")
-    if cen > 5: flags.append("centroid")
-    if max_single > 0.6 and ntr >= 2: flags.append("one-transit-dominates")
-    if ntr < 3: flags.append("too-few-transits")
+    if v5:
+        # decision 0094 (v5 flag set; development on 1,598 TOIs at the pipeline's own ephemeris, holdout 405 CP/KP + 306 FPs):
+        # odd/even with red-noise errors and a 10% effect size; secondary with red-noise errors and look-elsewhere at any depth,
+        # unless a planet's own occultation explains it (Kepler DR25 test: geometric albedo < 1, Rp < 30 Re, secondary < 10% of
+        # the primary; Coughlin et al. 2016 sec. 3.3.2, Thompson et al. 2018 App. A.4.1.3)
+        if oe > 4 and abs(do - de) > 0.1 * depth: flags.append("odd/even")
+        a_rs = 215.032 * (rho * (P / 365.25) ** 2) ** (1 / 3) if rho and rho > 0 else None
+        ag = sec_depth * a_rs ** 2 / depth if a_rs else None
+        occ = ag is not None and ag < 1.0 and rp < 30 and sec_depth < 0.1 * depth
+        if sec > sec_req and sec_depth > 0 and not occ: flags.append("secondary")
+    else:
+        if oe > 4 and abs(do - de) > 0.2 * depth: flags.append("odd/even")
+        if sec > sec_req and sec_depth > 0.15 * depth: flags.append("secondary")
+    # Decision 0080: a deep transit on the target moves the photocentre whenever other stars add light to the aperture, so the shift
+    # alone does not locate the source. The implied source offset from the out-of-transit photocentre is shift x (1 - depth) / depth
+    # (Bryson et al. 2013 sec. 2); flag only if that offset is >= 0.5 px (10.5") and > 3 sigma, besides the shift itself > 5 sigma.
+    src_off = src_sig = None
+    if _SW.get("centroid_source_offset") and len(cshift) == 2 and 0 < depth < 1:
+        k = (1 - depth) / depth
+        (mx, ex), (my, ey) = cshift["cx"], cshift["cy"]
+        src_off = float(np.hypot(mx, my) * k); err = float(np.hypot(ex, ey) * k); src_sig = src_off / err if err > 0 else 0.0
+        if cen > 5 and src_off >= 0.5 and src_sig > 3: flags.append("centroid")
+    elif cen > 5: flags.append("centroid")
+    if max_single > (0.7 if v5 else 0.6) and ntr >= 2: flags.append("one-transit-dominates")
+    if ntr < 3 and (not v5 or snr_pink < 10): flags.append("too-few-transits")
     if halves < 3: flags.append("not-in-both-halves")
     if var_z > 5 and var_amp > 0.3 * depth: flags.append("variable-star")
     if rp > 22: flags.append("too-large(EB?)")
-    if dur_ratio > 2.0 or dur_ratio < 0.25: flags.append("duration-vs-star")
+    if dur_ratio > (1.75 if v5 else 2.0) or dur_ratio < 0.25: flags.append("duration-vs-star")
     for alias in (13.7, 27.4, 1.0, 0.5, 2.0):
         if abs(P / alias - 1) < 0.003: flags.append("systematic-period")
     match = None
@@ -174,7 +222,7 @@ def vet(d, P, t0, D, rho, rstar, known):
         if a is not None:
             match = f"{k['toi']}" + (f" ({a})" if a else "")
     return dict(depth_ppm=float(fit["depth"] * 1e6), snr=float(snr), snr_pink=float(snr_pink), ntr=ntr, rp_re=rp, odd_even_sig=oe,
-                secondary_sig=float(sec), max_single_frac=max_single, centroid_sig=float(cen),
+                secondary_sig=float(sec), max_single_frac=max_single, centroid_sig=float(cen), centroid_src_offset_px=src_off, centroid_src_sig=src_sig,
                 dur_ratio=float(dur_ratio), known=match, flags=flags,
                 odd_even_diff=float(abs(do - de) / depth) if np.isfinite(do + de) else None, secondary_ppm=float(sec_depth * 1e6),
                 min_half_snr=float(halves), var_z=float(var_z), var_amp_ppm=float(var_amp * 1e6))
@@ -183,7 +231,7 @@ def mask(d, P, t0, D, f=1.5):
     ph = ((d["t"] - t0) / P + 0.5) % 1 - 0.5
     keep = np.abs(ph * P) > f * D / 2
     out = {k: (v[keep] if isinstance(v, np.ndarray) and len(v) == len(keep) else v) for k, v in d.items()}
-    for k in ("native", "slow"):
+    for k in ("native", "slow", "vetlc"):
         if d.get(k): out[k] = mask(d[k], P, t0, D, f)
     return out
 

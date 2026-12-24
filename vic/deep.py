@@ -4,7 +4,7 @@
 2. Independent verification (verify.py): SAP flux, inverted-light-curve noise floor, data halves, per-transit table,
    difference imaging; known objects masked.
 3. TRICERATOPS FPP/NFPP (tools/fpp.py in the Python 3.11 environment), using public ExoFOP contrast curves if any.
-Outcome stored in reviews.deep (JSON) and reviews.status becomes STRONG, DEMOTED, CHECK_PRIOR, or INCOMPLETE
+Outcome stored in reviews.deep (JSON) and reviews.status becomes STRONG, DEMOTED, CHECK_PRIOR, CHECK_PIXELS (0077), or INCOMPLETE
 when a required check (TRICERATOPS) did not produce a result; INCOMPLETE is retried daily and never packaged."""
 import json, os, re, subprocess, sqlite3, pathlib, time, traceback, requests, numpy as np
 from .config import CODE, STATE, TRI_PY as TRI, localize, SWITCHES
@@ -118,7 +118,7 @@ def run_one(c, sid, tic, fit, pkg, known):
             reasons.append(f"ExoFOP lists {p.get('name')} at P={kp:.5f} ({a or 'same period'})")
     if flags: reasons.append(f"ExoFOP notes mention {', '.join(flags)}: {notes[:200]}")
     info["prior_reports"] = prior_reports(j)
-    ra, dec, sec, rad, teff = c.execute("select ra,dec,sectors,rad,teff from targets where tic=?", (tic,)).fetchone()
+    ra, dec, sectors, rad, teff = c.execute("select ra,dec,sectors,rad,teff from targets where tic=?", (tic,)).fetchone()   # not "sec": that is the timings dict
     rho = stellar({}, dict(rad=rad, teff=teff))[1]
     mk = []
     for k in known.get(tic, []):
@@ -126,7 +126,7 @@ def run_one(c, sid, tic, fit, pkg, known):
         except (TypeError, ValueError): continue
         if np.isfinite(kp + ke) and alias(f["period"], kp, tol=0.01) is None:
             mk.append(dict(label=k["toi"], period=kp, epoch=ke, dur_h=kd if np.isfinite(kd) else 3.0))
-    v = verify.run(tic, ra, dec, sec, f["period"], f["epoch_btjd"], f["duration_h"] / 24, f["depth_ppm"] / 1e6, rho, pkg, mk)
+    v = verify.run(tic, ra, dec, sectors, f["period"], f["epoch_btjd"], f["duration_h"] / 24, f["depth_ppm"] / 1e6, rho, pkg, mk)
     snr = (v.get("PDCSAP_FLUX_known_masked") or v["PDCSAP_FLUX"])["snr"]
     info.update(snr=snr, noise_floor=v["inverted_max_snr"], halves=(v["first_half"]["snr"], v["second_half"]["snr"]),
                 positive=f"{v['per_transit']['n_positive']}/{v['per_transit']['n']}", sap_snr=v["SAP_FLUX"]["snr"],
@@ -135,7 +135,13 @@ def run_one(c, sid, tic, fit, pkg, known):
     if min(info["halves"]) < 3: reasons.append(f"weak in one half of the data (SNR {info['halves'][0]:.1f} / {info['halves'][1]:.1f})")
     if v["per_transit"]["n"] and v["per_transit"]["n_positive"] / v["per_transit"]["n"] < 0.7: reasons.append(f"only {info['positive']} transits positive")
     if v["SAP_FLUX"]["snr"] < 0.5 * snr: reasons.append("much weaker in SAP flux than PDC flux (possible PDC artefact)")
-    if (v.get("diff_image_offset_sigma") or 0) > 3: reasons.append(f"difference image offset {v['diff_image_mean_offset_arcsec']}\" ({v['diff_image_offset_sigma']} sigma)")
+    if SWITCHES.get("diffimg_rule_0077"):
+        # decision 0077: off_target sends the lead to review (it does not demote) until the rule is calibrated; recorded always
+        tm_ = c.execute("select tmag from targets where tic=?", (tic,)).fetchone()
+        dv = verify.diff_verdict_v3(v.get("diff_image") or [], float(tm_[0]) if tm_ and tm_[0] is not None else None)
+        info["diff_0077"] = dv
+        if dv["verdict"] == "off_target": info["needs_review"] = f"difference image: {dv['why']}"
+    elif (v.get("diff_image_offset_sigma") or 0) > 3: reasons.append(f"difference image offset {v['diff_image_mean_offset_arcsec']}\" ({v['diff_image_offset_sigma']} sigma)")
     sec["verify"] = round(time.time() - t, 1)
     try:
         tmp = ck.with_suffix(".tmp"); json.dump(dict(key=key, reasons=reasons, info=info, exofop=j, seconds=sec), open(tmp, "w"), default=float)
@@ -154,12 +160,15 @@ def _stage2(c, sid, tic, pkg, reasons, info, j, sec):
             with tri_slot() as waited:
                 sec["triceratops_wait"] = round(waited, 1); t = time.time()
                 try:
-                    r = subprocess.run([str(TRI), "-u", str(CODE / "tools" / "fpp.py"), str(pkg), str(tic), cc or "none", filt, "5"],
-                                       cwd=str(STATE / "triceratops"), timeout=1800, capture_output=True, text=True,
+                    run = lambda lim: subprocess.run([str(TRI), "-u", str(CODE / "tools" / "fpp.py"), str(pkg), str(tic), cc or "none", filt, "5"],
+                                       cwd=str(STATE / "triceratops"), timeout=lim, capture_output=True, text=True,
                                        # 0057: one BLAS thread and few malloc arenas per process. TRICERATOPS already runs its own
                                        # worker processes; the extra threads only reserved address space, which hit the 10 GB limit and
                                        # ended runs as "out of memory" (TIC 41313543: fails at 30k samples, runs at 1M samples this way)
                                        env=dict(os.environ, MALLOC_ARENA_MAX="2", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1"))
+                    try: r = run(1800)
+                    except subprocess.TimeoutExpired:      # runs took 1,850-1,890 s under CPU contention (0058/0062): retry once, longer
+                        info["triceratops_retry"] = "first run exceeded 1800 s; retried with 3600 s"; r = run(3600)
                 finally: sec["triceratops"] = round(time.time() - t, 1)
             if not out.exists():
                 tail = (r.stdout + r.stderr).strip().splitlines()
@@ -169,7 +178,7 @@ def _stage2(c, sid, tic, pkg, reasons, info, j, sec):
             if not (fp["FPP_mean"] < 0.5 and fp["NFPP_mean"] < 0.001):
                 (info.setdefault("tier_notes", []) if SWITCHES.get("fpp_tier_only") else reasons).append(f"TRICERATOPS FPP {fp['FPP_mean']:.3f}, NFPP {fp['NFPP_mean']:.1e}")
         except subprocess.TimeoutExpired:
-            info["FPP"] = "timed out (TESScut download); rerun tools/fpp.py with FPP_SECTORS"
+            info["FPP"] = "timed out: TRICERATOPS did not finish in 1800 s nor in a 3600-s retry (retried daily as INCOMPLETE)"
         except Exception as e:
             info["FPP"] = f"failed: {repr(e)[:120]}"
     status = final_status(reasons, info)
@@ -181,6 +190,9 @@ def final_status(reasons, info):
     TRICERATOPS aborted). STRONG requires a numeric FPP and NFPP; otherwise INCOMPLETE (not packaged; retried)."""
     if reasons: return "DEMOTED"
     if info.get("prior_reports"): return "CHECK_PRIOR"
+    # decision 0077: an off-target difference image is not grounds to demote until the rule is calibrated, but the lead must not
+    # be packaged as STRONG either: it is held for a person to look at the pixels (CHECK_PIXELS; never packaged, never graded GOLD)
+    if info.get("needs_review"): return "CHECK_PIXELS"
     ok = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(v)
     if SWITCHES.get("fpp_tier_only"): return "STRONG"       # decision 0015: criterion A1 (SILVER/GOLD) judges the FPP
     if not (ok(info.get("FPP")) and ok(info.get("NFPP"))):

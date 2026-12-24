@@ -1,13 +1,15 @@
 """Which CANDIDATE stars are up in a dark sky tonight from a given site."""
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parents[1]))
 from vic.config import vpath
-import sqlite3, sys, numpy as np, warnings
+import os, sqlite3, sys, numpy as np, warnings
 warnings.filterwarnings("ignore")
 from astropy.time import Time
 from astropy.coordinates import EarthLocation, SkyCoord, AltAz, get_sun
 import astropy.units as u
-lat, lon, label = 31.958, -111.598, "the observing site"
-site = EarthLocation(lat=lat * u.deg, lon=lon * u.deg, height=60 * u.m)
+# Observing site: VIC_SITE="lat,lon,height_m,label" (default: Kitt Peak, a public observatory)
+_site = (os.environ.get("VIC_SITE") or "31.958,-111.598,2096,Kitt Peak").split(",")
+lat, lon, height, label = float(_site[0]), float(_site[1]), float(_site[2]), ",".join(_site[3:]) or "site"
+site = EarthLocation(lat=lat * u.deg, lon=lon * u.deg, height=height * u.m)
 c = sqlite3.connect(vpath("state/vic.db"))
 rows = c.execute("""select s.tic, s.period, s.depth_ppm, s.snr, s.rp_re, t.ra, t.dec, t.tmag, t.teff, t.rad
                     from signals s join targets t using(tic) where s.verdict='CANDIDATE' and t.ra is not null""").fetchall()

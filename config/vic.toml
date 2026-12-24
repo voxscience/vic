@@ -59,7 +59,21 @@ pink_fill = 0.15                # longest duration as a share of the period
 unbinned = false
 transit_template = false
 detrend_biweight_adaptive = false   # wotan biweight, window 3 x longest possible transit per star (decision 0006)
+biweight_search_only = false        # 0078: with the biweight on, flags and FA tests use the 1-day-median light curve
 gaia_dr4_radii = false
+harmonic_prewhiten = false        # decision 0064: remove coherent stellar variability (Lomb-Scargle, S/N >= 4, robust fit) before detrending
+uniqueness_gate = false           # decision 0068: model-shift uniqueness (LEO MS1-MS3) replaces SDE >= 8 in the CANDIDATE rule
+leo_fa_gate = true             # 0071 ADOPTED 2026-12-23: LEO-Vetter false-alarm tests replace SDE >= 8 in the CANDIDATE rule
+leo_fa_gate_0085 = true        # 0085 (adopted 2026-12-24, v5 gate): CANDIDATE at red-noise SNR > 8 with the LEO FA suite except chases, or SNR > 20
+mask_wide_0093 = true          # 0093 (adopted 2026-12-24, v5 gate; D1 multi-planet mark pending): iterative-search mask 3 x box duration instead of 1.5
+flags_v5_0094 = true           # 0094 (adopted 2026-12-24, v5 gate): v5 flag set (red-noise odd/even 10%, secondary with DR25 occultation exemption, retuned transit-count flags)
+repeat_0087b = true            # 0087b (adopted 2026-12-24, v5 gate; population mark pending): second dip at P/2 with two dips per orbit, or occultation albedo (2-sigma) <= 1, is not binary evidence
+repeat_0087 = false            # 0087 (proposed): repeat-of-earlier-signal demotes only a second dip train whose implied occultation albedo > 1
+leo_variable_star = true      # 0067 ADOPTED 2026-12-24 (validation + trial gate passed): LEO sinusoidal replaces the v1 variable-star flag
+diffimg_rule_0077 = true      # 0077: difference-image offset with 2.5" floor, three outcomes; off_target -> review, not demotion
+centroid_per_transit = true   # 0076 ADOPTED with 0080 (2026-12-23): centroid shift per transit, error from the scatter of the per-transit shifts
+centroid_source_offset = true    # 0080 ADOPTED 2026-12-23: with centroid_per_transit, flag on the implied source offset (shift x (1-depth)/depth >= 0.5 px, > 3 sigma)
+flags_red_noise = false       # 0081: odd/even and secondary errors include red noise (sig_r); secondary scan look-elsewhere corrected
 
 [phase3]                  # search changes (decisions 0018-0024); each stays false until its own trial gate passes
 wide_duration = false         # 0018: box durations 0.5-2.0 x the central transit (now 0.3-1.6)

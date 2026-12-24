@@ -26,9 +26,10 @@ from vic.vet import box_fit, mask
 from vic import ffi_diff
 
 TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
+SV = __import__("vic.config", fromlist=["ROOT"]).ROOT / "state" / "science_value.json"   # follow-up block (K, TSM, ESM)
 
 def gaia_cone(ra, dec, r_arcmin=2.5):
-    q = (f"SELECT source_id, ra, dec, phot_g_mean_mag, ruwe FROM gaiadr3.gaia_source WHERE "
+    q = (f"SELECT source_id, ra, dec, phot_g_mean_mag, ruwe, astrometric_excess_noise, astrometric_excess_noise_sig FROM gaiadr3.gaia_source WHERE "
          f"1=CONTAINS(POINT(ra,dec),CIRCLE({ra},{dec},{r_arcmin / 60})) AND phot_g_mean_mag IS NOT NULL")
     for i in range(4):
         try:
@@ -54,6 +55,24 @@ def tesscut_wcs(ra, dec, sector):
     z = zipfile.ZipFile(io.BytesIO(b)); n = [x for x in z.namelist() if x.endswith(".fits")]
     with fits.open(io.BytesIO(z.read(n[0])), memmap=False) as h, warnings.catch_warnings():
         warnings.simplefilter("ignore"); return WCS(h[2].header).celestial
+
+def tri_runs(tic, root=None):
+    """C4: summary of the independent TRICERATOPS runs in state/fpp20/TIC<tic>_<signal>.log (one dict line per run)."""
+    import ast, glob
+    from vic.config import STATE
+    fs = sorted(glob.glob(str((root or STATE) / "fpp20" / f"TIC{tic}_*.log")))
+    if not fs: return None
+    runs = []
+    for line in open(fs[-1]):
+        line = line.strip()
+        if line.startswith("{'run'"):
+            try: runs.append(ast.literal_eval(line))
+            except (ValueError, SyntaxError): pass
+    if not runs: return None
+    f = np.array([r["FPP"] for r in runs], float); nf = np.array([r["NFPP"] for r in runs], float)
+    return dict(n=len(runs), file=pathlib.Path(fs[-1]).name, fpp_mean=float(f.mean()), fpp_sd=float(f.std(ddof=1)) if len(f) > 1 else float("nan"),
+                fpp_min=float(f.min()), fpp_max=float(f.max()), nfpp_mean=float(nf.mean()), nfpp_max=float(nf.max()),
+                meets_c4=bool(len(runs) >= 20 and f.mean() < 0.015 and nf.mean() < 1e-3))
 
 def main():
     tic, period, outdir = int(sys.argv[1]), float(sys.argv[2]), pathlib.Path(sys.argv[3]); outdir.mkdir(parents=True, exist_ok=True)
@@ -93,9 +112,19 @@ def main():
             for g in gt:
                 if g is tgt: continue
                 need = prim["depth"] * (Ft + 10 ** (-0.4 * g["phot_g_mean_mag"])) / 10 ** (-0.4 * g["phot_g_mean_mag"])
-                if need <= 1.0: neb.append(dict(source_id=g["source_id"], sep_arcsec=round(g["sep"], 1), G=round(g["phot_g_mean_mag"], 2),
+                if need <= 1.0: neb.append(dict(source_id=g["source_id"], sep_arcsec=round(g["sep"], 1), pa_deg=round(float(np.degrees(np.arctan2((g["ra"] - row["ra"]) * np.cos(np.radians(row["dec"])), g["dec"] - row["dec"])) % 360), 0), G=round(g["phot_g_mean_mag"], 2),
                                                 dG=round(g["phot_g_mean_mag"] - tgt["phot_g_mean_mag"], 2), depth_needed=round(need, 4)))
             neb.sort(key=lambda x: x["sep_arcsec"])
+
+    # stored verification of this signal (for the 0077 combined source position), if a package exists
+    ver = {}
+    try:
+        from vic.config import localize
+        pk = c.execute("SELECT r.package FROM reviews r JOIN signals s ON s.id = r.signal_id WHERE s.tic=? AND abs(s.period/?-1)<0.003 "
+                       "AND r.package IS NOT NULL ORDER BY r.rowid DESC LIMIT 1", (tic, P)).fetchone()
+        if pk: ver = json.load(open(pathlib.Path(localize(pk[0])) / "verification.json"))
+    except Exception:
+        ver = {}
 
     # difference image of the most recent usable sector (decision 0016/0042 method)
     img = None
@@ -140,15 +169,30 @@ def main():
                  f"Deepest dip anywhere in phase 0.25-0.75 (the S2/S5 search): {best[1]:.2f} sigma at phase {best[0]:.3f}; "
                  f"S5 FAP vs this star's noise {s5 if s5 is not None else 'not measured'} (GOLD >= 0.05)",
                  f"Secondary at phase 0.5: {sec['depth'] * 1e6:.0f} +/- {sec['err'] * 1e6:.0f} ppm (3-sigma upper limit {sec_lim * 1e6:.0f} ppm; "
-                 f"{100 * sec_lim / max(prim['depth'], 1e-9):.0f}% of the primary)"]
-        for i, l in enumerate(lines): fig.text(0.05, 0.925 - 0.015 * i, l, size=7)
+                 f"{100 * sec_lim / max(prim['depth'], 1e-9):.0f}% of the primary)",
+                 f"Gaia DR3 astrometry of the target: RUWE {r_(tgt and tgt.get('ruwe'), 2)}, astrometric excess noise {r_(tgt and tgt.get('astrometric_excess_noise'), 3)} mas "
+                 f"(significance {r_(tgt and tgt.get('astrometric_excess_noise_sig'), 1)}; above 2 suggests an unresolved companion)"]
+        sv = next((x for x in (json.load(open(SV)) if SV.exists() else []) if x["tic"] == tic and abs(x["period_d"] / P - 1) < 0.01), None)
+        lines.append("Follow-up value IF the signal is a planet: " + (f"predicted RV semi-amplitude K {r_(sv['K_pred_ms'], 1)} m/s (Chen & Kipping 2017 mass), "
+                     f"TSM {r_(sv['tsm'], 0)}, ESM {r_(sv['esm'], 1)} (Kempton et al. 2018), Teq {r_(sv['teq_k'], 0)} K; {', '.join(sv['regimes']) or 'no under-sampled regime'}"
+                     if sv else "not computed (science_value.json has no entry)"))
+        info["followup"] = sv
+        info["triceratops"] = tri = tri_runs(tic)
+        lines.append("TRICERATOPS (Giacalone et al. 2021): " + (
+            f"{tri['n']} independent runs; FPP mean {tri['fpp_mean']:.4f}, s.d. {tri['fpp_sd']:.4f}, range {tri['fpp_min']:.4f}-{tri['fpp_max']:.4f}; "
+            f"NFPP mean {tri['nfpp_mean']:.1e}, max {tri['nfpp_max']:.1e}. Trust test C4 threshold (FPP < 0.015 and NFPP < 1e-3, >= 20 runs): "
+            f"{'met' if tri['meets_c4'] else 'not met'}. A low FPP is not a validation: TRICERATOPS itself is being calibrated (0062 TRI)."
+            if tri else "no 20-run result (state/fpp20); single-run values in the scorecard only"))
+        import textwrap
+        lines = [w for l in lines for w in textwrap.wrap(l, 165, subsequent_indent='    ')]
+        for i, l in enumerate(lines): fig.text(0.05, 0.928 - 0.0108 * i, l, size=6.3)
         e = np.linspace(-3 * D, 3 * D, 61)
-        a1 = fig.add_axes([0.07, 0.66, 0.40, 0.2]); bp = binned(ph * P, y, w, e)
+        a1 = fig.add_axes([0.07, 0.635, 0.40, 0.16]); bp = binned(ph * P, y, w, e)
         a1.plot(ph[np.abs(ph * P) < 3 * D] * P * 24, y[np.abs(ph * P) < 3 * D] * 1e6, ",", color="0.75")
         a1.errorbar(bp[:, 0] * 24, bp[:, 1] * 1e6, bp[:, 2] * 1e6, fmt="o", ms=3, color="k"); a1.axhline(-prim["depth"] * 1e6, color="C3", lw=0.8)
         lo = min(bp[:, 1].min(), -prim["depth"]) * 1e6; a1.set_ylim(1.8 * lo, -0.9 * lo)
         a1.set_title("primary, binned", size=8); a1.set_xlabel("hours from mid-transit", size=7); a1.set_ylabel("ppm", size=7)
-        a2 = fig.add_axes([0.56, 0.66, 0.40, 0.2]); ph2 = ((tm - t0) / P) % 1 - 0.5
+        a2 = fig.add_axes([0.56, 0.635, 0.40, 0.16]); ph2 = ((tm - t0) / P) % 1 - 0.5
         e2 = np.arange(-0.25 * P, 0.25 * P + D / 3, D / 3); bs = binned(ph2 * P, ym, wm, e2)     # the whole S2/S5 search range
         a2.plot(ph2[np.abs(ph2) < 0.25] * P * 24, ym[np.abs(ph2) < 0.25] * 1e6, ",", color="0.75")
         a2.errorbar(bs[:, 0] * 24, bs[:, 1] * 1e6, bs[:, 2] * 1e6, fmt="o", ms=3, color="k")
@@ -156,14 +200,14 @@ def main():
         a2.axvline((best[0] - 0.5) * P * 24, color="C3", lw=0.6, ls=":", label=f"deepest dip, {best[1]:.1f} sigma")
         a2.set_ylim(a1.get_ylim()); a2.set_title("phases 0.25-0.75 (primary masked), same scale", size=8); a2.legend(fontsize=6)
         a2.set_xlabel("hours from phase 0.5", size=7)
-        a3 = fig.add_axes([0.07, 0.40, 0.40, 0.2])
+        a3 = fig.add_axes([0.07, 0.40, 0.40, 0.175])
         for par, col in ((0, "C0"), (1, "C3")):
             mm = (epoch % 2 == par); b = binned(ph[mm] * P, y[mm], w[mm], e)
             a3.errorbar(b[:, 0] * 24, b[:, 1] * 1e6, b[:, 2] * 1e6, fmt="o", ms=3, color=col, label="even" if par == 0 else "odd")
         a3.legend(fontsize=6); a3.set_title("odd vs even transits", size=8); a3.set_xlabel("hours from mid-transit", size=7)
         if img:
             for j, (key, ttl) in enumerate((("oot", "direct image"), ("dif", "difference (out - in)"))):
-                ax = fig.add_axes([0.53 + 0.235 * j, 0.40, 0.21, 0.2]); ax.imshow(img[key], origin="lower", cmap="viridis")
+                ax = fig.add_axes([0.53 + 0.235 * j, 0.40, 0.21, 0.175]); ax.imshow(img[key], origin="lower", cmap="viridis")
                 ax.plot(img["x"], img["y"], "r+", ms=12, mew=1.5)
                 if img["wcs"] is not None and neb:
                     for n_, g in enumerate(neb[:15], 1):
@@ -171,13 +215,30 @@ def main():
                         gx, gy = img["wcs"].world_to_pixel_values(src["ra"], src["dec"])
                         if -0.5 < gx < img[key].shape[1] - 0.5 and -0.5 < gy < img[key].shape[0] - 0.5:
                             ax.plot(gx, gy, "wo", mfc="none", ms=6, mew=0.8); ax.text(gx + 0.3, gy + 0.3, str(n_), color="w", size=6)
+                d77 = (ver.get("diff_image_0077") or {}).get("ref", {}).get("wcs") if isinstance(ver, dict) else None
+                if key == "dif" and d77 and "ex_px" in d77:
+                    # combined source position of all sectors (decision 0077 v3) with its 1- and 3-sigma error ellipses
+                    from matplotlib.patches import Ellipse
+                    ddx, ddy, ea, eb = d77["dx_px"], d77["dy_px"], d77["ex_px"], d77["ey_px"]
+                    if str((ver.get("diff_image_0077") or {}).get("frame", "")).startswith("sky") and img["wcs"] is not None:
+                        # offsets are east/north in 21" units: map onto this cutout's pixel axes; the ellipse becomes a circle of the
+                        # larger axis (its orientation is not carried across the frame change)
+                        M = 3600.0 * np.asarray(img["wcs"].pixel_scale_matrix) / 21.0; ddx, ddy = np.linalg.solve(M, [ddx, ddy]); ea = eb = max(ea, eb)
+                    sx, sy = img["x"] + ddx, img["y"] + ddy
+                    for k_, ls_ in ((1, "-"), (3, "--")):
+                        ax.add_patch(Ellipse((sx, sy), 2 * k_ * ea, 2 * k_ * eb, fill=False, ec="orange", lw=0.9, ls=ls_))
+                    ax.plot(sx, sy, "x", color="orange", ms=6)
                 ax.set_title(f"S{img['sector']} {ttl}" + (f", {img['n']} transits" if key == "dif" else ""), size=7)
                 ax.set_xticks([]); ax.set_yticks([])
-            fig.text(0.53, 0.385, "red +: target; circles: Gaia DR3 sources that could cause it (table); 1 px = 21\"", size=6)
+            fig.text(0.53, 0.385, "red +: target; circles: Gaia DR3 sources that could cause it (table); orange x and ellipses: source position, all sectors, 1 and 3 sigma (0077); 1 px = 21\"", size=5.5)
+        apv = ver.get("aperture_0082") if isinstance(ver, dict) else None; d7 = ver.get("diff_image_0077") if isinstance(ver, dict) else None
+        if apv or d7:
+            fig.text(0.53, 0.372, (f"difference image (0077): {d7['verdict']}, {d7.get('why', '')}; " if d7 else "")
+                     + (f"aperture test (0082): {apv['verdict']}, {apv.get('why', '')}" if apv else ""), size=5.5)
         y0 = 0.35; fig.text(0.05, y0, "Nearby sources that could cause the signal (Gaia DR3, within 2.5 arcmin)", size=8.5, weight="bold"); y0 -= 0.017
-        fig.text(0.05, y0, "#   Gaia DR3 source_id        sep (\")   G      dG     eclipse depth needed", size=7, family="monospace"); y0 -= 0.014
+        fig.text(0.05, y0, "#   Gaia DR3 source_id        sep (\")  PA(deg)  G      dG     eclipse depth needed", size=7, family="monospace"); y0 -= 0.014
         for n_, g in enumerate(neb[:15], 1):
-            fig.text(0.05, y0, f"{n_:<3d} {g['source_id']:<24d} {g['sep_arcsec']:>7.1f}  {g['G']:>5.2f}  {g['dG']:>5.2f}   {100 * g['depth_needed']:.1f}%",
+            fig.text(0.05, y0, f"{n_:<3d} {g['source_id']:<24d} {g['sep_arcsec']:>7.1f}  {g['pa_deg']:>6.0f}   {g['G']:>5.2f}  {g['dG']:>5.2f}   {100 * g['depth_needed']:.1f}%",
                      size=7, family="monospace"); y0 -= 0.0135
         if len(neb) > 15: fig.text(0.05, y0, f"... and {len(neb) - 15} more (in the JSON)", size=7); y0 -= 0.0135
         if not neb: fig.text(0.05, y0, "none: no Gaia DR3 source within 2.5 arcmin is bright enough" if gt else "Gaia did not answer", size=7)

@@ -7,16 +7,20 @@ software assistance from Claude (Anthropic). The author is responsible for all m
 ## Status, stated plainly
 
 - **Vic has not validated or confirmed any planet.** Its outputs are *candidates that pass Vic's own screening*. None is a TOI.
-- **Vic's screening has not yet been calibrated against known false positives.** A pre-registered blind test is in progress:
-  60 TFOP-confirmed planets and 60 TFOP-confirmed false positives, chosen by fixed rules and frozen (SHA-256 recorded) before any
-  star was run, pass through the full pipeline with their catalogue entries hidden. See [`calibration/`](calibration/). Until it
-  reports, no false-positive rate is claimed for Vic's candidates.
+- **First blind calibration reported (decision 0058, release 45ba016).** 60 TFOP-confirmed planets and 60 TFOP-confirmed false
+  positives, frozen (SHA-256 recorded) before any star was run, went through the full pipeline with catalogue entries hidden:
+  0 of 60 false positives reached the top tier (one-sided 95% upper bound 4.9%), and 1 of 60 planets did, so the top tier is
+  strict and misses most real planets. A second blind run (B2) on the current release is in progress; it is labelled partially
+  unblinded because its sample was drawn after the first run's labels were seen. Results: [`docs/calibration/results/`](docs/calibration/results/).
+- **Production is frozen** until Vic's trust standard (decision 0060; 16 scored tests) passes. At this release 4 of 16 pass;
+  the status of each is summarised in `docs/SYSTEMS_ENGINEERING.md`.
 - **Correction:** the candidate on TIC 275509464 (Zenodo 10.5281/zenodo.25472008) is withdrawn as a recommended candidate: it fails a
   secondary-eclipse false-alarm test added after publication. See [`candidates/CORRECTIONS.md`](candidates/CORRECTIONS.md).
 
 ## What the pipeline does
 
-1. **Search:** detrending (wotan biweight, adaptive window), GPU box-least-squares over 0.5-100 d (`vic/analyze.py`, `vic/bls_gpu.py`).
+1. **Search:** 10-minute bins, 1-day running-median detrending, GPU box-least-squares over 0.5-100 d, repeated after masking
+   each found signal (3 x its duration) (`vic/analyze.py`, `vic/bls_gpu.py`).
 2. **Automatic vetting:** odd/even depth, secondary eclipse, single-event dominance, centroid shift, duration vs stellar density,
    instrument-event windows (`vic/vet.py`).
 3. **Review:** trapezoid fit, sector-by-sector depth consistency, Gaia DR3 neighbours that could host the eclipse, known-object
@@ -29,15 +33,16 @@ software assistance from Claude (Anthropic). The author is responsible for all m
 Every method change has a written decision record (`docs/decisions/`) and must pass a regression gate on the exact commit
 (`tools/gate.py`; reports in `docs/gate/`).
 
-## Measured performance (regression gate, 2026-12-23, commit 2e15cd4)
+## Measured performance (regression gate, 2026-12-24, commit e92fa4f)
 
 | Test | Result |
 |---|---|
-| Injected transits recovered as candidates, expected SNR >= 9 | 0.585 (by SNR bin: 0.12 at 9-10, 0.18 at 12-15, 0.61 at 15-20, 0.81 at 30-100) |
-| False candidates in sector-scrambled copies of real light curves | 4.1 per 1,000 copies |
-| False candidates in inverted copies | 0 per 100 copies |
-| Known TOIs on benchmark stars found / kept as candidates | 195 / 149 of 210 |
-| Known TOIs passing the second-pass review | 148 of 168 (166 reviewed while the Gaia archive was unreachable) |
+| Injected transits recovered as candidates, expected SNR >= 9 | 132 of 188 = 0.70 (by SNR bin: 0.12 at 9-10, 0.31 at 10-12, 0.53 at 12-15, 0.72 at 15-20, 0.90 at 30-100) |
+| False candidates in sector-scrambled copies of real light curves | 1 of 488 copies (2.0 per 1,000) unrelated to the star; 12 more were the star's own catalogued signal surviving the scramble (decision 0095) |
+| False candidates in inverted copies | 0 of 100 copies |
+| Known TOIs on benchmark stars found / kept as candidates | 192 / 171 of 210 |
+| Confirmed planets (TFOP CP/KP) lost to any vetting flag, 1,306 found in a population of 2,764 TOIs | 39 = 3.0% (one-sided 95% bounds 2.3% and 3.9%) |
+| Strong confirmed planets (red-noise SNR >= 12, >= 3 transits) reaching CANDIDATE | 1,126 of 1,163 = 96.8% (one-sided 95% lower bound 95.8%) |
 
 Completeness below SNR 15 is low; Vic is not competitive with SPOC or QLP there.
 
@@ -45,7 +50,7 @@ Completeness below SNR 15 is low; Vic is not competitive with SPOC or QLP there.
 
 - The tier labels (GOLD/SILVER/BRONZE) are internal screening labels, not validation, and are not yet calibrated (see above).
 - TRICERATOPS is run without high-resolution imaging except where ExoFOP has a public contrast curve.
-- Transit model is a trapezoid fit, not a limb-darkened MCMC; impact parameter and transit-derived stellar density are not yet reported.
+- The limb-darkened MCMC fit (`vic/physfit.py`) is still being calibrated by simulation (trust test C1); its numbers are not used for any decision.
 - Gaia DR3 is queried live; when the archive is down, neighbour and stellar-radius checks are recorded as not measured.
 
 ## Running it

@@ -1,0 +1,2177 @@
+{
+ "utc": "20261223T0500Z-b1d7ec5d89b5-trial-harmonic_prewhiten",
+ "commit": "b1d7ec5d89b55fb4f9c0cbb95b437da1960c4a01",
+ "branch": "v4-report-fix",
+ "settings_hash": "ac19ba54e7c36026",
+ "run_id": "20261223T050039Z-gate-030cec",
+ "trial_switches": [
+  "harmonic_prewhiten"
+ ],
+ "unit_tests": {
+  "ok": true,
+  "summary": "207 passed in 133.55s (0:02:13)"
+ },
+ "review": {
+  "reviewed": 168,
+  "passed": 148,
+  "ok": true,
+  "gaia_pending": 0,
+  "degraded": false
+ },
+ "truth": {
+  "inject": 100,
+  "inject_found": 16,
+  "inject_candidate": 11,
+  "invert": 100,
+  "invert_fc": 0,
+  "scramble": 97,
+  "scramble_fc": 1
+ },
+ "checks": {
+  "injection_recovery": {
+   "now": 0.11,
+   "baseline": 0.11,
+   "ok": true
+  },
+  "false_candidates": {
+   "now": 1,
+   "baseline": 1,
+   "ok": true
+  },
+  "completeness_snr_9_up": {
+   "now": 0.576,
+   "baseline": 0.441,
+   "ok": true
+  },
+  "escapes": {
+   "now": 2,
+   "baseline": 2,
+   "ok": true
+  },
+  "known_found": {
+   "now": 200,
+   "baseline": 168,
+   "ok": true
+  },
+  "known_kept": {
+   "now": 153,
+   "baseline": 125,
+   "ok": true
+  }
+ },
+ "five": {
+  "completeness": [
+   {
+    "snr": "0-5",
+    "injected": 265,
+    "detected": 0,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.0037593984962406017
+   },
+   {
+    "snr": "5-7",
+    "injected": 22,
+    "detected": 1,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.04347826086956522
+   },
+   {
+    "snr": "7-8",
+    "injected": 11,
+    "detected": 4,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.08333333333333334
+   },
+   {
+    "snr": "8-9",
+    "injected": 11,
+    "detected": 5,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.08333333333333334
+   },
+   {
+    "snr": "9-10",
+    "injected": 6,
+    "detected": 4,
+    "recovered": 1,
+    "C": 0.16666666666666666,
+    "lo": 0.06559528575241907,
+    "hi": 0.3629761428190095
+   },
+   {
+    "snr": "10-12",
+    "injected": 13,
+    "detected": 7,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.07142857142857144
+   },
+   {
+    "snr": "12-15",
+    "injected": 20,
+    "detected": 11,
+    "recovered": 3,
+    "C": 0.15,
+    "lo": 0.08698475937770708,
+    "hi": 0.24634857395562623
+   },
+   {
+    "snr": "15-20",
+    "injected": 19,
+    "detected": 17,
+    "recovered": 11,
+    "C": 0.5789473684210527,
+    "lo": 0.46452852237604025,
+    "hi": 0.6854714776239599
+   },
+   {
+    "snr": "20-30",
+    "injected": 18,
+    "detected": 11,
+    "recovered": 7,
+    "C": 0.3888888888888889,
+    "lo": 0.2827443391683886,
+    "hi": 0.5067293450421377
+   },
+   {
+    "snr": "30-100",
+    "injected": 62,
+    "detected": 59,
+    "recovered": 49,
+    "C": 0.7903225806451613,
+    "lo": 0.7342206135426674,
+    "hi": 0.837207957885904
+   },
+   {
+    "snr": ">100",
+    "injected": 53,
+    "detected": 48,
+    "recovered": 39,
+    "C": 0.7358490566037735,
+    "lo": 0.6713265409542081,
+    "hi": 0.7916364220087547
+   }
+  ],
+  "outcomes": {
+   "no_detection": 263,
+   "recovered": 110,
+   "masked_out": 66,
+   "below_threshold": 35,
+   "vetted_out:matches-known-object": 12,
+   "vetted_out:secondary": 4,
+   "vetted_out:centroid": 3,
+   "vetted_out:variable-star": 1,
+   "vetted_out:too-few-transits": 1,
+   "vetted_out:one-transit-dominates+too-few-transits": 1,
+   "vetted_out:odd/even": 1,
+   "vetted_out:duration-vs-star": 1,
+   "vetted_out:centroid+one-transit-dominates+too-few-transits": 1,
+   "alias:P/2": 1
+  },
+  "scramble": {
+   "copies": 488,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 141,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 151,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 96,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "10-12",
+     "tces": 168,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "12-15",
+     "tces": 130,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "15-20",
+     "tces": 85,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "20-30",
+     "tces": 71,
+     "candidates": 2,
+     "per_1000": 4.098360655737705
+    },
+    {
+     "snr": "30-100",
+     "tces": 36,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": ">100",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 4.098360655737705
+  },
+  "invert": {
+   "copies": 100,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 27,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 28,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 26,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "10-12",
+     "tces": 34,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "12-15",
+     "tces": 24,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "15-20",
+     "tces": 19,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "20-30",
+     "tces": 6,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "30-100",
+     "tces": 6,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": ">100",
+     "tces": 1,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 0.0
+  },
+  "known": {
+   "objects": 210,
+   "found": 200,
+   "kept": 153,
+   "lost": [
+    {
+     "obj": "TOI-5552.01",
+     "tic": 3224605,
+     "P": 28.6503406883569,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 30.6",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 30.65,
+       "depth_ppm": 6079.1,
+       "dur_h": 3,
+       "n_transits": 5
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-5552.02",
+     "tic": 3224605,
+     "P": 11.867021936911689,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 7.9",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 7.93,
+       "depth_ppm": 907.5,
+       "dur_h": 3,
+       "n_transits": 13
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6833.01",
+     "tic": 4610830,
+     "P": 8.2616616,
+     "why": "below CANDIDATE limit: red-noise SNR 7.3 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 8.262193809040772,
+      "snr": 8.312028650224224,
+      "snr_pink": 7.274488374717965,
+      "sde": 8.495905322653622,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6976.01",
+     "tic": 5972036,
+     "P": 1.7346044,
+     "why": "below CANDIDATE limit: SDE 4.9 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.7345691197262965,
+      "snr": 27.999333461571428,
+      "snr_pink": 20.58932821132891,
+      "sde": 4.897777732816883,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-4322.01",
+     "tic": 13883872,
+     "P": 13.4190971500722,
+     "why": "below CANDIDATE limit: red-noise SNR 8.7 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.41936861122761,
+      "snr": 8.974483802858455,
+      "snr_pink": 8.652050229142636,
+      "sde": 9.941347190160984,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2128.01",
+     "tic": 21832928,
+     "P": 16.3413889020981,
+     "why": "below CANDIDATE limit: SDE 5.3 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 16.341186951207046,
+      "snr": 19.391288712896166,
+      "snr_pink": 14.056654056721879,
+      "sde": 5.32234483740307,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-468.01",
+     "tic": 33521996,
+     "P": 3.32527029011256,
+     "why": "flags centroid (odd_even_sig=0.65, odd_even_diff=0.01, secondary_sig=0.00, rp_re=11.66, dur_ratio=0.81, centroid_sig=9.15, max_single_frac=0.03)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.3252641655198207,
+      "snr": 175.41923357914717,
+      "snr_pink": 163.1817561553539,
+      "sde": 11.362141475632043,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-5701.01",
+     "tic": 43276438,
+     "P": 15.0764899,
+     "why": "flags secondary (odd_even_sig=1.99, odd_even_diff=0.28, secondary_sig=5.13, rp_re=2.88, dur_ratio=0.90, centroid_sig=1.31, max_single_frac=0.25)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 15.076228085383624,
+      "snr": 14.445391485624796,
+      "snr_pink": 6.2714978438557605,
+      "sde": 7.750022339902802,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6018.01",
+     "tic": 67881560,
+     "P": 2.33225242355764,
+     "why": "below CANDIDATE limit: red-noise SNR 10.4 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.332332912240784,
+      "snr": 11.185981915322323,
+      "snr_pink": 10.355612611528201,
+      "sde": 8.586207405226782,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1723.01",
+     "tic": 71431780,
+     "P": 13.7270395,
+     "why": "flags systematic-period (odd_even_sig=0.29, odd_even_diff=0.02, secondary_sig=2.32, rp_re=3.24, dur_ratio=0.81, centroid_sig=0.35, max_single_frac=0.18)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.726930501369123,
+      "snr": 30.38586972078172,
+      "snr_pink": 23.926775031627027,
+      "sde": 9.902988165030026,
+      "flags": "systematic-period"
+     }
+    },
+    {
+     "obj": "TOI-4885.01",
+     "tic": 72504752,
+     "P": 6.9392854,
+     "why": "flags variable-star (odd_even_sig=0.46, odd_even_diff=0.01, secondary_sig=2.59, rp_re=14.99, dur_ratio=1.60, centroid_sig=1.20, max_single_frac=0.11)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 6.939247388029749,
+      "snr": 76.19536581040974,
+      "snr_pink": 53.842879182237674,
+      "sde": 7.9872034301412995,
+      "flags": "variable-star"
+     }
+    },
+    {
+     "obj": "TOI-6537.01",
+     "tic": 80384677,
+     "P": 3.6477926,
+     "why": "below CANDIDATE limit: red-noise SNR 7.6 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.647980008669249,
+      "snr": 9.039672694979952,
+      "snr_pink": 7.563396392869888,
+      "sde": 10.706706603245332,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-3339.01",
+     "tic": 86021841,
+     "P": 3.7465541,
+     "why": "flags secondary (odd_even_sig=3.00, odd_even_diff=0.07, secondary_sig=14.43, rp_re=12.73, dur_ratio=0.70, centroid_sig=0.24, max_single_frac=0.08)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.746523658478042,
+      "snr": 89.97202904275355,
+      "snr_pink": 71.17536437683201,
+      "sde": 9.48719965714662,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-560.02",
+     "tic": 101011575,
+     "P": 18.8792871,
+     "why": "flags odd/even,secondary (odd_even_sig=5.18, odd_even_diff=0.37, secondary_sig=5.31, rp_re=2.27, dur_ratio=0.90, centroid_sig=0.06, max_single_frac=0.28)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 18.87912782272814,
+      "snr": 29.620766380331567,
+      "snr_pink": 15.246780139994849,
+      "sde": 9.383982084513502,
+      "flags": "odd/even,secondary"
+     }
+    },
+    {
+     "obj": "TOI-4393.01",
+     "tic": 107440797,
+     "P": 2.2676081,
+     "why": "below CANDIDATE limit: red-noise SNR 9.5 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.2681743803768764,
+      "snr": 11.547425883852167,
+      "snr_pink": 9.474546032147147,
+      "sde": 9.47788265549558,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-512.02",
+     "tic": 119292328,
+     "P": 20.2749388,
+     "why": "too weak: best box SNR 3.8 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 3.82,
+       "depth_ppm": 144.1,
+       "dur_h": 1,
+       "n_transits": 9
+      },
+      "baseline_d": 2577.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-6461.01",
+     "tic": 123133954,
+     "P": 4.064628,
+     "why": "search stopped at rank 2: next peak (P=12.715 d) spectrum SNR 7.2 < stop limit 7.3, although this planet's box SNR at its period is 9.9",
+     "detail": {
+      "stop": {
+       "rank": 2,
+       "period": 12.715060349743549,
+       "snr": 7.234668731689453,
+       "sde": 3.0637124423253765,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 9.88,
+       "depth_ppm": 2830.8,
+       "dur_h": 1,
+       "n_transits": 6
+      },
+      "baseline_d": 24.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1434.01",
+     "tic": 138588540,
+     "P": 29.871852972519793,
+     "why": "flags odd/even (odd_even_sig=6.22, odd_even_diff=0.49, secondary_sig=4.38, rp_re=1.55, dur_ratio=1.40, centroid_sig=1.31, max_single_frac=0.41)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 29.87243366910529,
+      "snr": 25.15974870732598,
+      "snr_pink": 12.298944001884452,
+      "sde": 10.261381400238442,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-2048.01",
+     "tic": 159873822,
+     "P": 13.7905315,
+     "why": "flags secondary (odd_even_sig=1.75, odd_even_diff=0.20, secondary_sig=6.61, rp_re=2.73, dur_ratio=0.90, centroid_sig=1.86, max_single_frac=0.19)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.790556503405677,
+      "snr": 17.32310321822005,
+      "snr_pink": 7.537068775115156,
+      "sde": 7.310380319189631,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-5387.01",
+     "tic": 166086403,
+     "P": 2.8037514,
+     "why": "too weak: best box SNR 5.2 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 5.15,
+       "depth_ppm": 29.0,
+       "dur_h": 3,
+       "n_transits": 75
+      },
+      "baseline_d": 1683.1,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6551.01",
+     "tic": 166527623,
+     "P": 6.9593972138038,
+     "why": "flags odd/even,secondary (odd_even_sig=9.15, odd_even_diff=0.42, secondary_sig=9.14, rp_re=10.76, dur_ratio=1.00, centroid_sig=0.37, max_single_frac=0.13)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 6.959478907932686,
+      "snr": 43.362476449393306,
+      "snr_pink": 9.140679484652818,
+      "sde": 4.41005837086204,
+      "flags": "odd/even,secondary"
+     }
+    },
+    {
+     "obj": "TOI-7911.01",
+     "tic": 167902377,
+     "P": 15.524401880904618,
+     "why": "1 transit(s) in the data at P=15.524 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 21.41,
+       "depth_ppm": 1779.5,
+       "dur_h": 5,
+       "n_transits": 1
+      },
+      "baseline_d": 1469.1,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1066.01",
+     "tic": 201604954,
+     "P": 4.606184,
+     "why": "below CANDIDATE limit: SDE 2.9 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.605866926276311,
+      "snr": 60.962192227557175,
+      "snr_pink": 22.039571272899796,
+      "sde": 2.9154598575870647,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2259.01",
+     "tic": 219501568,
+     "P": 16.5899262763607,
+     "why": "flags duration-vs-star (odd_even_sig=1.05, odd_even_diff=0.10, secondary_sig=2.83, rp_re=4.30, dur_ratio=0.21, centroid_sig=0.21, max_single_frac=0.19)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 16.589767818167264,
+      "snr": 21.693812960305504,
+      "snr_pink": 15.872149406113572,
+      "sde": 14.401176036471378,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-872.02",
+     "tic": 220459826,
+     "P": 4.97277106509116,
+     "why": "below CANDIDATE limit: red-noise SNR 10.4 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.97271419992647,
+      "snr": 11.562315671262706,
+      "snr_pink": 10.366731261720936,
+      "sde": 12.259329957643184,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1870.01",
+     "tic": 230375747,
+     "P": 2.76339168970877,
+     "why": "self-demotion: repeat-of-earlier-signal: P=2.76281 d found again after masking (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.7633822944048503,
+      "snr": 288.93890134772454,
+      "snr_pink": 255.52093375426668,
+      "sde": 58.19000758746574,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1440.02",
+     "tic": 233617847,
+     "P": 4.62742058605696,
+     "why": "below CANDIDATE limit: red-noise SNR 10.5 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.627311938636583,
+      "snr": 14.256117209301461,
+      "snr_pink": 10.465971417033439,
+      "sde": 18.399475053976225,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1559.01",
+     "tic": 241040309,
+     "P": 3.4648951,
+     "why": "flags duration-vs-star (odd_even_sig=0.55, odd_even_diff=0.06, secondary_sig=2.83, rp_re=9.38, dur_ratio=0.13, centroid_sig=0.50, max_single_frac=0.09)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.4648921158616575,
+      "snr": 19.917832630555473,
+      "snr_pink": 19.917832630555473,
+      "sde": 16.20585024847002,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6328.01",
+     "tic": 249884767,
+     "P": 16.672227,
+     "why": "1 transit(s) in the data at P=16.672 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 23.21,
+       "depth_ppm": 5796.3,
+       "dur_h": 2,
+       "n_transits": 1
+      },
+      "baseline_d": 1845.0,
+      "n_signals": 2
+     }
+    },
+    {
+     "obj": "TOI-5216.01",
+     "tic": 256561562,
+     "P": 1.8951273,
+     "why": "flags odd/even (odd_even_sig=6.04, odd_even_diff=0.24, secondary_sig=6.92, rp_re=13.73, dur_ratio=0.71, centroid_sig=0.84, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.8951133705722194,
+      "snr": 49.27006839051752,
+      "snr_pink": 23.874639866449975,
+      "sde": 18.35259835547491,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-993.01",
+     "tic": 259353953,
+     "P": 1.4635019,
+     "why": "flags odd/even (odd_even_sig=4.96, odd_even_diff=0.26, secondary_sig=0.32, rp_re=5.74, dur_ratio=0.32, centroid_sig=0.41, max_single_frac=0.03)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.4605990555238342,
+      "snr": 38.47235657318198,
+      "snr_pink": 35.04565788897486,
+      "sde": 10.266518386073214,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-2904.01",
+     "tic": 267536225,
+     "P": 7.5010022,
+     "why": "flags secondary (odd_even_sig=1.97, odd_even_diff=0.17, secondary_sig=5.77, rp_re=7.33, dur_ratio=0.90, centroid_sig=0.29, max_single_frac=0.12)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.5010366406009314,
+      "snr": 23.05671610742695,
+      "snr_pink": 21.414399609827473,
+      "sde": 21.07576479478942,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6081.01",
+     "tic": 271431851,
+     "P": 7.88642182497306,
+     "why": "below CANDIDATE limit: red-noise SNR 9.1 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.886711055676528,
+      "snr": 10.018211196240705,
+      "snr_pink": 9.060510369994434,
+      "sde": 13.87241456356683,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2214.01",
+     "tic": 272236017,
+     "P": 2.4156482,
+     "why": "self-demotion: repeat-of-earlier-signal: P=2.41582 d found again after masking (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.4156507149246913,
+      "snr": 100.99833839416173,
+      "snr_pink": 91.67058301005909,
+      "sde": 76.71156253485015,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6659.01",
+     "tic": 272768631,
+     "P": 7.312090962195565,
+     "why": "below CANDIDATE limit: red-noise SNR 10.1 <= 10.5; SDE 4.1 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.301698819021328,
+      "snr": 10.944798951202639,
+      "snr_pink": 10.143702912299927,
+      "sde": 4.078537683016366,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-795.01",
+     "tic": 278895705,
+     "P": 8.760976217828196,
+     "why": "flags duration-vs-star (odd_even_sig=0.96, odd_even_diff=0.10, secondary_sig=2.75, rp_re=2.85, dur_ratio=0.21, centroid_sig=0.25, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 8.76097869993959,
+      "snr": 19.71651753524327,
+      "snr_pink": 18.655811235331633,
+      "sde": 29.41688060546723,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6652.01",
+     "tic": 283884522,
+     "P": 3.8388774,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 9.6",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 9.64,
+       "depth_ppm": 188.5,
+       "dur_h": 8,
+       "n_transits": 18
+      },
+      "baseline_d": 1845.3,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-2141.01",
+     "tic": 287256467,
+     "P": 18.2616878,
+     "why": "flags centroid (odd_even_sig=1.10, odd_even_diff=0.07, secondary_sig=2.60, rp_re=3.05, dur_ratio=0.70, centroid_sig=11.56, max_single_frac=0.21)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 18.2615718145077,
+      "snr": 32.050517668599966,
+      "snr_pink": 25.864399619243237,
+      "sde": 8.509202878270788,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-5775.01",
+     "tic": 289666986,
+     "P": 2.4369467,
+     "why": "flags duration-vs-star (odd_even_sig=0.42, odd_even_diff=0.04, secondary_sig=3.42, rp_re=5.76, dur_ratio=2.38, centroid_sig=2.83, max_single_frac=0.13)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.4361601250512828,
+      "snr": 18.703110488473982,
+      "snr_pink": 14.802853116920074,
+      "sde": 16.221107138769018,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6199.01",
+     "tic": 302201081,
+     "P": 3.8311803,
+     "why": "below CANDIDATE limit: red-noise SNR 9.3 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.831171331619799,
+      "snr": 14.079364808575423,
+      "snr_pink": 9.30887291151372,
+      "sde": 8.617820570535592,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-4975.01",
+     "tic": 304085024,
+     "P": 4.4834145,
+     "why": "flags secondary (odd_even_sig=0.01, odd_even_diff=0.00, secondary_sig=5.74, rp_re=7.52, dur_ratio=0.80, centroid_sig=0.61, max_single_frac=0.09)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.4835273471437835,
+      "snr": 19.832499025396437,
+      "snr_pink": 14.42211017561171,
+      "sde": 13.479655022266666,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-6655.01",
+     "tic": 304690618,
+     "P": 6.867121637109874,
+     "why": "below CANDIDATE limit: red-noise SNR 9.7 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 6.867137930279505,
+      "snr": 17.92794727790564,
+      "snr_pink": 9.711864952668938,
+      "sde": 10.32817028933695,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6655.02",
+     "tic": 304690618,
+     "P": 12.958774379784295,
+     "why": "below CANDIDATE limit: red-noise SNR 9.3 <= 10.5; SDE 5.8 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.958740467384786,
+      "snr": 17.041073074967223,
+      "snr_pink": 9.29302550303623,
+      "sde": 5.834598192507527,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-362.01",
+     "tic": 305048116,
+     "P": 14.2337615300677,
+     "why": "found only at the P/2 alias (7.1169 d) as CANDIDATE",
+     "detail": {
+      "found": true,
+      "verdict": "CANDIDATE",
+      "period": 7.11685173836455,
+      "alias": 0.5
+     }
+    },
+    {
+     "obj": "TOI-4631.01",
+     "tic": 313006381,
+     "P": 33.63562522513033,
+     "why": "flags centroid (odd_even_sig=1.58, odd_even_diff=0.15, secondary_sig=2.68, rp_re=2.19, dur_ratio=0.70, centroid_sig=5.78, max_single_frac=0.28)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 33.635292195479366,
+      "snr": 20.95186065611409,
+      "snr_pink": 18.233805528211175,
+      "sde": 19.879263650406198,
+      "flags": "centroid"
+     }
+    },
+    {
+     "obj": "TOI-3210.01",
+     "tic": 318668441,
+     "P": 2.2364485,
+     "why": "flags too-large(EB?) (odd_even_sig=1.80, odd_even_diff=0.06, secondary_sig=4.24, rp_re=23.24, dur_ratio=0.54, centroid_sig=1.73, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.2364690720422624,
+      "snr": 55.91839142083417,
+      "snr_pink": 39.33600558763729,
+      "sde": 7.089970700297186,
+      "flags": "too-large(EB?)"
+     }
+    },
+    {
+     "obj": "TOI-5532.02",
+     "tic": 318836983,
+     "P": 2.39298013545685,
+     "why": "below CANDIDATE limit: red-noise SNR 10.2 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.3929925835647814,
+      "snr": 10.65953152081534,
+      "snr_pink": 10.190070422122929,
+      "sde": 13.798145504919328,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-3207.01",
+     "tic": 320994166,
+     "P": 4.0996864,
+     "why": "flags centroid,too-large(EB?) (odd_even_sig=6.87, odd_even_diff=0.10, secondary_sig=0.00, rp_re=22.35, dur_ratio=1.20, centroid_sig=5.38, max_single_frac=0.07)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.099597831521752,
+      "snr": 131.74913552759338,
+      "snr_pink": 109.13522365098851,
+      "sde": 10.535778732745946,
+      "flags": "centroid,too-large(EB?)"
+     }
+    },
+    {
+     "obj": "TOI-5282.01",
+     "tic": 329346586,
+     "P": 1.392516,
+     "why": "flags odd/even (odd_even_sig=4.32, odd_even_diff=0.32, secondary_sig=1.90, rp_re=8.99, dur_ratio=0.45, centroid_sig=1.08, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.3925033659204182,
+      "snr": 27.03545215432701,
+      "snr_pink": 26.24608688960517,
+      "sde": 23.906506187170315,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-1422.01",
+     "tic": 333473672,
+     "P": 13.001789009595,
+     "why": "flags odd/even (odd_even_sig=5.13, odd_even_diff=0.42, secondary_sig=1.66, rp_re=3.36, dur_ratio=1.00, centroid_sig=0.10, max_single_frac=0.22)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.998724263880957,
+      "snr": 24.55854882084888,
+      "snr_pink": 18.695053380731586,
+      "sde": 4.412912983177315,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-5112.01",
+     "tic": 337385330,
+     "P": 15.532806,
+     "why": "flags secondary (odd_even_sig=2.34, odd_even_diff=0.22, secondary_sig=5.12, rp_re=2.12, dur_ratio=1.00, centroid_sig=0.18, max_single_frac=0.28)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 15.53272713849046,
+      "snr": 21.37016288148516,
+      "snr_pink": 13.440640762317305,
+      "sde": 11.363610785198176,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-5158.01",
+     "tic": 337647366,
+     "P": 4.7464485,
+     "why": "too weak: best box SNR 4.5 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 4.46,
+       "depth_ppm": 2049.5,
+       "dur_h": 2,
+       "n_transits": 4
+      },
+      "baseline_d": 23.0,
+      "n_signals": 0
+     }
+    },
+    {
+     "obj": "TOI-3452.01",
+     "tic": 360475034,
+     "P": 2.8372178,
+     "why": "below CANDIDATE limit: SDE 7.4 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.8372315753783175,
+      "snr": 25.228451846005235,
+      "snr_pink": 15.729431548131721,
+      "sde": 7.3991151300838895,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-5582.01",
+     "tic": 392064198,
+     "P": 4.51125,
+     "why": "below CANDIDATE limit: red-noise SNR 7.8 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.511213956666164,
+      "snr": 11.17156806968163,
+      "snr_pink": 7.755416612049608,
+      "sde": 9.661747471302752,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2068.01",
+     "tic": 417931300,
+     "P": 7.769088748267731,
+     "why": "below CANDIDATE limit: red-noise SNR 9.2 <= 10.5",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.769118555706628,
+      "snr": 14.023268360252958,
+      "snr_pink": 9.217432448672856,
+      "sde": 9.243925241563318,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-5019.01",
+     "tic": 420829332,
+     "P": 1.090295,
+     "why": "flags odd/even (odd_even_sig=7.48, odd_even_diff=0.34, secondary_sig=0.00, rp_re=10.58, dur_ratio=0.60, centroid_sig=0.91, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.0886804547134623,
+      "snr": 42.534375369274244,
+      "snr_pink": 39.65909588914216,
+      "sde": 8.519977831623608,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-2962.01",
+     "tic": 444394183,
+     "P": 4.0211797,
+     "why": "below CANDIDATE limit: SDE 5.9 < 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.021130278914084,
+      "snr": 28.580849237885452,
+      "snr_pink": 21.602011188013357,
+      "sde": 5.91225321306216,
+      "flags": ""
+     }
+    }
+   ]
+  },
+  "runtime": {
+   "searches": 1288,
+   "search_s": 939.6,
+   "s_per_search": 0.729,
+   "part4_s": 1184
+  }
+ },
+ "tiers": {
+  "counts": {
+   "GOLD": 0,
+   "SILVER": 0,
+   "BRONZE": 59
+  },
+  "members": {
+   "17825": {
+    "tic": 29778632,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "12584": {
+    "tic": 353855214,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "782": {
+    "tic": 306990399,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured"
+    ]
+   },
+   "5414": {
+    "tic": 288390777,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "968": {
+    "tic": 55450156,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "17864": {
+    "tic": 309616710,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver"
+    ]
+   },
+   "17826": {
+    "tic": 29778632,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "6993": {
+    "tic": 422517429,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "7084": {
+    "tic": 167525987,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "11927": {
+    "tic": 219100040,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "450": {
+    "tic": 383313006,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "16498": {
+    "tic": 4161599,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "10431": {
+    "tic": 235935861,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "824": {
+    "tic": 298070500,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "9880": {
+    "tic": 220036349,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "6274": {
+    "tic": 271795373,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "9613": {
+    "tic": 470984719,
+    "tier": "BRONZE",
+    "short": [
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A2:silver"
+    ]
+   },
+   "11270": {
+    "tic": 259274468,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "452": {
+    "tic": 340458804,
+    "tier": "BRONZE",
+    "short": [
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "4685": {
+    "tic": 160489326,
+    "tier": "BRONZE",
+    "short": [
+     "D3:FAIL",
+     "C5:silver",
+     "S5:not measured",
+     "A1:silver"
+    ]
+   },
+   "10930": {
+    "tic": 141642933,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S6:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "1071": {
+    "tic": 149302744,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7103": {
+    "tic": 274954711,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:silver",
+     "A1:silver",
+     "K2:FAIL"
+    ]
+   },
+   "16453": {
+    "tic": 38680704,
+    "tier": "BRONZE",
+    "short": [
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "7342": {
+    "tic": 235685318,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "17755": {
+    "tic": 288508925,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "597": {
+    "tic": 154437244,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18546": {
+    "tic": 229481033,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "955": {
+    "tic": 82452140,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1185": {
+    "tic": 160585062,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "C2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18852": {
+    "tic": 445858337,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "18059": {
+    "tic": 198478908,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1099": {
+    "tic": 445837596,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   "14008": {
+    "tic": 234341528,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "12321": {
+    "tic": 38952118,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "20717": {
+    "tic": 422771673,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "K1:not measured"
+    ]
+   },
+   "458": {
+    "tic": 76228620,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "3329": {
+    "tic": 177236262,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "C2:silver",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "10783": {
+    "tic": 96025853,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7692": {
+    "tic": 105262398,
+    "tier": "BRONZE",
+    "short": [
+     "C2:silver",
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "14720": {
+    "tic": 391892370,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "C5:silver",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver",
+     "K2:FAIL"
+    ]
+   },
+   "16454": {
+    "tic": 38680704,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "7211": {
+    "tic": 273396582,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "1186": {
+    "tic": 160585062,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "C2:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "39055": {
+    "tic": 231725883,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "S5:not measured",
+     "A1:not measured",
+     "K1:not measured"
+    ]
+   },
+   "27660": {
+    "tic": 308096030,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "K1:not measured",
+     "K2:FAIL"
+    ]
+   },
+   "26799": {
+    "tic": 20627022,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "24543": {
+    "tic": 12377308,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D3:not measured",
+     "S5:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "17811": {
+    "tic": 424426625,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "3834": {
+    "tic": 154940895,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "C2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   "22768": {
+    "tic": 259791932,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:not measured",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "13954": {
+    "tic": 296859215,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "C1:silver",
+     "C3:silver",
+     "S5:not measured",
+     "S6:silver",
+     "S3:silver",
+     "A1:not measured",
+     "A2:silver"
+    ]
+   },
+   "23534": {
+    "tic": 423021847,
+    "tier": "BRONZE",
+    "short": [
+     "D2:silver",
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "25279": {
+    "tic": 329262690,
+    "tier": "BRONZE",
+    "short": [
+     "D3:not measured",
+     "S2:FAIL",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "23119": {
+    "tic": 220423277,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "D3:not measured",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "5297": {
+    "tic": 21125612,
+    "tier": "BRONZE",
+    "short": [
+     "D1:silver",
+     "D2:silver",
+     "D3:not measured",
+     "C1:silver",
+     "C3:silver",
+     "S2:FAIL",
+     "S5:not measured",
+     "A1:FAIL",
+     "A2:silver"
+    ]
+   },
+   "30406": {
+    "tic": 220026229,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "C1:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "36781": {
+    "tic": 50104281,
+    "tier": "BRONZE",
+    "short": [
+     "D1:not measured",
+     "D2:not measured",
+     "D3:not measured",
+     "S5:not measured",
+     "S3:silver",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   },
+   "20728": {
+    "tic": 41402714,
+    "tier": "BRONZE",
+    "short": [
+     "D1:FAIL",
+     "D2:silver",
+     "D3:not measured",
+     "C2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:not measured",
+     "A2:silver",
+     "K1:not measured"
+    ]
+   }
+  },
+  "changed": [
+   {
+    "signal_id": "17825",
+    "tic": 29778632,
+    "was": "GOLD",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "12584",
+    "tic": 353855214,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "5414",
+    "tic": 288390777,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "782",
+    "tic": 306990399,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured"
+    ]
+   },
+   {
+    "signal_id": "9613",
+    "tic": 470984719,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "C5:silver",
+     "S5:not measured",
+     "S6:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "968",
+    "tic": 55450156,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "17826",
+    "tic": 29778632,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "6993",
+    "tic": 422517429,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "450",
+    "tic": 383313006,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "16498",
+    "tic": 4161599,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "824",
+    "tic": 298070500,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "9880",
+    "tic": 220036349,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "6274",
+    "tic": 271795373,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "C2:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "17864",
+    "tic": 309616710,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver"
+    ]
+   },
+   {
+    "signal_id": "452",
+    "tic": 340458804,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1071",
+    "tic": 149302744,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "955",
+    "tic": 82452140,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "D3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1185",
+    "tic": 160585062,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "C2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "16454",
+    "tic": 38680704,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S6:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "18852",
+    "tic": 445858337,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "18059",
+    "tic": 198478908,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D2:silver",
+     "S5:not measured",
+     "S4:silver",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "1099",
+    "tic": 445837596,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "12321",
+    "tic": 38952118,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "7211",
+    "tic": 273396582,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C3:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   },
+   {
+    "signal_id": "3834",
+    "tic": 154940895,
+    "was": "SILVER",
+    "now": "BRONZE",
+    "why": [
+     "D1:silver",
+     "D2:silver",
+     "C2:silver",
+     "C4:silver",
+     "S5:not measured",
+     "A1:silver",
+     "A2:silver"
+    ]
+   }
+  ]
+ },
+ "minutes": 26.5,
+ "passed": true
+}

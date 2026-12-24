@@ -41,6 +41,50 @@ Entries are numbered and never edited after acceptance; a reversal is a new entr
 | [0052](0052-triceratops-missing-cutout.md) | 2026-12-22 | TRICERATOPS: a sector whose TESScut cutout fails is retried, then dropped with its aperture (was IndexError, lead INCOMPLETE) | Live since 2026-12-22 (release 4236046) |
 | [0056](0056-gate-speed.md) | 2026-12-22 | P4 step 1: Gaia circuit breaker, DR3 answer cache, untimed gate steps side by side | Proposed |
 | [0057](0057-deep-stages.md) | 2026-12-22 | P2 step 1: TRICERATOPS memory slots, stage-1 checkpoint, per-stage timings; deep workers 2 -> 3 | Proposed |
+| [0058](0058-blind-calibration.md) | 2026-12-23 | Blind calibration on 60 TFOP planets and 60 TFOP false positives (pre-registered; record filed late) | Adopted |
 | [0059](0059-density-report.md) | 2026-12-23 | Report the b = 0 stellar-density bound, not the fitted-b ratio | Adopted (reporting) |
 | [0060](0060-trust-standard.md) | 2026-12-23 | Trust standard; freeze until all tests pass | Adopted |
 | [0061](0061-retire-gold-count.md) | 2026-12-23 | Retire the 10-GOLD target; dashboard tracks the trust standard | Adopted |
+| [0062](0062-calibration-suite.md) | 2026-12-23 | Calibration suite: EB, FA, PAR, TRI (pre-registered) | Adopted |
+| [0063](0063-flow-calibration.md) | 2026-12-23 | Flow calibration: injected planets, simulated binaries and noise copies followed through search and review | Adopted |
+| [0064](0064-harmonic-prewhitening.md) | 2026-12-23 | Remove coherent stellar variability before detrending (Kepler TPS step; comb guard) | Proposed (switch OFF) |
+| [0065](0065-repeat-phase-check.md) | 2026-12-23 | Same-phase repeat after masking is a residual, not a demotion (A2) | Withdrawn (rule was right; reason now records the phase) |
+| [0066](0066-flag-accuracy-benchmark.md) | 2026-12-23 | Flag accuracy measured on 300 TFOP-confirmed planets + 300 TFOP FPs (A4) | Accepted (measurement); run in progress |
+| [0067](0067-flag-replacement.md) | 2026-12-23 | Replace odd/even, secondary, variable-star flags with red-noise- and trial-corrected LEO-Vetter tests (A4) | ADOPTED for variable-star (validation + trial gate passed 2026-12-24) |
+| [0068](0068-uniqueness-replaces-sde.md) | 2026-12-23 | Model-shift uniqueness test replaces SDE in the CANDIDATE rule (I2) | Trial FAILED (scrambled 20.5 vs 4.1 per 1,000); redesign with full LEO FA suite |
+| [0069](0069-pass-marks-as-bounds.md) | 2026-12-23 | Trust-standard pass marks judged by 95% bounds (PASS / FAIL / UNRESOLVED); B2 restated as bounded rate <= 5% | Adopted |
+| [0070](0070-biweight-detrending-for-vetting.md) | 2026-12-23 | Adaptive biweight detrending (0006 switch) re-trialled for vetting accuracy and red noise | Proposed; development run started |
+| [0071](0071-false-alarm-suite-replaces-sde.md) | 2026-12-23 | LEO-Vetter false-alarm tests replace SDE >= 8 in the CANDIDATE rule | ADOPTED (independent D2 passed) |
+| [0075](0075-deep-stage-dispositions.md) | 2026-12-23 | Deep-stage dispositions follow the TRICERATOPS zones (Giacalone 2021) | Proposed; judged on B2 |
+| [0076](0076-centroid-per-transit.md) | 2026-12-23 | Search-stage centroid flag: per-transit shifts, empirical error | ADOPTED together with 0080 |
+| [0077](0077-difference-image-offset-rule.md) | 2026-12-23 | Difference image per transit (defect fix) and offset rule with systematic floor | Adopted (v5 gate) |
+| [0078](0078-biweight-search-only.md) | 2026-12-23 | Biweight for the search only; flags and FA tests on the production light curve | Proposed; measurement queued |
+| [0079](0079-physical-fit-calibration.md) | 2026-12-23 | Physical transit fit (C1) calibrated by simulation (interval coverage) | Pass marks fixed; run started |
+| [0080](0080-centroid-source-offset.md) | 2026-12-23 | Centroid flag on the implied source offset (shift x (1-depth)/depth) | ADOPTED (validation + trial gate passed) |
+| [0081](0081-flag-errors-red-noise.md) | 2026-12-23 | Odd/even and secondary: red-noise errors, look-elsewhere-corrected secondary | Validation passed (adopt); trial gate queued |
+| [0082](0082-aperture-size-depth-test.md) | 2026-12-23 | Aperture-size depth test (C2), measurement only | Both marks passed; adopted as reporting test |
+| [0083](0083-calibration-engine.md) | 2026-12-23 | Calibration engine: full labelled population, sealed holdout, cross-validated loops | Protocol adopted; stage 1 running |
+| [0084](0084-c3-checks-calibrated.md) | 2026-12-23 | C3 checks calibrated on confirmed planets (floor, native timing, error scale) | Proposed |
+| [0085](0085-candidate-limit-snr8-leo.md) | 2026-12-23 | CANDIDATE limit at SNR 8 with LEO false-alarm suite (chases dropped) | Adopted (v5 gate) |
+| [0086](0086-flag-accuracy-injections.md) | 2026-12-23 | Flag accuracy on injected planets; too-few-transits as a TWO_TRANSIT class | Proposed; injection run started |
+| [0087](0087-repeat-occultation.md) | 2026-12-24 | Repeat-of-earlier-signal: residuals never demote; second dips only if occultation albedo > 1 | Proposed; population re-run started |
+| [0087b](0087b-repeat-rule-second-dip.md) | 2026-12-24 | Repeat rule: second dips at P/2 (two per orbit) or with planetary albedo (2-sigma) are not binary evidence; residuals not exempted | Adopted (v5 gate; population mark pending) |
+| [0088](0088-flag-accuracy-host-injections.md) | 2026-12-24 | Flag accuracy on injections into confirmed-planet hosts (validity control: v1 flags must fail) | Proposed; run on second machine |
+| [0089](0089-c1-convergence-rule.md) | 2026-12-24 | C1 fit convergence: split-Rhat <= 1.01 and ESS >= 400 replace the 1% tau-stability clause | Proposed; SBC re-run |
+| [0090](0090-trust-standard-scope.md) | 2026-12-24 | B5 and C6 taken out of the scored trust standard (17 -> 15) | Adopted |
+| [0091](0091-a4-total-flag-loss.md) | 2026-12-24 | A4 judged on total planet loss across all flags (upper bound <= 5%, target 2%); revisit | Adopted |
+| [0092](0092-d1-injection-completeness.md) | 2026-12-24 | Trust test D1: injection completeness of the hunt (SNR >= 12, >= 5 transits: lower bound >= 90%) | Adopted |
+| [0093](0093-mask-width.md) | 2026-12-24 | Iterative-search mask width (A2 mask residuals): f = 1.5 vs 2.0 vs 3.0 | Adopted (v5 gate; D1 mark pending) |
+| [0094](0094-v5-flag-set.md) | 2026-12-24 | v5 vetting flag set: red-noise odd/even and secondary with DR25 occultation exemption, retuned transit-count flags | Adopted (v5 gate; A4 grade pending) |
+| [0095](0095-gate-known-signal-leaks.md) | 2026-12-24 | Gate: null-copy CANDIDATEs at the host's own catalogued period are leaks, excluded both sides | Adopted (v5 gate) |
+| [0096](0096-scorecard-one-card-per-object.md) | 2026-12-24 | Scorecard: one card per object; searches that disagree take the lowest tier | Adopted (code) |
+| [0005](0005-phase1-batch-glitch-map-peaks-formats.md) | 2026-12-14 | Phase 1 batch: glitch map, below-threshold peaks, standard package formats, dev worktree | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
+| [0006](0006-adaptive-biweight-detrending.md) | 2026-12-14 | Adaptive biweight detrending (switch off; recovery neutral) | Built, OFF; re-trialled as 0070 (index row added 2026-12-23 by tools/doc_check.py) |
+| [0007](0007-incomplete-checks-never-pass.md) | 2026-12-14 | A check that did not run never counts as passed; TRICERATOPS apertures for FFI-only stars | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
+| [0008](0008-evidence-standard.md) | 2026-12-14 | Evidence standard: when a signal may be reported outside the project | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
+| [0009](0009-triceratops-limb-darkening-patch.md) | 2026-12-14 | Local patch to TRICERATOPS 1.1.0: nearest-grid-point limb darkening | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
+| [0010](0010-wcs-difference-image-and-stellar-radius.md) | 2026-12-14 | Difference image located by WCS; stellar radius from Gaia DR3; no silent defaults | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
+| [0018](0018-0024-phase3-search-switches.md) | 2026-12-15 | 0018-0024 Phase 3: seven search switches | Proposed; one trial gate per switch (index row added 2026-12-23 by tools/doc_check.py) |
+| [0025](0025-0027-extra-scores.md) | 2026-12-15 | 0025-0027 Phase 4: extra scores, shadow only | Proposed (index row added 2026-12-23 by tools/doc_check.py) |
+| [0042](0042-a2-from-full-frame.md) | 2026-12-21 | A2 from the full-frame difference image when the 2-minute one cannot decide | Proposed (index row added 2026-12-23 by tools/doc_check.py) |
+| [0043](0043-rule-c-v4.md) | 2026-12-21 | Rule C for v4: stop the search where rule C itself stops | Proposed (index row added 2026-12-23 by tools/doc_check.py) |

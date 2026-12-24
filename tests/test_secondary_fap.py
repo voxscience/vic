@@ -23,6 +23,8 @@ def _lc(seed, P=7.3, t0=0.4, D=0.15, sec=0.0):
     return dict(t=t, r=r, sig=np.full(t.size, 5e-4), cx=np.zeros(t.size), cy=np.zeros(t.size)), P, t0, D
 
 def test_noise_passes_and_eclipse_fails(monkeypatch):
+    from vic import config as _c   # the tool reproduces the v1 (white-noise) S2 statistic; v5 / 0081 replace it
+    monkeypatch.setitem(_c.SWITCHES, "flags_v5_0094", False); monkeypatch.setitem(_c.SWITCHES, "flags_red_noise", False)
     import importlib.util, sys
     spec = importlib.util.spec_from_file_location("secondary_fap", ROOT / "tools" / "secondary_fap.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

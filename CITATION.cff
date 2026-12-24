@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Vic or its results, please cite it as below."
 title: "Vic: an independent search for transiting planets in public TESS light curves"
-version: 3.0.0rc1
-date-released: 2026-12-14
+version: 4.0.0a2
+date-released: 2026-12-24
 authors:
   - family-names: Carter
     given-names: R

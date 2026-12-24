@@ -3,8 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [4.0.0a2] - 2026-12-24
+Release candidate for the next hunt; production stays frozen until the trust standard passes (4 of 16 tests at this release).
 ### Changed
-- `tools/predict.py`, `tools/system_facts.py`: observing site set by `VIC_SITE="lat,lon,height_m,label"` (default Kitt Peak).
+- CANDIDATE rule uses LEO-Vetter false-alarm tests above red-noise SNR 8 (decision 0085); difference images measured per
+  transit in sky coordinates with a systematic floor (0077); vetting flags use red-noise statistics and the published
+  occultation exemption (0094); a second dip at P/2 that a planet can explain is no longer binary evidence (0087b); masks after
+  each found signal are 3 x its duration (0093).
+- Regression gate separates scrambled copies that keep the star's own catalogued signal from true false alarms (0095).
+### Added
+- Result of the first blind calibration (`docs/calibration/results/RESULT_0058.md`) and the EB/FA calibrations (0062).
 
 ## [4.0.0a1] - 2026-12-23
 First public release. Alpha: the screening is not yet calibrated against known false positives (see `calibration/`).
