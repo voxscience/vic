@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [4.0.0a3] - 2026-12-24
+Second release candidate; production stays frozen until the trust standard passes (7 of 16 tests pass at this export: A1, A4, A5, A6, B1, B3, C3).
+### Changed
+- Vetting sheets: the header depth is the review fit's depth with its error (the box depth on the fold is shown beside it);
+  stars without 2-minute pixel files get full-frame (TESScut) PRF difference images with a combined position and error ellipse
+  (decision 0016 method); the C2 pixel tests (0077, 0082) are measured by the running code when a package predates them.
+- Scorecard: the validated FPP level counts only from >= 20 TRICERATOPS runs, looked up per object (decision 0101).
+- Report-field and record-correlation checks (`tools/correlate.py`) cover superseded duplicate packages and the public records.
+### Added
+- `tools/reproduce.py`: recomputes every number in this README from the files in `docs/calibration/` without network access.
+- `tools/candidate_table.py`: the candidate list is written from the vetting-sheet files, so the two cannot disagree.
+
 ## [4.0.0a2] - 2026-12-24
 Release candidate for the next hunt; production stays frozen until the trust standard passes (4 of 16 tests at this release).
 ### Changed

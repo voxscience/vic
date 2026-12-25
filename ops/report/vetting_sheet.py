@@ -11,7 +11,7 @@ Adds what a TESS vetter or a TFOP SG1 observer looks for first, and what the old
  5. NEB table: every Gaia DR3 source within 2.5 arcmin bright enough to cause the signal, with the eclipse depth it would
     need (depth x flux ratio). Sources that would need > 100% are left out (they cannot cause it).
 Light curve: the pipeline's own (download_star -> prepare -> analyze), exactly as the search and check S5 use it."""
-import sys as _s; _s.path.insert(0, "/opt/vic/current")
+import os as _o, sys as _s; _s.path.insert(0, _o.environ.get("VIC_CODE", "/opt/vic/current"))   # VIC_CODE: a frozen worktree (trial runs)
 import sys, io, json, zipfile, time, pathlib, warnings, numpy as np, requests
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
@@ -125,6 +125,31 @@ def main():
         if pk: ver = json.load(open(pathlib.Path(localize(pk[0])) / "verification.json"))
     except Exception:
         ver = {}
+    if "diff_image_0077" not in ver or "aperture_0082" not in ver:
+        # C2: the stored package predates decisions 0077/0082; measure the pixel tests now with the running code, on the same
+        # signal (verify.run as the deep stage calls it; reporting only), and keep the result beside the sheet
+        try:
+            from vic import verify
+            from vic.analyze import stellar
+            rho_ = stellar({}, dict(rad=row["rad"], teff=row["teff"]))[1]
+            (outdir / f"TIC{tic}_pixel_tests").mkdir(exist_ok=True)
+            ver = verify.run(tic, row["ra"], row["dec"], row["sectors"], P, t0, D, max(prim["depth"], 1e-6), rho_, outdir / f"TIC{tic}_pixel_tests")
+            ver["_measured_for_sheet"] = True
+        except Exception as e:
+            print("pixel tests not measured:", repr(e)[:200])
+    ffi = None
+    if not any(f.get("kind") == "tpf" for f in ver.get("input_files", [])):
+        # C2 for stars without 2-minute target pixel files: PRF-fitted TESScut difference images (decision 0016, validated in
+        # docs/ops/ffi_validation.md), with the sky-frame combined position and its error from the sector scatter
+        try:
+            from vic import ffi_diff as _fd      # alias: a bare name here would shadow the module-level ffi_diff in main()
+            ffi = _fd.run(tic, row["ra"], row["dec"], P, t0, D, n_sectors=10)
+            b_ = ffi.get("best") or {}
+            ffi = dict(rule="0016", verdict=ffi["verdict"], best_sector=b_.get("sector"), best_offset_arcsec=b_.get("offset_arcsec"), best_quality=b_.get("quality"),
+                       aperture_sig=b_.get("aperture_sig"), halo_ratio=b_.get("halo_ratio"), combined=ffi.get("combined"), ghost=ffi.get("ghost"), far=ffi.get("far"),
+                       sectors=[{k: x.get(k) for k in ("sector", "offset_arcsec", "quality", "fit_snr", "aperture_sig")} for x in ffi["sectors"]], tried=ffi["tried"])
+        except Exception as e:
+            print("FFI difference images not measured:", repr(e)[:200]); ffi = None
 
     # difference image of the most recent usable sector (decision 0016/0042 method)
     img = None
@@ -140,26 +165,32 @@ def main():
 
     # the package of THIS signal: period within 0.1%, newest first (a star can have packages for other periods or older fits)
     fits_ = []
-    for fp in pathlib.Path("/var/lib/vic/outbox").glob(f"TIC{tic}_s*/evidence/fit.json"):
+    from vic.config import ROOT as _ROOT
+    for fp in (_ROOT / "outbox").glob(f"TIC{tic}_s*/evidence/fit.json"):
         try: j_ = json.load(open(fp))
         except Exception: continue
         if abs(j_.get("period", 0) / P - 1) < 1e-3: fits_.append((fp.stat().st_mtime, str(fp), j_))
     fits_.sort(reverse=True); f = fits_[0][2] if fits_ else {}
     fit_source = fits_[0][1].split("/outbox/")[1].split("/")[0] if fits_ else None
+    # B3/B4: the depth printed as THE depth is the review fit's (the quantity the checks used and every other record carries);
+    # this sheet's own box depth on its fold is shown beside it, labelled
+    dep_ppm, dep_err = (f["depth_ppm"], f["depth_err_ppm"]) if f.get("depth_ppm") and f.get("depth_err_ppm") else (prim["depth"] * 1e6, prim["err"] * 1e6)
     rs = f.get("rstar") or row["rad"]; k = np.sqrt(max(prim["depth"], 0))
     aR = (1 + k) / np.sin(np.pi * D / P) if D < P else None            # b = 0 approximation, from the total duration
-    info = dict(deepest_dip_phase=best[0], deepest_dip_sigma=best[1], s5_fap=s5, tic=tic, period=P, t0_btjd=t0, dur_h=D * 24, depth_ppm=prim["depth"] * 1e6, depth_err_ppm=prim["err"] * 1e6,
+    info = dict(deepest_dip_phase=best[0], deepest_dip_sigma=best[1], s5_fap=s5, tic=tic, period=P, t0_btjd=t0, dur_h=D * 24, depth_ppm=dep_ppm, depth_err_ppm=dep_err,
+                depth_source="review fit (package)" if f.get("depth_ppm") else "box fit on this sheet's fold", box_depth_ppm=prim["depth"] * 1e6, box_depth_err_ppm=prim["err"] * 1e6,
                 secondary_ppm=sec["depth"] * 1e6, secondary_err_ppm=sec["err"] * 1e6, secondary_3sigma_limit_ppm=sec_lim * 1e6,
                 tmag=row["tmag"], teff=row["teff"] or f.get("teff"), rstar=rs, rstar_source=f.get("rstar_source"),
                 logg=sp[2], ruwe=sp[0], contamination=sp[1], rp_re=f.get("rp_re"), rp_rs=f.get("rp_rs"),
                 flat_fraction=f.get("flat_fraction"), aR_b0=aR, rho_max_ratio=f.get("rho_max_ratio"),
-                fit_package=fit_source, neb=neb, n_gaia_2p5arcmin=len(gt) if gt else None, diff_sector=img and img["sector"])
+                fit_package=fit_source, neb=neb, n_gaia_2p5arcmin=len(gt) if gt else None, diff_sector=img and img["sector"],
+                diff_image_0077=ver.get("diff_image_0077"), aperture_0082=ver.get("aperture_0082"), pixel_tests_measured_for_sheet=bool(ver.get("_measured_for_sheet")), ffi_diff_0016=ffi)
 
     with PdfPages(outdir / f"TIC{tic}_VETTING_SHEET.pdf") as pdf:
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.text(0.05, 0.965, f"TIC {tic}: vetting sheet (planet candidate, not validated)", size=14, weight="bold")
-        fig.text(0.05, 0.945, f"P = {P:.6f} d   T0 = {t0 + 2457000:.5f} BJD_TDB   T14 = {D * 24:.2f} h   depth = {prim['depth'] * 1e6:.0f} +/- "
-                              f"{prim['err'] * 1e6:.0f} ppm   {len(np.unique(epoch[np.abs(ph * P) < D / 2]))} transits", size=8.5)
+        fig.text(0.05, 0.945, f"P = {P:.6f} d   T0 = {t0 + 2457000:.5f} BJD_TDB   T14 = {D * 24:.2f} h   depth = {dep_ppm:.0f} +/- {dep_err:.0f} ppm (review fit; "
+                              f"box on this fold {prim['depth'] * 1e6:.0f} +/- {prim['err'] * 1e6:.0f})   {len(np.unique(epoch[np.abs(ph * P) < D / 2]))} transits", size=8.5)
         r_ = lambda v, n: "n/a" if v is None else round(float(v), n)
         lines = [f"Host: Tmag {r_(row['tmag'], 2)}, Teff {r_(info['teff'], 0)} K, R* {r_(rs, 2)} Rsun ({info['rstar_source'] or 'TIC'}), log g {r_(sp[2], 2)}, "
                  f"Gaia DR3 RUWE {r_(sp[0], 2)}, TIC contamination ratio {r_(sp[1], 3)}",
@@ -216,11 +247,15 @@ def main():
                         if -0.5 < gx < img[key].shape[1] - 0.5 and -0.5 < gy < img[key].shape[0] - 0.5:
                             ax.plot(gx, gy, "wo", mfc="none", ms=6, mew=0.8); ax.text(gx + 0.3, gy + 0.3, str(n_), color="w", size=6)
                 d77 = (ver.get("diff_image_0077") or {}).get("ref", {}).get("wcs") if isinstance(ver, dict) else None
+                sky77 = str((ver.get("diff_image_0077") or {}).get("frame", "")).startswith("sky")
+                if not (d77 and "ex_px" in d77) and ffi and ffi.get("combined"):
+                    cb = ffi["combined"]; sky77 = True       # FFI combined position: arcsec east/north -> the 21" units used below
+                    d77 = dict(dx_px=cb["east_arcsec"] / 21.0, dy_px=cb["north_arcsec"] / 21.0, ex_px=cb["err_east"] / 21.0, ey_px=cb["err_north"] / 21.0)
                 if key == "dif" and d77 and "ex_px" in d77:
                     # combined source position of all sectors (decision 0077 v3) with its 1- and 3-sigma error ellipses
                     from matplotlib.patches import Ellipse
                     ddx, ddy, ea, eb = d77["dx_px"], d77["dy_px"], d77["ex_px"], d77["ey_px"]
-                    if str((ver.get("diff_image_0077") or {}).get("frame", "")).startswith("sky") and img["wcs"] is not None:
+                    if sky77 and img["wcs"] is not None:
                         # offsets are east/north in 21" units: map onto this cutout's pixel axes; the ellipse becomes a circle of the
                         # larger axis (its orientation is not carried across the frame change)
                         M = 3600.0 * np.asarray(img["wcs"].pixel_scale_matrix) / 21.0; ddx, ddy = np.linalg.solve(M, [ddx, ddy]); ea = eb = max(ea, eb)
@@ -230,9 +265,18 @@ def main():
                     ax.plot(sx, sy, "x", color="orange", ms=6)
                 ax.set_title(f"S{img['sector']} {ttl}" + (f", {img['n']} transits" if key == "dif" else ""), size=7)
                 ax.set_xticks([]); ax.set_yticks([])
-            fig.text(0.53, 0.385, "red +: target; circles: Gaia DR3 sources that could cause it (table); orange x and ellipses: source position, all sectors, 1 and 3 sigma (0077); 1 px = 21\"", size=5.5)
+            for k_, l_ in enumerate(("red +: target; circles: Gaia DR3 sources that could cause it (table); orange x and circles: source position,",
+                                    "all sectors, 1 and 3 sigma (0077 on 2-min pixels, or 0016 on TESScut); 1 px = 21\"")): fig.text(0.53, 0.393 - 0.0085 * k_, l_, size=5.2)
         apv = ver.get("aperture_0082") if isinstance(ver, dict) else None; d7 = ver.get("diff_image_0077") if isinstance(ver, dict) else None
-        if apv or d7:
+        if ffi:
+            cb = ffi.get("combined")
+            import textwrap as _tw
+            _t = (f"no 2-min pixel files: TESScut PRF difference images (0016; on-target injections 80/84 recovered): {ffi['verdict']}, best S{ffi['best_sector']} "
+                     f"{(ffi['best_offset_arcsec'] or 0):.1f}\" (fit quality {(ffi['best_quality'] or 0):.2f}); "
+                     + (f"all-sector position {cb['offset_arcsec']:.1f}\" +- {max(cb['err_east'], cb['err_north']):.1f}\" ({cb['n_sectors']} sectors); " if cb else "all-sector position: < 2 sectors pass the fit limits; ")
+                     + f"aperture test (ring minus core depth): {(ffi['aperture_sig'] or 0):+.1f} sigma")
+            for k_, l_ in enumerate(_tw.wrap(_t, 100)[:3]): fig.text(0.53, 0.376 - 0.0085 * k_, l_, size=5.2)
+        elif apv or d7:
             fig.text(0.53, 0.372, (f"difference image (0077): {d7['verdict']}, {d7.get('why', '')}; " if d7 else "")
                      + (f"aperture test (0082): {apv['verdict']}, {apv.get('why', '')}" if apv else ""), size=5.5)
         y0 = 0.35; fig.text(0.05, y0, "Nearby sources that could cause the signal (Gaia DR3, within 2.5 arcmin)", size=8.5, weight="bold"); y0 -= 0.017
@@ -244,8 +288,63 @@ def main():
         if not neb: fig.text(0.05, y0, "none: no Gaia DR3 source within 2.5 arcmin is bright enough" if gt else "Gaia did not answer", size=7)
         fig.text(0.05, 0.02, "Built by Vic from public TESS data (SPOC / TESScut, MAST) and Gaia DR3 (ESA). Reporting only; not a validation.", size=6)
         pdf.savefig(fig); plt.close(fig)
+        info["c3"] = transit_level_page(pdf, tic, lc, row, L, P, t0, D, prim)
     json.dump(info, open(outdir / f"TIC{tic}_vetting_sheet.json", "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in info.items() if k != "neb"}, default=float)); print(len(neb), "NEB candidates")
+
+C3_FLOOR = 0.15     # decision 0084: detrender systematic, 15% of the depth, added to the agreement error (fixed on dev CP/KP)
+
+
+def transit_level_page(pdf, tic, lc, row, L, P, t0, D, prim):
+    """Trust test C3, page 2: every individual transit, a second independent detrending (wotan biweight, window max(3 T14, 0.5 d),
+    Hippke et al. 2019) with the decision-0084 agreement rule, and the O-C diagram (shown; the O-C test is not calibrated, 0084)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+    import c3_check as C
+    from wotan import flatten
+    t, y, w = L["t"], L["r"], 1 / L["sig"] ** 2
+    tr = C.transit_times(t, y, w, P, t0, D); oc = C.oc_test(tr)
+    tb, fb, eb = C.bin10(lc); win = max(3 * D, 0.5)
+    trend = flatten(tb, fb, method="biweight", window_length=win, edge_cutoff=0.0, break_tolerance=0.5, return_trend=True)[1]
+    ok = np.isfinite(trend) & np.isfinite(fb) & (trend > 0)
+    d2, e2 = C.box(tb[ok], fb[ok] / trend[ok] - 1, (trend[ok] / eb[ok]) ** 2, P, t0, D)
+    d1, e1 = prim["depth"], prim["err"]
+    agree = abs(d2 - d1) / np.sqrt(e1 ** 2 + e2 ** 2 + (C3_FLOOR * max(d1, 0)) ** 2)
+    det = dict(vic_depth_ppm=d1 * 1e6, vic_err_ppm=e1 * 1e6, wotan_depth_ppm=d2 * 1e6, wotan_err_ppm=e2 * 1e6, wotan_window_d=win,
+               agreement_sigma=float(agree), passes=bool(agree < 3 and d2 / e2 >= 7))
+    ep = np.round((t - t0) / P).astype(int); near = np.abs(t - t0 - ep * P) < 2.5 * D
+    epochs = sorted(set(ep[near & (np.abs(t - t0 - ep * P) < D / 2)]))
+    fig = plt.figure(figsize=(8.27, 11.69))
+    fig.text(0.05, 0.965, f"TIC {tic}: transit-level checks (trust test C3)", size=14, weight="bold")
+    fig.text(0.05, 0.945, f"Second detrending (wotan biweight, window {win:.2f} d): depth {d2 * 1e6:.0f} +/- {e2 * 1e6:.0f} ppm vs Vic "
+             f"{d1 * 1e6:.0f} +/- {e1 * 1e6:.0f} ppm; difference {agree:.1f} sigma including a 15% detrender floor (decision 0084) -> "
+             f"{'agrees' if det['passes'] else 'DOES NOT AGREE'} (rule: < 3 sigma and SNR >= 7).", size=6.5, wrap=True)
+    nc = 6; nr = max(1, int(np.ceil(len(epochs) / nc))); nr_show = min(nr, 7); h = 0.62 / nr_show
+    lim = None
+    for i, e in enumerate(epochs[:nc * nr_show]):
+        ax = fig.add_axes([0.06 + (i % nc) * 0.155, 0.90 - (i // nc + 1) * h, 0.14, h * 0.70])
+        m = (ep == e) & near; hx = (t[m] - t0 - e * P) * 24
+        ax.plot(hx, y[m] * 1e6, ".", ms=1.5, color="0.5")
+        bx = binned(hx, y[m], w[m], np.linspace(-2.5 * D * 24, 2.5 * D * 24, 21)) if m.sum() > 10 else None
+        if bx is not None and len(bx): ax.plot(bx[:, 0], bx[:, 1] * 1e6, "o", ms=2, color="k")
+        ax.axvspan(-D * 12, D * 12, color="C1", alpha=0.12); ax.axhline(-d1 * 1e6, color="C3", lw=0.6)
+        lim = lim or (-4 * d1 * 1e6, 3 * d1 * 1e6); ax.set_ylim(lim)     # scaled to the transit; raw points beyond are clipped
+        x = next((z for z in tr if z.get("epoch") == e), None)
+        ax.set_title(f"E{e}" + (f": {x['depth_ppm']:.0f} ppm" if x and x.get("depth_ppm") is not None else ""), size=5.5)
+        ax.tick_params(labelsize=4.5)
+    if len(epochs) > nc * nr_show:
+        fig.text(0.06, 0.90 - nr_show * h - 0.012, f"{len(epochs) - nc * nr_show} more transits are listed with depths and times in the JSON.", size=6)
+    ax = fig.add_axes([0.08, 0.06, 0.86, 0.17])
+    oc_pts = [(z["epoch"], z["oc_min"], z["oc_err_min"]) for z in tr if z.get("oc_min") is not None and z.get("oc_err_min")]
+    if oc_pts:
+        a = np.array(oc_pts, float); ax.errorbar(a[:, 0], a[:, 1], a[:, 2], fmt="o", ms=3, color="k"); ax.axhline(0, color="0.6", lw=0.6)
+    ax.set_xlabel("epoch", size=7); ax.set_ylabel("O-C (minutes)", size=7); ax.tick_params(labelsize=6)
+    ax.set_title("O-C against the linear ephemeris, for inspection only.\nThe O-C test is NOT calibrated (decision 0084: it calls a timing "
+                 "variation on too many confirmed planets) and is not used for any grade.", size=6.5)
+    fig.text(0.05, 0.02, "Built by Vic from public TESS data (SPOC, MAST). Reporting only; not a validation.", size=6)
+    pdf.savefig(fig); plt.close(fig)
+    return dict(detrend=det, n_transits_shown=min(len(epochs), nc * nr_show), n_transits=len(epochs), transits=tr,
+                oc={k: v for k, v in oc.items() if k != "points"})
+
 
 if __name__ == "__main__":
     main()

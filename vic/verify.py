@@ -50,6 +50,12 @@ def diff_image(blob, P, t0, T14):
             cd = (3600.0 * wcs_.pixel_scale_matrix).tolist()
         except Exception:
             wpos = None
+    return diff_arrays(t, F, q, wpos, cd, P, t0, T14)
+
+
+def diff_arrays(t, F, q, wpos, cd, P, t0, T14):
+    """diff_image on arrays: t (BTJD at the target), F (cadence x row x col), q (quality, 0 = good), wpos (target pixel x, y or
+    None), cd (pixel -> arcsec east/north matrix or None). Used for 2-minute target pixel files and for TESScut FFI cutouts."""
     ok = np.isfinite(t) & (q == 0) & np.all(np.isfinite(F.reshape(len(F), -1)), axis=1)
     t, F = t[ok], F[ok]
     ph = (((t - t0) / P + 0.5) % 1 - 0.5) * P
@@ -124,6 +130,18 @@ def diff_image(blob, P, t0, T14):
                 dif=dif, oot=oot, n_in=int(n_in), n_transits=int(len(difs)), snr_peak=snr_peak, peak_dist_px=peak_dist, dx_peak=dxp, dy_peak=dyp, dx_src=float(dxs), dy_src=float(dys), snr_src=float(snr_s), dx_oot=dxo, dy_oot=dyo, target_from=src, target_xy=(float(tx), float(ty)), cd=cd,
                 brightest_xy=tuple(int(v) for v in np.unravel_index(np.nanargmax(oot), oot.shape)[::-1]))
 
+def di_row(s, r):
+    """One sector's stored difference-image record (verification.json diff_image)."""
+    return dict(sector=s, offset_arcsec=round(r["offset_px"] * 21, 1), dx_px=round(r["dx"], 3), dy_px=round(r["dy"], 3),
+                   diff_snr=round(r["snr"], 2), peak_on_target=r["peak_on_target"], target_from=r["target_from"],
+                   snr_peak=round(r["snr_peak"], 2), peak_dist_px=round(r["peak_dist_px"], 2),
+                   dx_peak=round(r["dx_peak"], 3), dy_peak=round(r["dy_peak"], 3), dx_src=round(r["dx_src"], 3), dy_src=round(r["dy_src"], 3),
+                   ap_small=[round(float(x), 7) for x in r["ap_depths"][:, 0]], ap_large=[round(float(x), 7) for x in r["ap_depths"][:, 3]],
+                   cd=[[round(v, 4) for v in row_] for row_ in r["cd"]] if r.get("cd") else None,
+                   snr_src=round(r["snr_src"], 2), dx_oot=round(r["dx_oot"], 3), dy_oot=round(r["dy_oot"], 3),
+                   target_xy=[round(v, 2) for v in r["target_xy"]], brightest_xy=list(r["brightest_xy"]))
+
+
 def run(tic, ra, dec, sectors, P, t0_btjd, T14_d, depth, rho, out_dir, mask_known=None):
     fetch._SECTORS = None
     plist = plan(tic, ra, dec, sectors)
@@ -194,14 +212,7 @@ def run(tic, ra, dec, sectors, P, t0_btjd, T14_d, depth, rho, out_dir, mask_know
         res["input_files"].append(dict(sector=s, kind="tpf", url=DL + u, sha256=hashlib.sha256(b).hexdigest(), bytes=len(b)))
         r = diff_image(b, P, t0_btjd, T14_d)
         if r:
-            di.append(dict(sector=s, offset_arcsec=round(r["offset_px"] * 21, 1), dx_px=round(r["dx"], 3), dy_px=round(r["dy"], 3),
-                           diff_snr=round(r["snr"], 2), peak_on_target=r["peak_on_target"], target_from=r["target_from"],
-                           snr_peak=round(r["snr_peak"], 2), peak_dist_px=round(r["peak_dist_px"], 2),
-                           dx_peak=round(r["dx_peak"], 3), dy_peak=round(r["dy_peak"], 3), dx_src=round(r["dx_src"], 3), dy_src=round(r["dy_src"], 3),
-                           ap_small=[round(float(x), 7) for x in r["ap_depths"][:, 0]], ap_large=[round(float(x), 7) for x in r["ap_depths"][:, 3]],
-                           cd=[[round(v, 4) for v in row_] for row_ in r["cd"]] if r.get("cd") else None,
-                           snr_src=round(r["snr_src"], 2), dx_oot=round(r["dx_oot"], 3), dy_oot=round(r["dy_oot"], 3),
-                           target_xy=[round(v, 2) for v in r["target_xy"]], brightest_xy=list(r["brightest_xy"])))
+            di.append(di_row(s, r))
             if best is None or r["snr"] > best[1]["snr"]: best = (s, r)
     res["diff_image"] = di
     res["diff_image_0077"] = diff_verdict_v3(di)       # recorded always (v3, 0077 amendment 6); decides only with switch diffimg_rule_0077 (deep.py)

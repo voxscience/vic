@@ -1,0 +1,962 @@
+{
+ "commit": "e92fa4f9b972",
+ "utc": "20261224T1415Z-e92fa4f9b972",
+ "passed": true,
+ "checks": {
+  "injection_recovery": {
+   "now": 0.14,
+   "baseline": 0.11,
+   "ok": true
+  },
+  "false_candidates": {
+   "now": 2,
+   "baseline": 1,
+   "ok": true
+  },
+  "completeness_snr_9_up": {
+   "now": 0.702,
+   "baseline": 0.441,
+   "ok": true
+  },
+  "escapes": {
+   "now": 1,
+   "baseline": 0,
+   "leaks_now": 12,
+   "leaks_baseline": 2,
+   "ok": true
+  },
+  "known_found": {
+   "now": 192,
+   "baseline": 168,
+   "ok": true
+  },
+  "known_kept": {
+   "now": 171,
+   "baseline": 125,
+   "ok": true
+  }
+ },
+ "five": {
+  "completeness": [
+   {
+    "snr": "0-5",
+    "injected": 265,
+    "detected": 0,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.0037593984962406017
+   },
+   {
+    "snr": "5-7",
+    "injected": 23,
+    "detected": 0,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.041666666666666664
+   },
+   {
+    "snr": "7-8",
+    "injected": 12,
+    "detected": 4,
+    "recovered": 0,
+    "C": 0.0,
+    "lo": 0.0,
+    "hi": 0.07692307692307693
+   },
+   {
+    "snr": "8-9",
+    "injected": 12,
+    "detected": 5,
+    "recovered": 2,
+    "C": 0.16666666666666666,
+    "lo": 0.08581251457797337,
+    "hi": 0.29880287003741124
+   },
+   {
+    "snr": "9-10",
+    "injected": 8,
+    "detected": 4,
+    "recovered": 1,
+    "C": 0.125,
+    "lo": 0.04881553646890875,
+    "hi": 0.2845177968644246
+   },
+   {
+    "snr": "10-12",
+    "injected": 13,
+    "detected": 7,
+    "recovered": 4,
+    "C": 0.3076923076923077,
+    "lo": 0.1973147582628954,
+    "hi": 0.4455423845942475
+   },
+   {
+    "snr": "12-15",
+    "injected": 17,
+    "detected": 11,
+    "recovered": 9,
+    "C": 0.5294117647058824,
+    "lo": 0.41011937236996937,
+    "hi": 0.6454361831855863
+   },
+   {
+    "snr": "15-20",
+    "injected": 18,
+    "detected": 17,
+    "recovered": 13,
+    "C": 0.7222222222222222,
+    "lo": 0.6071067883986702,
+    "hi": 0.8139458431802772
+   },
+   {
+    "snr": "20-30",
+    "injected": 17,
+    "detected": 11,
+    "recovered": 8,
+    "C": 0.47058823529411764,
+    "lo": 0.3545638168144138,
+    "hi": 0.5898806276300307
+   },
+   {
+    "snr": "30-100",
+    "injected": 62,
+    "detected": 59,
+    "recovered": 56,
+    "C": 0.9032258064516129,
+    "lo": 0.859031099921159,
+    "hi": 0.9346196937296347
+   },
+   {
+    "snr": ">100",
+    "injected": 53,
+    "detected": 48,
+    "recovered": 41,
+    "C": 0.7735849056603774,
+    "lo": 0.7113415051297762,
+    "hi": 0.825695531907261
+   }
+  ],
+  "outcomes": {
+   "no_detection": 264,
+   "recovered": 134,
+   "masked_out": 66,
+   "below_threshold": 19,
+   "vetted_out:matches-known-object": 12,
+   "vetted_out:secondary": 2,
+   "vetted_out:one-transit-dominates": 1,
+   "vetted_out:odd/even": 1,
+   "alias:P/2": 1
+  },
+  "scramble": {
+   "copies": 488,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 127,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 147,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 72,
+     "candidates": 1,
+     "per_1000": 2.0491803278688523
+    },
+    {
+     "snr": "10-12",
+     "tces": 143,
+     "candidates": 1,
+     "per_1000": 2.0491803278688523
+    },
+    {
+     "snr": "12-15",
+     "tces": 120,
+     "candidates": 2,
+     "per_1000": 4.098360655737705
+    },
+    {
+     "snr": "15-20",
+     "tces": 85,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "20-30",
+     "tces": 63,
+     "candidates": 7,
+     "per_1000": 14.344262295081966
+    },
+    {
+     "snr": "30-100",
+     "tces": 38,
+     "candidates": 2,
+     "per_1000": 4.098360655737705
+    },
+    {
+     "snr": ">100",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 26.639344262295083
+  },
+  "invert": {
+   "copies": 100,
+   "bins": [
+    {
+     "snr": "0-5",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "5-7",
+     "tces": 0,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "7-8",
+     "tces": 22,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "8-9",
+     "tces": 28,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "9-10",
+     "tces": 21,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "10-12",
+     "tces": 21,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "12-15",
+     "tces": 26,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "15-20",
+     "tces": 13,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "20-30",
+     "tces": 11,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": "30-100",
+     "tces": 7,
+     "candidates": 0,
+     "per_1000": 0.0
+    },
+    {
+     "snr": ">100",
+     "tces": 1,
+     "candidates": 0,
+     "per_1000": 0.0
+    }
+   ],
+   "total_per_1000": 0.0
+  },
+  "known": {
+   "objects": 210,
+   "found": 192,
+   "kept": 171,
+   "lost": [
+    {
+     "obj": "TOI-5552.01",
+     "tic": 3224605,
+     "P": 28.6503406883569,
+     "why": "search stopped at rank 4: next peak (P=0.921 d) spectrum SNR 6.4 < stop limit 7.3, although this planet's box SNR at its period is 30.6",
+     "detail": {
+      "stop": {
+       "rank": 4,
+       "period": 0.9211509454192346,
+       "snr": 6.396409034729004,
+       "sde": 4.825020504830965,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 30.65,
+       "depth_ppm": 6079.1,
+       "dur_h": 3,
+       "n_transits": 5
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 3
+     }
+    },
+    {
+     "obj": "TOI-5552.02",
+     "tic": 3224605,
+     "P": 11.867021936911689,
+     "why": "search stopped at rank 4: next peak (P=0.921 d) spectrum SNR 6.4 < stop limit 7.3, although this planet's box SNR at its period is 7.9",
+     "detail": {
+      "stop": {
+       "rank": 4,
+       "period": 0.9211509454192346,
+       "snr": 6.396409034729004,
+       "sde": 4.825020504830965,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 7.93,
+       "depth_ppm": 907.5,
+       "dur_h": 3,
+       "n_transits": 13
+      },
+      "baseline_d": 1846.4,
+      "n_signals": 3
+     }
+    },
+    {
+     "obj": "TOI-6833.01",
+     "tic": 4610830,
+     "P": 8.2616616,
+     "why": "found only at the 2P alias (16.5246 d) as WEAK",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 16.524592432170433,
+      "alias": 2
+     }
+    },
+    {
+     "obj": "TOI-5701.01",
+     "tic": 43276438,
+     "P": 15.0764899,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 12.8",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 12.79,
+       "depth_ppm": 514.9,
+       "dur_h": 5,
+       "n_transits": 11
+      },
+      "baseline_d": 1523.5,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-1723.01",
+     "tic": 71431780,
+     "P": 13.7270395,
+     "why": "flags systematic-period (odd_even_sig=0.20, odd_even_diff=0.02, secondary_sig=1.86, rp_re=3.24, dur_ratio=0.81, centroid_sig=0.40, max_single_frac=0.18)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 13.726930501369123,
+      "snr": 30.38586972078172,
+      "snr_pink": 23.926775031627027,
+      "sde": 9.902988165030026,
+      "flags": "systematic-period"
+     }
+    },
+    {
+     "obj": "TOI-5043.01",
+     "tic": 75522633,
+     "P": 3.8027513,
+     "why": "second dip train (binary evidence): repeat-of-earlier-signal: P=3.80749 d found again after masking, at phase -0.411 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.802768817449824,
+      "snr": 130.2266977602117,
+      "snr_pink": 50.41934869963495,
+      "sde": 8.391859050085033,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6537.01",
+     "tic": 80384677,
+     "P": 3.6477926,
+     "why": "below CANDIDATE limit: red-noise SNR 7.9 <= 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.647798086889655,
+      "snr": 9.537542558737218,
+      "snr_pink": 7.865984924680339,
+      "sde": 11.624497210037562,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2888.01",
+     "tic": 80713983,
+     "P": 4.21865204607513,
+     "why": "search ended at rank 1: 0 points left after masking (< 500); this planet's box SNR at its period is 39.4",
+     "detail": {
+      "stop": {
+       "rank": 1,
+       "reason": "0 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 39.38,
+       "depth_ppm": 6278.7,
+       "dur_h": 2,
+       "n_transits": 22
+      },
+      "baseline_d": 782.8,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-3339.01",
+     "tic": 86021841,
+     "P": 3.7465541,
+     "why": "flags secondary (odd_even_sig=2.45, odd_even_diff=0.07, secondary_sig=11.05, rp_re=12.75, dur_ratio=0.69, centroid_sig=3.38, max_single_frac=0.07)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.746523658478042,
+      "snr": 89.83251481038229,
+      "snr_pink": 71.11475287387846,
+      "sde": 9.3337056132644,
+      "flags": "secondary"
+     }
+    },
+    {
+     "obj": "TOI-3113.01",
+     "tic": 94346376,
+     "P": 3.1339232,
+     "why": "below CANDIDATE limit: LEO-Vetter false-alarm tests: FA:unphysical_duration",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.1347047725694543,
+      "snr": 29.946374912245858,
+      "snr_pink": 19.645866161082132,
+      "sde": 9.030281055442925,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-512.02",
+     "tic": 119292328,
+     "P": 20.2749388,
+     "why": "too weak: best box SNR 3.8 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 3.82,
+       "depth_ppm": 144.1,
+       "dur_h": 1,
+       "n_transits": 9
+      },
+      "baseline_d": 2577.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-6461.01",
+     "tic": 123133954,
+     "P": 4.064628,
+     "why": "search ended at rank 1: 0 points left after masking (< 500); this planet's box SNR at its period is 9.9",
+     "detail": {
+      "stop": {
+       "rank": 1,
+       "reason": "0 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 9.88,
+       "depth_ppm": 2830.8,
+       "dur_h": 1,
+       "n_transits": 6
+      },
+      "baseline_d": 24.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1434.01",
+     "tic": 138588540,
+     "P": 29.871852972519793,
+     "why": "below CANDIDATE limit: LEO-Vetter false-alarm tests: FA:non_unique, FA:unphysical_duration",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 29.871698483062616,
+      "snr": 23.90573830947778,
+      "snr_pink": 11.582010319010406,
+      "sde": 9.536626321242043,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-2048.01",
+     "tic": 159873822,
+     "P": 13.7905315,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 14.2",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 14.15,
+       "depth_ppm": 897.7,
+       "dur_h": 3,
+       "n_transits": 11
+      },
+      "baseline_d": 1713.3,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-5387.01",
+     "tic": 166086403,
+     "P": 2.8037514,
+     "why": "too weak: best box SNR 5.2 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 5.15,
+       "depth_ppm": 29.0,
+       "dur_h": 3,
+       "n_transits": 75
+      },
+      "baseline_d": 1683.1,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-6551.01",
+     "tic": 166527623,
+     "P": 6.9593972138038,
+     "why": "search ended at rank 3: 0 points left after masking (< 500); this planet's box SNR at its period is 15.9",
+     "detail": {
+      "stop": {
+       "rank": 3,
+       "reason": "0 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 15.86,
+       "depth_ppm": 5229.4,
+       "dur_h": 8,
+       "n_transits": 14
+      },
+      "baseline_d": 2549.5,
+      "n_signals": 3
+     }
+    },
+    {
+     "obj": "TOI-7055.01",
+     "tic": 167227214,
+     "P": 3.12904756214867,
+     "why": "flags odd/even (odd_even_sig=4.70, odd_even_diff=0.14, secondary_sig=0.00, rp_re=17.40, dur_ratio=0.90, centroid_sig=4.72, max_single_frac=0.30)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.1293384037191116,
+      "snr": 80.15316681986282,
+      "snr_pink": 78.4453233248262,
+      "sde": 14.245432017374362,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-7911.01",
+     "tic": 167902377,
+     "P": 15.524401880904618,
+     "why": "1 transit(s) in the data at P=15.524 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 21.41,
+       "depth_ppm": 1779.5,
+       "dur_h": 5,
+       "n_transits": 1
+      },
+      "baseline_d": 1469.1,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-1066.01",
+     "tic": 201604954,
+     "P": 4.606184,
+     "why": "search ended at rank 1: 0 points left after masking (< 500); this planet's box SNR at its period is 19.0",
+     "detail": {
+      "stop": {
+       "rank": 1,
+       "reason": "0 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 19.01,
+       "depth_ppm": 6994.7,
+       "dur_h": 5,
+       "n_transits": 26
+      },
+      "baseline_d": 2547.2,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-2259.01",
+     "tic": 219501568,
+     "P": 16.5899262763607,
+     "why": "flags duration-vs-star (odd_even_sig=0.77, odd_even_diff=0.10, secondary_sig=2.15, rp_re=4.30, dur_ratio=0.21, centroid_sig=1.98, max_single_frac=0.19)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 16.589767818167264,
+      "snr": 21.693812960305504,
+      "snr_pink": 15.872149406113572,
+      "sde": 14.401173847530414,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-1870.01",
+     "tic": 230375747,
+     "P": 2.76339168970877,
+     "why": "second dip train (binary evidence): repeat-of-earlier-signal: P=2.76286 d found again after masking, at phase -0.472 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.7633822944048503,
+      "snr": 288.93890134772454,
+      "snr_pink": 255.52093375426668,
+      "sde": 58.19001135368649,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-1559.01",
+     "tic": 241040309,
+     "P": 3.4648951,
+     "why": "flags duration-vs-star (odd_even_sig=0.55, odd_even_diff=0.06, secondary_sig=2.83, rp_re=9.38, dur_ratio=0.13, centroid_sig=0.59, max_single_frac=0.09)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 3.4648921158616575,
+      "snr": 19.917832630555473,
+      "snr_pink": 19.917832630555473,
+      "sde": 16.205856356193646,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6328.01",
+     "tic": 249884767,
+     "P": 16.672227,
+     "why": "1 transit(s) in the data at P=16.672 d; 3 required",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 23.21,
+       "depth_ppm": 5796.3,
+       "dur_h": 2,
+       "n_transits": 1
+      },
+      "baseline_d": 1845.0,
+      "n_signals": 2
+     }
+    },
+    {
+     "obj": "TOI-5216.01",
+     "tic": 256561562,
+     "P": 1.8951273,
+     "why": "search ended at rank 1: 0 points left after masking (< 500); this planet's box SNR at its period is 38.3",
+     "detail": {
+      "stop": {
+       "rank": 1,
+       "reason": "0 points left after masking (< 500)"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 38.34,
+       "depth_ppm": 2970.3,
+       "dur_h": 3,
+       "n_transits": 139
+      },
+      "baseline_d": 810.4,
+      "n_signals": 1
+     }
+    },
+    {
+     "obj": "TOI-993.01",
+     "tic": 259353953,
+     "P": 1.4635019,
+     "why": "flags odd/even (odd_even_sig=4.46, odd_even_diff=0.26, secondary_sig=0.30, rp_re=5.74, dur_ratio=0.32, centroid_sig=3.17, max_single_frac=0.03)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.4605990555238342,
+      "snr": 38.406153467598905,
+      "snr_pink": 34.69358909130017,
+      "sde": 10.093987835537707,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-2904.01",
+     "tic": 267536225,
+     "P": 7.5010022,
+     "why": "second dip train (binary evidence): repeat-of-earlier-signal: P=3.75051 d found again after masking, at phase +0.494 of the earlier signal: second dip train (binary evidence) (was CANDIDATE)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.5010366406009314,
+      "snr": 23.05671610742695,
+      "snr_pink": 21.414399609827473,
+      "sde": 21.07575673146204,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-6659.01",
+     "tic": 272768631,
+     "P": 7.312090962195565,
+     "why": "below CANDIDATE limit: LEO-Vetter false-alarm tests: FA:bad_fit",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 7.301670107793227,
+      "snr": 11.201315490928685,
+      "snr_pink": 10.609542844410493,
+      "sde": 4.073794687248805,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-795.01",
+     "tic": 278895705,
+     "P": 8.760976217828196,
+     "why": "flags duration-vs-star (odd_even_sig=0.88, odd_even_diff=0.09, secondary_sig=2.61, rp_re=2.85, dur_ratio=0.21, centroid_sig=0.92, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 8.76097869993959,
+      "snr": 19.71651753524327,
+      "snr_pink": 18.655811235331633,
+      "sde": 29.41692138089155,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6652.01",
+     "tic": 283884522,
+     "P": 3.8388774,
+     "why": "search slots used up (5 signals) before reaching it; box SNR 8.0",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 7.98,
+       "depth_ppm": 164.0,
+       "dur_h": 8,
+       "n_transits": 17
+      },
+      "baseline_d": 1845.3,
+      "n_signals": 5
+     }
+    },
+    {
+     "obj": "TOI-5775.01",
+     "tic": 289666986,
+     "P": 2.4369467,
+     "why": "flags duration-vs-star (odd_even_sig=0.32, odd_even_diff=0.04, secondary_sig=2.70, rp_re=5.76, dur_ratio=2.38, centroid_sig=11.20, max_single_frac=0.13)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.4361601250512828,
+      "snr": 18.703110488473982,
+      "snr_pink": 14.802853116920074,
+      "sde": 16.221107138769018,
+      "flags": "duration-vs-star"
+     }
+    },
+    {
+     "obj": "TOI-6318.01",
+     "tic": 292852583,
+     "P": 5.8310296,
+     "why": "search stopped at rank 4: next peak (P=2.004 d) spectrum SNR 6.4 < stop limit 7.3, although this planet's box SNR at its period is 9.9",
+     "detail": {
+      "stop": {
+       "rank": 4,
+       "period": 2.0043940505791005,
+       "snr": 6.418650150299072,
+       "sde": 1.9029090061210707,
+       "reason": "limit"
+      },
+      "found": false,
+      "best_box": {
+       "snr": 9.94,
+       "depth_ppm": 1302.2,
+       "dur_h": 1,
+       "n_transits": 11
+      },
+      "baseline_d": 1845.0,
+      "n_signals": 3
+     }
+    },
+    {
+     "obj": "TOI-6655.02",
+     "tic": 304690618,
+     "P": 12.958774379784295,
+     "why": "below CANDIDATE limit: LEO-Vetter false-alarm tests: FA:non_unique, FA:chi",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 12.958740467384786,
+      "snr": 13.951144657145525,
+      "snr_pink": 8.022257676067683,
+      "sde": 6.442926384765173,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-362.01",
+     "tic": 305048116,
+     "P": 14.2337615300677,
+     "why": "found only at the P/2 alias (7.1169 d) as CANDIDATE",
+     "detail": {
+      "found": true,
+      "verdict": "CANDIDATE",
+      "period": 7.11685173836455,
+      "alias": 0.5
+     }
+    },
+    {
+     "obj": "TOI-3210.01",
+     "tic": 318668441,
+     "P": 2.2364485,
+     "why": "flags secondary,too-large(EB?),variable-star (odd_even_sig=0.54, odd_even_diff=0.03, secondary_sig=5.81, rp_re=24.01, dur_ratio=0.57, centroid_sig=0.78, max_single_frac=0.05)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 2.2364365717967924,
+      "snr": 59.09958508264422,
+      "snr_pink": 39.98537701760142,
+      "sde": 4.556051095167526,
+      "flags": "secondary,too-large(EB?),variable-star"
+     }
+    },
+    {
+     "obj": "TOI-3207.01",
+     "tic": 320994166,
+     "P": 4.0996864,
+     "why": "flags odd/even,too-large(EB?) (odd_even_sig=5.81, odd_even_diff=0.11, secondary_sig=0.00, rp_re=22.35, dur_ratio=1.20, centroid_sig=3.82, max_single_frac=0.07)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.099597831521752,
+      "snr": 131.74913552759338,
+      "snr_pink": 109.13522365098851,
+      "sde": 10.535779281110603,
+      "flags": "odd/even,too-large(EB?)"
+     }
+    },
+    {
+     "obj": "TOI-5282.01",
+     "tic": 329346586,
+     "P": 1.392516,
+     "why": "flags odd/even (odd_even_sig=4.19, odd_even_diff=0.32, secondary_sig=1.85, rp_re=8.99, dur_ratio=0.45, centroid_sig=1.57, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.3925033659204182,
+      "snr": 27.03545215432701,
+      "snr_pink": 26.24608688960517,
+      "sde": 23.906476289199173,
+      "flags": "odd/even"
+     }
+    },
+    {
+     "obj": "TOI-5158.01",
+     "tic": 337647366,
+     "P": 4.7464485,
+     "why": "too weak: best box SNR 4.5 at the known period (search stops below 7.3)",
+     "detail": {
+      "found": false,
+      "best_box": {
+       "snr": 4.46,
+       "depth_ppm": 2049.5,
+       "dur_h": 2,
+       "n_transits": 4
+      },
+      "baseline_d": 23.0,
+      "n_signals": 0
+     }
+    },
+    {
+     "obj": "TOI-5582.01",
+     "tic": 392064198,
+     "P": 4.51125,
+     "why": "below CANDIDATE limit: red-noise SNR 7.8 <= 8.0",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 4.511213956666164,
+      "snr": 11.10343941576999,
+      "snr_pink": 7.79950950811507,
+      "sde": 9.35081120964493,
+      "flags": ""
+     }
+    },
+    {
+     "obj": "TOI-5019.01",
+     "tic": 420829332,
+     "P": 1.090295,
+     "why": "flags odd/even (odd_even_sig=6.89, odd_even_diff=0.34, secondary_sig=0.00, rp_re=10.58, dur_ratio=0.60, centroid_sig=4.83, max_single_frac=0.04)",
+     "detail": {
+      "found": true,
+      "verdict": "WEAK",
+      "period": 1.0886804547134623,
+      "snr": 42.534375369274244,
+      "snr_pink": 39.65909588914216,
+      "sde": 8.519978289761331,
+      "flags": "odd/even"
+     }
+    }
+   ]
+  },
+  "runtime": {
+   "searches": 1288,
+   "search_s": 7253.2,
+   "s_per_search": 5.631,
+   "part4_s": 7282
+  }
+ }
+}

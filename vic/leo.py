@@ -9,6 +9,7 @@ FA = ("weak", "invalid_transits", "bad_shape", "non_unique", "chases", "dmm", "s
       "unphysical_duration", "asymmetric", "chi", "data_gapped")
 FP = ("odd_even", "vshaped", "large", "secondary")
 TIMEOUT_S = 180
+NOISE_CAP = 2.0      # decision 0100: weight 1/4 of a typical sector (inverse-variance), fixed before any population result
 
 def star_dict(rad, teff):
     """Main-sequence star as in analyze.stellar, 10% errors; approximate TESS limb darkening as in truth.py."""
@@ -22,12 +23,48 @@ def compute(tic, rank, t, r, sig, P, t0, D, star):
     import warnings; warnings.filterwarnings("ignore")
     from leo_vetter.main import TCELightCurve
     from leo_vetter import thresholds as T
-    f = 1.0 + np.asarray(r, float)
-    tlc = TCELightCurve(tic, np.asarray(t, float), f, f, np.asarray(sig, float), P, t0, D, planetno=rank)
+    t, r, sig = np.asarray(t, float), np.asarray(r, float), np.asarray(sig, float)
+    from .config import SWITCHES
+    if SWITCHES.get("leo_noise_0100"):
+        # decision 0100: LEO-Vetter scales every single-transit SNR by one global white noise (main.get_SES_MES: sig_w is the
+        # weighted std of the whole light curve), so a sector several times noisier than the rest turns its ordinary scatter
+        # into large single-event SNRs (TOI-421.02: one sector at 1181 ppm per 10 min against ~330 elsewhere gave SES -9.8 and
+        # -5.9 and failed CHI). LEO is given only sectors whose noise is within NOISE_CAP of the star's median sector noise;
+        # a sector above it carries under 1/NOISE_CAP**2 of a typical sector's weight in Vic's weighted search.
+        lv = np.unique(sig[np.isfinite(sig) & (sig > 0)])
+        if len(lv) > 1:
+            keep = sig <= NOISE_CAP * np.median(lv)
+            if keep.sum() >= 100: t, r, sig = t[keep], r[keep], sig[keep]
+    f = 1.0 + r
+    tlc = TCELightCurve(tic, t, f, f, sig, P, t0, D, planetno=rank)
     tlc.compute_flux_metrics(star, verbose=False)
+    if SWITCHES.get("leo_noise_0100") and not np.isfinite(tlc.metrics.get("transit_aic", np.nan)):
+        _fixed_b_fallback(tlc, star)
     m = {k: (float(v) if np.ndim(v) == 0 else None) for k, v in tlc.metrics.items()}
     hit = {case: [n for n in names if bool(getattr(T, n)(m, T._default_thresholds)[0])] for case, names in (("FA", FA), ("FP", FP))}
     return m, bool(hit["FA"]), bool(hit["FP"]), [f"FA:{n}" for n in hit["FA"]] + [f"FP:{n}" for n in hit["FP"]]
+
+def _fixed_b_fallback(tlc, star):
+    """Decision 0100 (b): when LEO-Vetter's free-b transit fit does not converge (lmfit stops at its evaluation limit; seen for a
+    near-grazing small planet, TOI-421.02, b = 0.94 in the archive), its bad_fit test fails the signal for a failed optimiser, not
+    for a bad fit. Use instead the best of the same model with b held at 0.1, 0.3, 0.5, 0.7 or 0.9 (LEO's own starting grid),
+    which has one free parameter fewer, so its chi-square and AIC against the straight line are conservative. Vic's own code
+    calling LEO-Vetter's public model; marked transit_fit_fallback = 1 in the stored metrics."""
+    from lmfit import minimize
+    from leo_vetter.models import TransitModel
+    if not (tlc.dep > 0): return
+    sel = tlc.fit_tran; best = None
+    for b in (0.1, 0.3, 0.5, 0.7, 0.9):
+        rp = np.sqrt(tlc.dep); sn = np.sin(tlc.dur * np.pi / tlc.per) ** 2
+        tm = TransitModel(tlc.per, tlc.epo, rp, np.sqrt(((1 + rp) ** 2 - b ** 2 * (1 - sn)) / sn), b, star["u1"], star["u2"], tlc.zpt)
+        tm.params["per"].set(min=0.9 * tlc.per, max=1.1 * tlc.per); tm.params["epo"].set(min=tlc.epo - 0.1 * tlc.per, max=tlc.epo + 0.1 * tlc.per)
+        tm.params["b"].vary = False; tm.params["RpRs"].max = 1
+        fit = minimize(tm.residual, tm.params, args=(tlc.time[sel], tlc.flux[sel], tlc.flux_err[sel]))
+        if fit.success and (best is None or fit.redchi < best.redchi): best = fit
+    if best is None: return
+    tlc.metrics["transit_chisqr"] = best.redchi; tlc.metrics["transit_aic"] = best.aic; tlc.metrics["transit_fit_fallback"] = 1.0
+    for k in ("per", "epo", "RpRs", "aRs", "b", "zpt"): tlc.metrics[f"transit_{k}"] = best.params[k].value
+
 
 def _alarm(*_): raise TimeoutError(f"LEO metrics took longer than {TIMEOUT_S} s")
 

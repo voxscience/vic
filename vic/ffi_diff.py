@@ -105,7 +105,8 @@ def cutout(ra, dec, sector):
         t = np.asarray(d["TIME"], float) - np.asarray(d["TIMECORR"], float); F = np.asarray(d["FLUX"], float); q = np.asarray(d["QUALITY"], int)
         x, y = WCS(h[2].header).celestial.world_to_pixel_values(ra, dec)
         out = dict(cam=int(h[0].header["CAMERA"]), ccd=int(h[0].header["CCD"]), x=float(x), y=float(y),
-                   col=float(h[1].header.get("1CRV4P", 1000)) + float(x), row=float(h[1].header.get("2CRV4P", 1000)) + float(y))
+                   col=float(h[1].header.get("1CRV4P", 1000)) + float(x), row=float(h[1].header.get("2CRV4P", 1000)) + float(y),
+                   cd=(3600.0 * WCS(h[2].header).celestial.pixel_scale_matrix).tolist())
     ok = np.isfinite(t) & np.all(np.isfinite(F.reshape(len(F), -1)), axis=1) & (F.reshape(len(F), -1).sum(1) != 0)
     t, F, q = t[ok], F[ok], q[ok]
     if len(t) < 50: return None
@@ -199,7 +200,23 @@ def sector_row(s, c, P, t0, T14, others=(), images=None, expect=None):
     im = diff(c, P, t0, T14, others)
     if im is None: return None
     if images is not None: images[s] = dict(dif=im["dif"], err=im["err"], oot=im["oot"], meta=np.array([c[k] for k in ("x", "y", "cam", "ccd", "col", "row")] + [im["n"], im["n_bad"]], float))
-    return dict(sector=s, **measure(c["x"], c["y"], im, Prf(s, c["cam"], c["ccd"], c["col"], c["row"]), expect))
+    return dict(sector=s, cd=c.get("cd"), **measure(c["x"], c["y"], im, Prf(s, c["cam"], c["ccd"], c["col"], c["row"]), expect))
+
+
+def combined_position(rows, q=None, snr=None):
+    """Source position of the dimming from all sectors whose PRF fit passes the quality and SNR limits, in the sky frame
+    (arcsec east, north of the target): each sector's fitted pixel offset is turned to the sky with that cutout's own WCS (sectors
+    on different cameras point their pixel axes differently: L31), then averaged. The 1-sigma error per axis is the sector-to-sector
+    scatter / sqrt(n) (Bryson et al. 2013 sec. 5 combine per-quarter offsets; with no per-sector fit error, the scatter is the
+    measured error). Needs >= 2 such sectors; None otherwise."""
+    use = [r for r in rows if r.get("cd") and r["quality"] >= (QUALITY_MIN if q is None else q) and r["fit_snr"] >= (SNR_MIN if snr is None else snr)]
+    if len(use) < 2: return None
+    en = np.array([np.asarray(r["cd"], float) @ np.array([r["dx"], r["dy"]], float) for r in use])
+    m, e = en.mean(axis=0), en.std(axis=0, ddof=1) / np.sqrt(len(use))
+    e = np.maximum(e, 1.0)          # floor 1" (0.05 px), chosen so two agreeing sectors cannot claim sub-arcsecond precision (project choice)
+    off = float(np.hypot(*m)); sig = float(off / np.hypot(*(e * m / max(off, 1e-9)))) if off > 0 else 0.0
+    return dict(east_arcsec=round(float(m[0]), 2), north_arcsec=round(float(m[1]), 2), err_east=round(float(e[0]), 2), err_north=round(float(e[1]), 2),
+                offset_arcsec=round(off, 2), offset_sigma=round(sig, 2), n_sectors=len(use), sectors=[r["sector"] for r in use])
 
 def run(tic, ra, dec, P, t0, T14, others=(), sectors=None, n_sectors=MAX_SECTORS, images=None, expect=None):
     """t0 in BJD - 2457000, T14 in days. images: dict that receives each sector's images."""
@@ -208,7 +225,7 @@ def run(tic, ra, dec, P, t0, T14, others=(), sectors=None, n_sectors=MAX_SECTORS
         if len(rows) >= n_sectors or len(tried) >= 3 * n_sectors: break
         tried.append(s); c = cutout(ra, dec, s); r = c and sector_row(s, c, P, t0, T14, others, images, expect)
         if r: rows.append(r)
-    return dict(verdict(rows), sectors=rows, tried=tried, seconds=round(time.time() - t1, 1))
+    return dict(verdict(rows), sectors=rows, combined=combined_position(rows), tried=tried, seconds=round(time.time() - t1, 1))
 
 # ---------- SPOC DV ----------
 def parse_dv(b, P, name="", tol=0.003):

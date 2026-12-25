@@ -9,7 +9,7 @@ sys.path.insert(0, str(_p.Path(__file__).resolve().parents[1]))
 
 
 def draw(i):
-    rng = np.random.default_rng(20270101 + i)
+    rng = np.random.default_rng(int(os.environ.get("C1_SEED_BASE", 20270101)) + i)     # 0098: fresh draw = new base
     rp = rng.uniform(0.02, 0.12); b = rng.uniform(0, 0.9); rho = 10 ** rng.uniform(-0.7, 0.7)     # g/cm3 (Sun 1.41)
     P = rng.uniform(2, 10); snr = rng.uniform(15, 60); u1, u2 = 0.36 + rng.normal(0, 0.05), 0.30 + rng.normal(0, 0.05)
     return dict(i=i, rp=rp, b=b, rho=rho, P=P, snr=snr, u1=u1, u2=u2, seed=int(rng.integers(1 << 30)))
@@ -32,7 +32,8 @@ def run(out, shard, nsh, n=60):
         try:
             o = physfit.fit(t, r, np.full(len(t), noise), x["P"], t0, dur, x["rp"] ** 2, teff=5700, rho_cat=x["rho"], exp_min=2.0, seed=1, conv=os.environ.get("C1_CONV"))
             rec.update(rp_rs=o.get("rp_rs"), b_95=o.get("b_95"), rho_ratio_95=o.get("rho_ratio_95"), rho_ratio=o.get("rho_ratio"),
-                       converged=o.get("converged"), autocorr_steps=o.get("autocorr_steps"), rhat_max=o.get("rhat_max"), ess_min=o.get("ess_min"), error=o.get("error"))
+                       converged=o.get("converged"), autocorr_steps=o.get("autocorr_steps"), rhat_max=o.get("rhat_max"), ess_min=o.get("ess_min"), error=o.get("error"),
+                       ess_bulk=o.get("ess_bulk"), ess_tail=o.get("ess_tail"), n_distinct_starts=o.get("n_distinct_starts"), convergence_rule=o.get("convergence_rule"), sampler=o.get("sampler"))
         except Exception as e: rec["error"] = repr(e)[:200]
         with open(outp, "a") as f: f.write(json.dumps(rec, default=float) + "\n")
 

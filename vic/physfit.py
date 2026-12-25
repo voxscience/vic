@@ -42,6 +42,79 @@ def _split_rhat_ess(chain, tau):
     ess = chain.shape[0] * chain.shape[1] / np.asarray(tau)
     return float(np.nanmax(rhat)), float(np.nanmin(ess))
 
+V3_K, V3_PARAMS = 4, (0, 1, 2, 3, 4)       # ensembles; diagnosed parameters: t0, dP, Rp/R*, b, log10 rho (the reported quantities)
+
+
+def _v3_draws(sampler, tau):
+    """One ensemble as one chain for R-hat: discard 2 tau, thin by tau (walkers of one ensemble are not independent; emcee docs
+    'Autocorrelation analysis'), flatten in step order so the split halves are early and late draws."""
+    t_ = int(np.ceil(np.nanmax(tau)))
+    return sampler.get_chain(discard=2 * t_, thin=max(1, t_), flat=True)
+
+
+def _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p, u2p, t, nwalkers, rho_cat):
+    """Decision 0098 (C1): V3_K independent ensembles, each started at a different optimum of the multi-start search (the K best
+    distinct in b; repeats of the best if fewer), sampled until every ensemble is longer than 50 of its own autocorrelation times;
+    converged when the rank-normalised split-R-hat across ensembles is <= 1.01 and bulk and tail ESS >= 400 for every reported
+    parameter (Vehtari et al. 2021 sec. 3-4, computed with ArviZ). The thresholds are those Vehtari et al. set for >= 4 independent
+    chains, which ensembles are and walkers are not (L45)."""
+    import arviz as az, emcee
+    nd = len(best); per = max(2 * nd + 2, nwalkers // 2)
+    sols = sorted(sols, key=lambda z: -z[0]); starts = []
+    for _, x in sols:
+        if all(abs(x[3] - y[3]) > 0.05 for y in starts): starts.append(x)
+        if len(starts) == V3_K: break
+    while len(starts) < V3_K: starts.append(best)
+    samplers, states = [], []
+    for k, x0 in enumerate(starts):
+        st = x0 + tiny * rng.standard_normal((per, nd))
+        for i in range(per):
+            while not np.isfinite(lnprob(st[i])): st[i] = x0 + tiny * rng.standard_normal(nd)
+        sm = emcee.EnsembleSampler(per, nd, lnprob, moves=[(emcee.moves.DEMove(), 0.8), (emcee.moves.DESnookerMove(), 0.2)])
+        sm.random_state = np.random.RandomState(seed * 100 + k).get_state(); samplers.append(sm); states.append(st)
+    converged, rh, ess_b, ess_t, taus = False, np.inf, 0.0, 0.0, None
+    while samplers[0].iteration < max_steps:
+        states = [sm.run_mcmc(st, nsteps, progress=False) for sm, st in zip(samplers, states)]
+        taus = [sm.get_autocorr_time(tol=0) for sm in samplers]
+        if not all(np.all(np.isfinite(tt)) and sm.iteration > 50 * np.nanmax(tt) for sm, tt in zip(samplers, taus)): continue
+        dr = [_v3_draws(sm, tt) for sm, tt in zip(samplers, taus)]; n = min(len(d) for d in dr)
+        if n < 50: continue
+        arr = np.stack([d[-n:][:, V3_PARAMS] for d in dr])                    # (chains, draws, params)
+        rh = max(float(az.rhat(arr[:, :, j], method="rank")) for j in range(arr.shape[2]))
+        ess_b = min(float(az.ess(arr[:, :, j], method="bulk")) for j in range(arr.shape[2]))
+        ess_t = min(float(az.ess(arr[:, :, j], method="tail", prob=(0.05, 0.95))) for j in range(arr.shape[2]))   # Vehtari 2021: 5% and 95% quantiles
+        if rh <= 1.01 and ess_b >= 400 and ess_t >= 400: converged = True; break
+    ok = taus is not None and all(np.all(np.isfinite(tt)) for tt in taus)
+    ch = np.concatenate([_v3_draws(sm, tt) if ok else sm.get_chain(discard=sm.iteration // 2, flat=True) for sm, tt in zip(samplers, taus or [None] * V3_K)])
+    out = _summarise(ch, P, u1p, u2p, t, rho_cat)
+    out.update(sampler=f"emcee {V3_K} ensembles x {per} walkers x {samplers[0].iteration} steps", converged=converged,
+               autocorr_steps=float(max(np.nanmax(tt) for tt in taus)) if ok else None, rhat_max=rh, ess_min=min(ess_b, ess_t),
+               ess_bulk=ess_b, ess_tail=ess_t, n_distinct_starts=len({round(float(x[3]), 2) for x in starts}),
+               acceptance=float(np.mean([np.mean(sm.acceptance_fraction) for sm in samplers])),
+               convergence_rule="0098 (K=4 ensembles, rank-normalised split-R-hat <= 1.01, bulk and tail ESS >= 400; ArviZ)")
+    return out
+
+
+def _summarise(ch, P, u1p, u2p, t, rho_cat):
+    """Posterior summary from flat samples (same quantities and rules as the single-ensemble path in fit)."""
+    rp_, b_, lrho_ = ch[:, 2], ch[:, 3], ch[:, 4]
+    Pp = P + ch[:, 1]; a = _a_rs(10 ** lrho_, Pp)
+    sin_i = np.sqrt(1 - (b_ / a) ** 2)
+    t14 = Pp / np.pi * np.arcsin(np.clip(np.sqrt(np.clip((1 + rp_) ** 2 - b_ ** 2, 0, None)) / (a * sin_i), 0, 1)) * 24
+    q = lambda v: [float(np.percentile(v, 50)), float(np.percentile(v, 16)), float(np.percentile(v, 84))]
+    out = dict(n_points=int(len(t)), rp_rs=q(rp_), b=q(b_), rho_star_cgs=q(10 ** lrho_), t14_h=q(t14), a_rs=q(a),
+               p_grazing=float(np.mean(b_ + rp_ > 1)), ld_prior=[u1p, u2p])
+    out["b_95"] = [float(np.percentile(b_, 2.5)), float(np.percentile(b_, 97.5))]
+    out["b_constrained"] = bool(out["b_95"][0] > 0.05)
+    if not out["b_constrained"]:
+        out["b_note"] = f"b not constrained from below: b < {out['b_95'][1]:.2f} (97.5%); density depends on b and is a range"
+    out["rho_95"] = [float(np.percentile(10 ** lrho_, 2.5)), float(np.percentile(10 ** lrho_, 97.5))]
+    if rho_cat:
+        ratio = 10 ** lrho_ / rho_cat; out["rho_ratio"] = q(ratio)
+        out["rho_ratio_95"] = [float(np.percentile(ratio, 2.5)), float(np.percentile(ratio, 97.5))]
+    return out
+
+
 def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, nsteps=2000, burn=1000, exp_min=10.0, seed=1, max_steps=40000, conv=None):
     """t in days (BTJD), r = relative flux - 1, sig errors. Returns a dict of posterior summaries."""
     import emcee
@@ -77,12 +150,13 @@ def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, 
     # start left 2 of 48 walkers stranded in a low-probability grazing mode (tests 2026-12-23), which biased p_grazing and
     # inflated the autocorrelation time.
     from scipy.optimize import minimize
-    best, bestv = None, -np.inf
+    best, bestv, sols = None, -np.inf, []
     for b_try in (0.1, 0.4, 0.7, 0.9, 1.0):
         for rp_mult in (1.0, 1.5, 2.5):
             x0 = p0.copy(); x0[3] = min(b_try, 0.99 * (1 + rp0 * rp_mult)); x0[2] = rp0 * rp_mult
             if not np.isfinite(lnprob(x0)): continue
             r_ = minimize(lambda x: -lnprob(x), x0, method="Nelder-Mead", options=dict(maxiter=4000, xatol=1e-7, fatol=1e-3))
+            if np.isfinite(-r_.fun): sols.append((-r_.fun, r_.x))
             if np.isfinite(-r_.fun) and -r_.fun > bestv: best, bestv = r_.x, -r_.fun
     if best is None: return dict(error="no finite starting point")
     tiny = np.array([1e-4 * dur_d, 1e-6 * dur_d / nep, 1e-3 * rp0, 1e-3, 1e-3, 1e-3, 1e-3, 1e-2])
@@ -93,6 +167,8 @@ def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, 
     # `nsteps` until the chain is longer than 50 integrated autocorrelation times and the estimate changed by < 1%, up to max_steps.
     # Differential-evolution moves (Ter Braak 2006; Nelson et al. 2014; emcee 3 docs "Moves") mix far faster than the default
     # stretch move on the strongly correlated b / Rp/R* / density posterior of a transit (tau ~ 900-2200 steps with stretch).
+    if conv == "v3":
+        return _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p, u2p, t, nwalkers, rho_cat)
     sampler = emcee.EnsembleSampler(nwalkers, len(p0), lnprob, moves=[(emcee.moves.DEMove(), 0.8), (emcee.moves.DESnookerMove(), 0.2)])
     sampler.random_state = np.random.RandomState(seed).get_state()     # reproducible: same data and seed give the same chain
     state, old_tau, converged, tau = start, np.inf, False, np.full(len(p0), np.nan)

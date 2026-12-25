@@ -98,6 +98,38 @@ def b3_fields(pkg, fit, sig):
     return out
 
 
+def public_records(pub, c, cards):
+    """B4 for the public records (PUBLIC_REPO=<checkout of the public repository>): each vetting sheet JSON and each row of
+    candidates/README.md must refer to the object's current signal (the scorecard card's signal id), with period within 1e-4
+    relative (or the printed rounding) and depth within 1 sigma of the review fit."""
+    out = {}
+    def ref(tic, P):
+        for cd in cards.values():
+            if cd["tic"] == tic and abs(cd["period"] / P - 1) < 1e-3: return cd
+        return None
+    def fit(sid):
+        r = c.execute("select fit from reviews where signal_id=?", (sid,)).fetchone(); return json.loads(r[0]) if r else None
+    for js in sorted(glob.glob(str(pub / "candidates" / "vetting_sheets" / "*_vetting_sheet.json"))):
+        d = json.load(open(js)); tic = int(d["tic"]); cd = ref(tic, d["period"]); key = "public sheet " + _p.Path(js).name
+        if cd is None: out[key] = [("scorecard", "card for this object", False, None)]; continue
+        sid = int(str(d.get("fit_package", "")).split("_s")[-1] or 0); f = fit(cd["signal_id"]) or {}
+        dep, err = (f.get("depth_ppm") or f.get("depth", 0) * 1e6), (f.get("depth_err_ppm") or f.get("depth_err", 0) * 1e6)
+        out[key] = [("public sheet", "signal id = card's", sid == cd["signal_id"], f"{sid} vs {cd['signal_id']}"),
+                    ("public sheet", "period", bool(f) and abs(d["period"] / f["period"] - 1) <= PREL, f"{d['period']} vs {f.get('period')}"),
+                    ("public sheet", "depth within 1 sigma", bool(f) and abs(d["depth_ppm"] - dep) <= max(err, 1e-9), f"{d['depth_ppm']:.0f} vs {dep:.0f}+-{err:.0f}")]
+    rd = pub / "candidates" / "README.md"
+    if rd.exists():
+        for line in open(rd):
+            m = re.match(r"\| TIC (\d+) \| ([\d.]+) \| (\d+) ± (\d+) \|", line)
+            if not m: continue
+            tic, P, dep = int(m[1]), float(m[2]), float(m[3]); cd = ref(tic, P); key = f"public candidate list TIC {tic}"
+            if cd is None: out[key] = [("scorecard", "card for this object", False, None)]; continue
+            f = fit(cd["signal_id"]) or {}; fd = f.get("depth_ppm") or f.get("depth", 0) * 1e6; fe = f.get("depth_err_ppm") or f.get("depth_err", 0) * 1e6
+            out[key] = [("public candidate list", "period (printed 5 decimals)", bool(f) and abs(P - f["period"]) <= 0.5e-5 + PREL * P, f"{P} vs {f.get('period')}"),
+                        ("public candidate list", "depth within 1 sigma (printed rounding)", bool(f) and abs(dep - fd) <= max(fe, 1e-9) + 0.5, f"{dep:.0f} vs {fd:.0f}+-{fe:.0f}")]
+    return out
+
+
 def main():
     assert "/var/lib/vic" not in str(ROOT), "run on a snapshot, never the live root"
     c = sqlite3.connect(f"file:{ROOT / 'state' / 'vic.db'}?mode=ro", uri=True)
@@ -112,6 +144,8 @@ def main():
             sr = c.execute("select odd_even_sig, secondary_sig, centroid_sig, max_single_frac from signals where id=?", (sid,)).fetchone()
             res[pkg.name] = ([("signals table", "row for this signal id (the vetting numbers' source)", False, sid)] if sr is None else
                              b3_fields(pkg, json.loads(r[0]), dict(zip(("odd_even_sig", "secondary_sig", "centroid_sig", "max_single_frac"), sr))))
+    if os.environ.get("PUBLIC_REPO"):
+        res.update(public_records(_p.Path(os.environ["PUBLIC_REPO"]), c, cards))
     n = len(res); okp = [k for k, v in res.items() if all(x[2] for x in v)]
     L = ["# B3 report fields" if os.environ.get("B3") else "# B4 data correlation", "", f"Packages: {n}; fully consistent: {len(okp)} ({len(okp) / max(n, 1):.1%}). Pass mark: 100%.",
          "Reference: the review fit in the database (period, depth, depth error), which the checks use.", "",

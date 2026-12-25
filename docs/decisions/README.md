@@ -78,6 +78,11 @@ Entries are numbered and never edited after acceptance; a reversal is a new entr
 | [0094](0094-v5-flag-set.md) | 2026-12-24 | v5 vetting flag set: red-noise odd/even and secondary with DR25 occultation exemption, retuned transit-count flags | Adopted (v5 gate; A4 grade pending) |
 | [0095](0095-gate-known-signal-leaks.md) | 2026-12-24 | Gate: null-copy CANDIDATEs at the host's own catalogued period are leaks, excluded both sides | Adopted (v5 gate) |
 | [0096](0096-scorecard-one-card-per-object.md) | 2026-12-24 | Scorecard: one card per object; searches that disagree take the lowest tier | Adopted (code) |
+| [0097](0097-search-redetrend.md) | 2026-12-24 | Re-fit the trend after each found signal is masked (A2 root cause: median bias) | Development |
+| [0098](0098-c1-independent-ensembles.md) | 2026-12-24 | C1: 4 independent ensembles, rank-normalised R-hat and bulk/tail ESS (replaces 0089 statistic) | Proposed; fresh draw running |
+| [0099](0099-a3-scope.md) | 2026-12-24 | A3 scope: >= 3 transits; defect test with listed causes; A3b rate >= 95% (lower bound >= 90%) | Adopted |
+| [0100](0100-leo-noise-and-fit-fallback.md) | 2026-12-24 | LEO-Vetter on noise-homogeneous sectors; fixed-b fallback when its transit fit does not converge | Development |
+| [0101](0101-c4-twenty-runs.md) | 2026-12-24 | C4: the validated FPP level counts only from >= 20 TRICERATOPS runs (object rule) | ADOPTED (next gate) |
 | [0005](0005-phase1-batch-glitch-map-peaks-formats.md) | 2026-12-14 | Phase 1 batch: glitch map, below-threshold peaks, standard package formats, dev worktree | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
 | [0006](0006-adaptive-biweight-detrending.md) | 2026-12-14 | Adaptive biweight detrending (switch off; recovery neutral) | Built, OFF; re-trialled as 0070 (index row added 2026-12-23 by tools/doc_check.py) |
 | [0007](0007-incomplete-checks-never-pass.md) | 2026-12-14 | A check that did not run never counts as passed; TRICERATOPS apertures for FFI-only stars | Accepted (index row added 2026-12-23 by tools/doc_check.py) |

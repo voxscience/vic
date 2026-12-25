@@ -223,6 +223,11 @@ def analyze(tic, d, meta, row, known, keep_work=False):
                             sde=float(sde_spec[i]), verdict=verdict, **{k: v[k] for k in v if k != "flags"},
                             flags=",".join(v["flags"]), **({"_work": work} if keep_work else {})))
         work = mask(work, P, t0, D, MASK_FACTOR); long_ += P > cap
+        if SWITCHES.get("search_redetrend_0097"):
+            # decision 0097 (A2): the trend was fitted with this signal's transits in it; a running median pulled down by in-transit
+            # points leaves a broad false dip about half an orbit away that the next search finds (TOI-1916.01). Fit the trend again
+            # to the points that remain (all found transits removed), as Wotan recommends (Hippke et al. 2019 sec. 5.4)
+            work = redetrend(work, P, t0, D, MASK_FACTOR)
     res.setdefault("stop", dict(rank=rank, reason=f"signal slots used up ({rank - long_} short, {long_} long; max {MAX_SIGNALS})"))   # record only (A1)
     # Lone dips: long-period planets with a single transit in the data.
     q = pc(); singles = single_events(work, SINGLE_SNR); tm["single"] += pc() - q

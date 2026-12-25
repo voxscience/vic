@@ -65,6 +65,8 @@ harmonic_prewhiten = false        # decision 0064: remove coherent stellar varia
 uniqueness_gate = false           # decision 0068: model-shift uniqueness (LEO MS1-MS3) replaces SDE >= 8 in the CANDIDATE rule
 leo_fa_gate = true             # 0071 ADOPTED 2026-12-23: LEO-Vetter false-alarm tests replace SDE >= 8 in the CANDIDATE rule
 leo_fa_gate_0085 = true        # 0085 (adopted 2026-12-24, v5 gate): CANDIDATE at red-noise SNR > 8 with the LEO FA suite except chases, or SNR > 20
+leo_noise_0100 = false  # 0100 (development): LEO-Vetter gets only sectors with noise <= 2x the star median sector noise
+search_redetrend_0097 = false  # 0097 (development): re-fit the trend after each found signal is masked, before the next search
 mask_wide_0093 = true          # 0093 (adopted 2026-12-24, v5 gate; D1 multi-planet mark pending): iterative-search mask 3 x box duration instead of 1.5
 flags_v5_0094 = true           # 0094 (adopted 2026-12-24, v5 gate): v5 flag set (red-noise odd/even 10%, secondary with DR25 occultation exemption, retuned transit-count flags)
 repeat_0087b = true            # 0087b (adopted 2026-12-24, v5 gate; population mark pending): second dip at P/2 with two dips per orbit, or occultation albedo (2-sigma) <= 1, is not binary evidence

@@ -19,8 +19,7 @@ for mf in sorted(glob.glob(str(ROOT / "outbox" / "*" / "manifest.json"))):
     rep = pkg / "evidence" / "REPORT.md" if (pkg / "evidence" / "REPORT.md").exists() else pkg / "REPORT.md"
     if not r or not s or not rep.exists(): skipped += 1; print("skip", pkg.name, "no review/signal row or no REPORT.md"); continue
     f = json.loads(r[2])
-    if "rho_max_ratio" not in f:          # fit stored before decision 0059: its decision used the old rule; it needs a re-review
-        stale.append(pkg.name); continue
+    if "rho_max_ratio" not in f: stale.append(pkg.name)   # fit stored before decision 0059: rendered with the old rule's quantity (B3)
     reasons = [x for x in (r[1] or "").split("; ") if x]
     md = render_report(r[0], sid, f, reasons, dict(zip(cols, s)))
     if md != rep.read_text(encoding="utf-8"):
@@ -28,4 +27,4 @@ for mf in sorted(glob.glob(str(ROOT / "outbox" / "*" / "manifest.json"))):
         if not dry:
             rep.with_name(f"REPORT.md.before-{commit}").write_text(rep.read_text(encoding="utf-8"), encoding="utf-8"); rep.write_text(md, encoding="utf-8")
 print(f"packages {n}; re-rendered {changed}{' (dry run)' if dry else ''}; skipped {skipped}; "
-      f"fit stored before decision 0059 (needs tools/rereview.py, not a re-render): {len(stale)}")
+      f"of them fits stored before decision 0059, printed with that rule's quantity: {len(stale)}")

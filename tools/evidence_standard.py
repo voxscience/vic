@@ -42,8 +42,8 @@ CRITERIA = [
  # GOLD needs a measured stellar radius (TIC or Gaia DR3), never the 1 Rsun fallback (decision 0010)
  ("S4", "planet radius (Earth radii) from a measured stellar radius",
         lambda e: None if not e["rstar_known"] else le(e["rp"], 8), lambda e: le(e["rp"], 22)),
- ("A1", "TRICERATOPS (Giacalone et al. 2021): validated level gold, likely planet silver",
-        lambda e: None if num(e["fpp"]) is None else (e["fpp"] < 0.015 and e["nfpp"] < 1e-3),
+ ("A1", "TRICERATOPS (Giacalone et al. 2021): validated level (mean of >= 20 runs, 0101) gold, likely planet silver",
+        lambda e: None if num(e["fpp"]) is None else (e["fpp"] < 0.015 and e["nfpp"] < 1e-3 and e.get("fpp_runs", 0) >= 20),
         lambda e: None if num(e["fpp"]) is None else (e["fpp"] < 0.5 and e["nfpp"] < 1e-3)),
  # GOLD needs the difference signal to peak on the target pixel in every usable sector and the target located from
  # the image WCS (2026-12-14: the brightest-pixel assumption measured a brighter neighbour on TIC 29778632).
@@ -130,6 +130,13 @@ for m in mans:
         sj = json.load(open(secf))
         if abs(sj.get("period", 0) / m["period"] - 1) < 0.001 and sj.get("n_null", 0) >= 1000: sec_fap = sj.get("fap"); break
     pt = v.get("per_transit", {}); a = arch.get(sid, {})
+    # decision 0101 (trust test C4): an FPP at the validated level counts only from >= 20 TRICERATOPS runs (the FPP of one run
+    # scatters; Giacalone et al. 2021 report the mean and spread of repeated runs); the deep stage's 5-run mean is a screen
+    # The 20-run result belongs to the object (star and period within 0.1%, as in 0096), so an earlier search of the same object uses it
+    fpp20 = {}
+    for f20 in sorted((STATE / "fpp20").glob(f"TIC{tic}_*/triceratops_fpp.json")):
+        j20 = json.load(open(f20))
+        if j20.get("period") and abs(j20["period"] / m["period"] - 1) < 0.001 and len(j20.get("runs") or []) >= 20: fpp20 = j20; break
     fd = c.execute("select verdict, quality, detail from ffi_diff where signal_id=? and source='signal' order by id desc limit 1", (sid,)).fetchone()
     ffi_on = None
     if fd:
@@ -141,7 +148,8 @@ for m in mans:
              min_half_snr=min(v["first_half"]["snr"], v["second_half"]["snr"]) if "first_half" in v else None,
              sector_p=f.get("sector_consistency_p"), odd_even=s[0], secondary=s[1],
              sap_ratio=(v["SAP_FLUX"]["snr"] / v["PDCSAP_FLUX"]["snr"]) if "SAP_FLUX" in v and v["PDCSAP_FLUX"]["snr"] else None,
-             rp=f.get("rp_re"), fpp=num(d.get("FPP")), nfpp=num(d.get("NFPP")), diff_sigma=v.get("diff_image_offset_sigma"),
+             rp=f.get("rp_re"), fpp=fpp20.get("FPP_mean", num(d.get("FPP"))), nfpp=fpp20.get("NFPP_mean", num(d.get("NFPP"))),
+             fpp_runs=len(fpp20.get("runs") or []) if fpp20 else (5 if num(d.get("FPP")) is not None else 0), diff_sigma=v.get("diff_image_offset_sigma"),
              diff_peak_all=(lambda s: bool(s) and s.split("/")[0] == s.split("/")[1] and s.split("/")[1] != "0")(
                  v.get("diff_image_sectors_peak_on_target") or ""),
              diff_wcs=v.get("diff_image_target_from") == "wcs",

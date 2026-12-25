@@ -41,3 +41,10 @@ Known TOIs found 192 (168), kept 171 (125). Escapes: 13 null-copy CANDIDATEs, 12
 0095), 1 clean (baseline 0 clean after the baseline-lookup fix): TIC 171160885 scrambled copy, P 50.42 d, SNR 38.5, on a host
 whose TOI-3713.02 is a single-transit object with no catalogued period (likely that real signal; leak rule cannot match it).
 Switch turned on in config for the regression gate. Pending marks stay open (listed in each record) and can revert the switch.
+
+## Mark 4: A4 on the v5 population run (15:06 UTC; ~/rule-root-popv5, 79cd6d7 with all v5 switches = release candidate e92fa4f)
+1,306 CP/KP found at the TOI period (both parts): rejected by any flag 39 = 2.99% (95% 2.25-3.88%); incl. repeat demotion 40 =
+3.06% (upper 3.97%). Holdout alone: 13/397 = 3.27% (upper 5.16%); incl. repeat 14/397 (upper 5.46%). Per flag, all <= 1.01%
+(odd/even 0.54%, secondary 0.31%, variable-star 0.84%, too-large 0.54%). Under decision 0091 (upper <= 5%) -> A4 PASS on the
+combined population; the holdout-only bound alone would be UNRESOLVED (smaller n). Earlier runs on the same measure: release
+candidate 0071 (~/rule-root-pop) 5.06%, pop3 (0081 + 0087) 3.91%.

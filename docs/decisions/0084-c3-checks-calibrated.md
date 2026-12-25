@@ -29,3 +29,15 @@ Judged on data not used here (the C3 holdout is spent): the CP/KP of the next po
   multi-planet systems include true timing variations, so a CP/KP label does not make every timing signal false.
 - Next learning loop (not yet decided): per-transit errors from a fit including a local slope and spot-crossing tolerance
   (Holczer et al. 2016 §3 handle outliers with a robust fit); compare against the published TTV catalogue to separate real TTVs.
+
+## Amendment 1 (2026-12-24 19:15 UTC, before any held-out result): held-out data = injected planets
+The planned held-out data (CP/KP confirmed after the 0083 freeze, plus the B2 sample) cannot reach the mark: the TOI catalogue
+holds 18 CP/KP outside the 0083 population (none with a period), and B2 has 44; a <= 2% one-sided upper bound needs >= 149
+planets with no failure. Following Kepler DR25 (Coughlin et al. 2017; Christiansen et al. 2020: injected transits are the
+planet truth set for vetting), the grade uses the D1 injection copies (decision 0092; hosts ops/calibration/sample_d1.preregistered.json,
+seed stream 20270105) that the unchanged search recovered at the injected period with verdict CANDIDATE: the signals that would
+get a sheet. Selection rule fixed in tools/c3_inject.py select() (all such copies, no sampling). Checks run at the recovered
+ephemeris with the floor 0.15 and SNR >= 7 (detrend) and timing errors x 3 (O-C, the best development scale), p <= 1e-3.
+Marks unchanged: each check fails <= 2% (one-sided 95% upper bound). Injected planets have no timing variations, so the O-C rate
+is measured without the real-TTV confusion noted above. Tool: tools/c3_inject.py, commit a63b792, sha256 cfb91f5cc986f6698f38d4c6c5550f9ad4d38c59d44284220df748940a8fdc02. The D1 file is hashed
+when D1 completes, before this runs. The B2 CP/KP are graded too when B2 finishes (reported, not the deciding set).

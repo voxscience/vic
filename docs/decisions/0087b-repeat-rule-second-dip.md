@@ -26,3 +26,10 @@ Known TOIs found 192 (168), kept 171 (125). Escapes: 13 null-copy CANDIDATEs, 12
 0095), 1 clean (baseline 0 clean after the baseline-lookup fix): TIC 171160885 scrambled copy, P 50.42 d, SNR 38.5, on a host
 whose TOI-3713.02 is a single-transit object with no catalogued period (likely that real signal; leak rule cannot match it).
 Switch turned on in config for the regression gate. Pending marks stay open (listed in each record) and can revert the switch.
+
+## Mark 1 result (16:49 UTC): PASS
+Counterfactual: the 299 population TOIs with any repeat involvement in either population run, re-searched with the v5 code
+minus repeat_0087b (~/rule-root-cf87b), paired with the v5 population run. TFOP FPs (247): CANDIDATE 10 -> 13 (3 only with
+0087b, 0 only without; one-sided McNemar p = 0.125 >= 0.05) -> mark 1 PASS. Confirmed planets (52): 14 -> 35 (21 vs 0,
+p = 5e-7). Mark 2 (with 0093): CP/KP mask-residual demotions 1 (TOI-1916.01, a mislabelled phase-0.48 broad dip, A2 open)
+and repeat demotions of CP/KP 1 (<= 3) -> PASS except that one case.

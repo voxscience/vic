@@ -16,3 +16,9 @@ ess_min and the rule used.
 ## Pass marks (fixed now)
 Re-run the same 60 simulations (same seeds): (1) converged under 0089 >= 57/60 (95%); (2) coverage still inside the 99%
 acceptance bands of 0079 for all three quantities. Then the 7 candidate fits are re-run and C1 is judged on them.
+
+## Result (15:06 UTC): mark 1 FAIL, coverage PASS
+60 simulations, 60 fitted, 44 converged by the v2 rule (N > 50 tau, split-R-hat <= 1.01, ESS >= 400) < 57 required -> mark 1
+FAIL. Coverage within the 0079 99% bands: Rp/R* 68% interval 42/60, b 95% 56/60, density 95% 57/60 -> PASS. C1 stays open:
+the sampler needs longer chains or a reparameterisation before C1 can pass (next: diagnose the 16 unconverged fits).
+Correction (L45): the code ORs the old criterion with v2, so "44 converged" overstates; by the 0089 rule alone 27/60.

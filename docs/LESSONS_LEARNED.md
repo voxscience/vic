@@ -227,3 +227,59 @@ period; tests/test_scorecard_dedupe.py). Worse: 4 objects get different tiers fr
 SILVER/BRONZE; e.g. TIC 288390777 P 55.23 d GOLD on one search, BRONZE on S1 on the other, and its GOLD card had status
 CHECKS_INCOMPLETE). Such an object takes the lowest tier seen and is marked tier_unstable. Live cards: 197 cards = 148 objects;
 GOLD 12 cards -> 6 reproducible objects. Counts quoted from now on are of objects.
+
+**L44. A status line that reports intent instead of a process lies.** The digest printed "B2 armed" for hours from the mere
+absence of ~/m3/release.deployed; the B2 waiter (go.sh) was not running at all (found 14:2x UTC at the v5 release step, before
+any time was lost: the release had not deployed yet). *Enforced:* ~/m3/st now checks the process (pgrep) and prints
+"NOT RUNNING"; every "armed" claim names the process it checked.
+
+**L45. "Converged" under rule v2 was an OR with the old rule.** vic/physfit.py sets converged=True when either the old
+emcee criterion (N > 50 tau and tau stable to 1%) or the 0089 rule (N > 50 tau, split-R-hat <= 1.01, ESS >= 400) is met; 0089's
+record says v2 *replaces* the 1% clause. The SBC re-run reported 44/60 converged; by the 0089 rule alone 27/60 (49/60 with
+R-hat <= 1.02). The 16 failures are runs that hit max_steps (40,000) with tau 340-2,400 steps, mostly wide-b posteriors
+reaching grazing (b 95% upper > 1 in 5) and small Rp/R* (0.02-0.04). *Enforced:* the C1 grade uses the strict count; the code
+fix goes with the C1 remediation decision (research running, reports/Vic A2 A3 C1 remediation.md).
+
+**L46. An "armed" calibration kit that was never dry-run fails at the moment it is needed.** At the v5 deploy (16:55 UTC) the B2
+kit failed twice in setup: the DB trigger m0009 (reviewed signals are protected) refused deleting signals before reviews, and
+the setup removed the candidates/ and outbox/ folders the search writes into. Both fixed (~/m3/b2/setup.py: reviews first;
+folders recreated) and B2 restarted 16:58 UTC, ~3 minutes lost. *Enforced:* every armed kit gets a dry run on a throwaway root
+(setup + first search step) when it is armed, not when it fires.
+
+**L47. `git commit -a` swept an unrelated, untested change into a commit about something else.** The C1 four-ensemble code
+(vic/physfit.py, conv="v3") went into d666f6e, titled "L46: B2 kit setup failures", while its smoke test was still running.
+It is inert unless C1_CONV=v3 is set, so no gate or release is affected. *Enforced:* commits name their files (`git add <paths>`),
+never `-a`; decision 0098 records which commit holds the code.
+
+**L48. The running-median detrend damages more than the search.** One cause, three symptoms: a trend fitted with transits
+inside its window (1) leaves a false dip half an orbit away that the next search finds (A2, TOI-1916.01), (2) raises the
+baseline beside a long transit, which widens LEO's trapezoid until "unphysical duration" fires (A3, TOI-4512.01 = K2-174 b: 8.3 h
+fitted vs 5.8-6.4 h published). Separately, LEO-Vetter scales single-transit SNRs by one global noise, so one noisy sector
+fails CHI (TOI-421.02). Evidence in decisions 0097 and 0100. *Enforced:* masked re-fitting of the trend is tested on the
+population (0097), and the vet light curve's re-fit (masked_redetrend) next.
+
+**L49. 267 stored signals have a duration in hours exactly equal to their period in days (D = P/24 to 1e-15),** among them
+4 CANDIDATEs, one the GOLD object TIC 230227930 (P = 4.4988 d, T14 4.4988 h). Looked like a bug; it is grid quantization. The GPU
+search uses nb = ceil(3P / d_lo) phase bins (bls_gpu.py:90); at the 30-minute duration floor nb = ceil(144 P), durations are whole
+numbers of bins, D = dur x P / nb, and dur = nb / 24 gives D = P/24 exactly whenever nb is a multiple of 24. Traced on TIC 230227930:
+the GPU peak had D = P/24 and refine() (which tries 0.6-1.6 x D) found no better box, so it kept it. The review's trapezoid fit
+gives 5.5 +/- 0.5 h for that signal: the box duration is one grid step short, as boxes usually are. *Lesson:* an exact numerical
+coincidence is evidence of a grid, not necessarily of a defect; trace it before calling it either. No change.
+
+## L50 (2026-12-24): a consistency check passed on the records it looked at and missed the ones it did not
+- What happened: B4 (tools/correlate.py) compared each outbox package with its scorecard card; after decision 0096 (one card per
+  object) 47 packages became earlier searches of an object whose card names a newer signal, and the public records (sheets,
+  candidate list) were never compared at all. Extending the check found both, plus a public depth (TIC 233171940: 436 ppm, the
+  sheet's own box fit) that differs from the review fit every other record carries (520 +- 59 ppm).
+- Evidence: ~/m3/b4_after_b3.md (148/195), ~/m3/b4_public.md (14/16 public records).
+- Lesson: a record check must enumerate every record class named in the test, and a change to one record type (0096 cards)
+  re-opens the check for all others. Two numbers called "depth" must be the same quantity or carry different labels.
+- Enforced: correlate.py PUBLIC_REPO= mode; sheets print the review-fit depth; tools/candidate_table.py fills the public list from
+  the sheets.
+
+## L51 (2026-12-24): D1 is measuring a configuration older than the release it is meant to grade
+- What happened: the D1 run on the second machine (commit 00fcfda, trial switches leo_fa_gate_0085 + diffimg_rule_0077) was
+  started before v5 adopted 0094, 0087b, 0093 and 0095. Its result describes the pre-v5 hunt.
+- Lesson: every graded run states the exact release (commit + switch set) it grades; a run on an older set is a development
+  measurement and the grade needs a repeat on the release candidate.
+- Enforced: D1 result to be recorded as development; repeat on the next release candidate (VIC_STATE queue).

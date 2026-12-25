@@ -12,8 +12,8 @@ software assistance from Claude (Anthropic). The author is responsible for all m
   0 of 60 false positives reached the top tier (one-sided 95% upper bound 4.9%), and 1 of 60 planets did, so the top tier is
   strict and misses most real planets. A second blind run (B2) on the current release is in progress; it is labelled partially
   unblinded because its sample was drawn after the first run's labels were seen. Results: [`docs/calibration/results/`](docs/calibration/results/).
-- **Production is frozen** until Vic's trust standard (decision 0060; 16 scored tests) passes. At this release 4 of 16 pass;
-  the status of each is summarised in `docs/SYSTEMS_ENGINEERING.md`.
+- **Production is frozen** until Vic's trust standard (decision 0060; 16 scored tests) passes. At this export 7 of 16 pass
+  (A1, A4, A5, A6, B1, B3, C3); the tests and their pass marks are in `docs/decisions/0060-trust-standard.md`.
 - **Correction:** the candidate on TIC 275509464 (Zenodo 10.5281/zenodo.25472008) is withdrawn as a recommended candidate: it fails a
   secondary-eclipse false-alarm test added after publication. See [`candidates/CORRECTIONS.md`](candidates/CORRECTIONS.md).
 
@@ -45,6 +45,9 @@ Every method change has a written decision record (`docs/decisions/`) and must p
 | Strong confirmed planets (red-noise SNR >= 12, >= 3 transits) reaching CANDIDATE | 1,126 of 1,163 = 96.8% (one-sided 95% lower bound 95.8%) |
 
 Completeness below SNR 15 is low; Vic is not competitive with SPOC or QLP there.
+
+Every number above is recomputed from the files in `docs/calibration/data/` and `docs/calibration/results/` by
+`python tools/reproduce.py` (no network or data folder needed).
 
 ## Known limitations
 

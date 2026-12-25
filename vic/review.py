@@ -350,6 +350,10 @@ def render_report(tic, sid, fit, reasons, verdict_row):
     """REPORT.md text from the stored review fit, reasons and signal row only (no light curve), so stored packages can be re-rendered
     when the report format changes (trust test B3: tools/rebuild_reports.py)."""
     f = fit
+    if "rho_max_ratio" in f:
+        dens_row = f"| Max transit-implied stellar density (b = 0) / catalogue density (near or above 1: consistent; flagged below 1/6) | {f['rho_max_ratio']:.2g} |"
+    else:   # B3: a fit stored before decision 0059 was decided by the old rule, so the report prints the quantity that rule used
+        dens_row = f"| Transit-implied stellar density (fitted b) / catalogue density (the rule that decided this review, before 8236a19 on 2026-12-14: flagged above 6 or below 1/6 when the flat fraction exceeds 0.2) | {f.get('rho_ratio', float('nan')):.2g} |"
     v = verdict_row
     blends = "\n".join(f"| {b['source_id']} | {b['sep_arcsec']} | {b['dG']} | {b['needed_depth']} |" for b in f["gaia_blends"]) or "| none | | | |"
     sec = "\n".join(f"| {s} | {dep*1e6:.0f} | {err*1e6:.0f} |" for s, dep, err in f["sector_depths"])
@@ -390,7 +394,7 @@ Exact input files are listed in data_sources.txt.
 | In-transit centroid shift | {v.get('centroid_sig'):.1f} sigma |
 | Largest single-transit share of signal | {v.get('max_single_frac'):.2f} |
 | Depth consistent across sectors | p = {f['sector_consistency_p']:.2g} |
-| Max transit-implied stellar density (b = 0) / catalogue density (near or above 1: consistent; flagged below 1/6) | {f['rho_max_ratio']:.2g} |
+{dens_row}
 | Gaia DR3 neighbours that could cause the dip (within 105") | {len(f['gaia_blends'])} |
 | Matches a known TOI, CTOI or confirmed planet (incl. 2x-5x, 1/2-1/5) | {'yes' if any('matches known' in x for x in reasons) else 'no'} |
 
