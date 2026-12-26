@@ -76,6 +76,7 @@ def run(mode, shard, nsh):
     from vic import truth
     BW = os.environ.get("RB_BIWEIGHT", "1") == "1"; SWITCHES["detrend_biweight_adaptive"] = BW
     SWITCHES["biweight_search_only"] = os.environ.get("RB_SEARCH_ONLY") == "1"      # decision 0078
+    ONLY = set(open(os.environ["RB_ONLY_KEYS"]).read().split()) if os.environ.get("RB_ONLY_KEYS") else None
     OUT.mkdir(parents=True, exist_ok=True); outp = OUT / f"{mode}_{shard}.jsonl"
     done = {json.loads(l)["key"] for l in open(outp)} if outp.exists() else set()
     if mode in ("null", "invert"): items = [dict(tic=x["tic"]) for x in json.load(open(CAL / "sample_a5.preregistered.json"))["sample"]]
@@ -87,6 +88,7 @@ def run(mode, shard, nsh):
             keys = ([f"{x['tic']}:s{k}" for k in NULL_K] if mode == "null" else [f"{x['tic']}:inv"] if mode == "invert" else
                     [f"{x['tic']}:{x['toi']}"] if os.environ.get("RB_KEY_TOI") and x.get("toi") else [f"{x['tic']}:{mode}"])   # 0083: every TOI of a star
             if all(k in done for k in keys): continue
+            if ONLY is not None and not any(k in ONLY for k in keys): continue      # RB_ONLY_KEYS: subset whose result can differ from a base run
             recs = []
             try:
                 r = live.execute(f"SELECT {','.join(COLS)} FROM targets WHERE tic=?", (x["tic"],)).fetchone()

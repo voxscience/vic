@@ -192,7 +192,8 @@
     47,
     41,
     22
-   ]
+   ],
+   "quality_min": 0.7
   },
   "ghost": false,
   "far": false,
@@ -266,6 +267,27 @@
     "quality": 0.6417206636734177,
     "fit_snr": 3.460508822693573,
     "aperture_sig": 0.024440349008167772
+   },
+   {
+    "sector": 20,
+    "offset_arcsec": 3.261767649633233,
+    "quality": 0.6967974446992051,
+    "fit_snr": 4.298264917473473,
+    "aperture_sig": 0.06629550056129276
+   },
+   {
+    "sector": 15,
+    "offset_arcsec": 9.35091794109989,
+    "quality": 0.5058543310841207,
+    "fit_snr": 0.8045430541093058,
+    "aperture_sig": 0.11045714944657065
+   },
+   {
+    "sector": 14,
+    "offset_arcsec": 10.555608642936118,
+    "quality": 0.6367597582920671,
+    "fit_snr": 0.7000943396811791,
+    "aperture_sig": 0.06435370004898881
    }
   ],
   "tried": [
@@ -278,9 +300,13 @@
    41,
    40,
    22,
-   21
+   21,
+   20,
+   15,
+   14
   ]
  },
+ "status": "planet candidate, not validated",
  "followup": {
   "tic": 233171940,
   "provisional": false,

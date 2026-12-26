@@ -283,3 +283,125 @@ coincidence is evidence of a grid, not necessarily of a defect; trace it before 
 - Lesson: every graded run states the exact release (commit + switch set) it grades; a run on an older set is a development
   measurement and the grade needs a repeat on the release candidate.
 - Enforced: D1 result to be recorded as development; repeat on the next release candidate (VIC_STATE queue).
+
+## L52 (2026-12-24): a precondition stopped the convergence test from running, and the fit was reported as a failure
+- What happened: 0098 computed R-hat and ESS only after every ensemble was longer than 50 autocorrelation times. With tau of
+  about 950-1,330 steps that needs more than the 40,000-step cap, so sims 9 and 16 of the 0098 draw ended with R-hat inf and
+  ESS 0: the test never ran. Under 0103 (no precondition) both converge, at 6,000 and 10,000 steps.
+- Lesson: a convergence rule has to be the test itself (R-hat, ESS; Vehtari et al. 2021). Advice for estimating tau reliably
+  (emcee docs) is not a gate. "Not measured" must never be shown as "failed".
+- Enforced: decision 0103 (fresh pre-registered draw).
+
+## L53 (2026-12-24): a local import shadowed a module name and broke every 2-minute star's sheet
+- What happened: the FFI branch of vetting_sheet.py did `from vic import ffi_diff` inside the function, which made
+  `ffi_diff` a local name for the whole function. On stars with 2-minute pixels the branch was skipped, so a later use raised
+  UnboundLocalError (TIC 306990399 FAILED in the sheets rebuild).
+- Lesson: never import a name inside a function that the module also uses at top level; alias it. The smoke test must cover
+  both branches (2-minute and FFI-only stars).
+- Enforced: 8e1f923 (alias `_fd`); the sheets rebuild covers both kinds of star.
+
+## L54 (2026-12-24): an offline look at one flag printed sealed-holdout rows
+- What happened: evaluating the size limit (0106), the query read the whole population table, including the 30% sealed holdout
+  (0083), and printed holdout objects next to development ones.
+- Evidence: 0106 record; the printed list carried part=holdout rows.
+- Lesson: every offline query on the population table filters part == "dev" before looking, unless it is the one pre-registered
+  holdout read.
+- Where enforced: 0106 disclosure; to do: a dev-only loader in tools/pop_grade.py used by ad-hoc looks.
+
+## L55 (2026-12-24): the decision rule changed but the trust tests' loss accounting did not
+- What happened: A3 and A4 were written (0060) when vet flags were the only way a signal lost CANDIDATE. 0085 then made LEO-Vetter
+  false-alarm tests part of the CANDIDATE rule (8 < SNR_red <= 20). A3 kept counting LEO-gate losses as "no flag" (unexplained),
+  and A4 did not count them at all, so A4's PASS did not see 12 development-half planet losses (>= 3 transits). It looked like
+  A3 and A4 pulling against each other; it is one set of losses that was not booked anywhere.
+- Evidence: population v5 development half: 16 CP/KP stopped only by the LEO gate (12 with >= 3 transits); 55 TFOP FPs likewise,
+  40 of them by FA:unphysical_duration alone.
+- Lesson: whenever a decision rule changes, re-derive every trust test's accounting: one loss ledger, each lost planet with exactly
+  one cause; A3 = no entry without a measured cause, A4 = total of the caused entries, D1 = the same ledger on injections.
+- Where enforced: 0102 (LEO tests booked as measured causes); proposed 0107 (judge each LEO test on its own planet cost).
+
+## L56 (2026-12-24): a speed-up split used an option the run's frozen code did not have
+- What happened: to finish a lagging population shard, six processes were started from the run's frozen worktree (2776f0c) with
+  RB_ONLY_KEYS; that option was added to rule_bench later (1dd63a5), so each process ignored it and began the whole population.
+- Evidence: the six outputs held 187 rows for 71 wanted keys; killed after ~6 minutes; redone with shard arithmetic (shards
+  2, 8, ..., 32 of 36 = the lagging shard's items), which that code supports. Only rows for the 71 keys are merged.
+- Lesson: before re-using a frozen worktree with new options, check the option exists in that commit (git grep in the worktree).
+- Where enforced: this entry; merge script keeps only the wanted keys.
+
+## L57 (2026-12-25): a shell helper overwrote the loop's variable, so half the re-split ran in the wrong root
+- What happened: a `start(){ R=$1; ... }` helper reassigned the global R that the calling loop used for the second process's
+  root. The "z" shards ran in the main root instead of their own, recomputing keys already done (114 duplicates).
+- Evidence: rule-root-pop104 held planet_6..11 files; the merge reported 125 keys missing because it looked only in the z roots.
+- Effect: none on the grade. The duplicates agree (same code and switches), and pop_grade keeps one row per key. The cost was
+  CPU and a wrong merge message.
+- Lesson: shell helpers use `local` variables. A merge counts its own coverage against the registered key list before it writes a done marker.
+
+## L58 (2026-12-25): switch-unaware tests failed the v5.2 release suite (L42 repeated)
+- What happened: with the v5.2 switches on in the release config, 3 tests of older rules failed. Two tested the 0085 CANDIDATE
+  rule and one tested 0107 alone. They set the switches of their own rule but not those of the newer rules that change the same
+  function (0107, 0108 ii).
+- Evidence: ~/m3/release_v52.suite.try1: 3 failed, 279 passed.
+- Fix: each test pins every switch that changes the function it tests (4f5bb0f). Cost: one suite run (~20 min) and a later gate.
+- Lesson: before a release candidate, run the suite once with the candidate config, not only with the development config. The
+  release script now does this, but only after the commit; run it on a scratch copy of the config first.
+
+## L59 (2026-12-25): an execution tweak in a frozen code folder made the B2 measure step refuse every object
+- What happened: to share TRICERATOPS slots with the second machine during B2's deep stage, config/ops.toml in the frozen B2 code
+  folder (b2-code, release e92fa4f) was edited. The provenance guard then saw uncommitted tracked code and refused the later
+  measure step (S5, D3) for all 65 objects. Grading went on without those measurements, so no object could reach the top tier.
+  The first B2 result (0/44 planets and 0/60 FPs in the top tier) was therefore uninformative.
+- Evidence: ~/m3/b2/B2-measure.run1-codenotcommitted.log: 65 x "CodeNotCommitted"; RESULT_B2.run1-codenotcommitted.md.
+- Fix: ops.toml restored (deep was done); measure, grade2 and analysis rerun on the clean folder (~/m3/b2/remeasure.sh). The guard
+  worked as designed.
+- Lesson: execution settings for a frozen code folder go in the data root's ops.local.toml, never in the code folder. A chain step
+  that fails for every object must stop the chain rather than let grading continue.
+
+## L60 (2026-12-25): a self-matching pgrep left the finished D1 run unpulled for 2.5 h, and a stale bundle made the C1 half "finish" empty
+- What happened: (1) the D1 pull check ran `pgrep -f completeness.py.run` inside `bash -c "..."` on the second machine. The pattern
+  matched that bash command line itself, so the check never saw "no D1 process", and results finished at ~02:00 UTC were not pulled
+  until 04:30. This is the same mistake as d26cc0b (gate pgrep). (2) The C1 second-machine script ran on a code bundle without
+  commit c7bac8a: worktree, hashes and all 10 shards failed, yet it wrote `done`. The local driver pulled an empty file and marked
+  the half finished, and the merge would have run on half the simulations.
+- Evidence: second machine ~/d1rc/run.log ("start ... done 3091" each minute); ~/c1v5/done next to an empty
+  hashes.txt; ~/m3/t2_c1v5.log "fatal: invalid reference: c7bac8a".
+- Fix: pgrep patterns use the bracket form (`[c]ompleteness.py run`). Remote scripts write `failed` on any setup error and `done`
+  only when rows exist; the local driver marks a half finished only if the pulled file is non-empty. The bundle is rebuilt before
+  every remote job that names a new commit.
+- Lesson: a "done" marker must be earned by a check of the output, never by the end of a script. Every remote pgrep uses the
+  bracket form.
+
+## L61 (2026-12-25): TRICERATOPS silently dropped the background scenarios when its Gaia query failed, and the FPP still looked normal
+- What happened: TRICERATOPS 1.1.0 gets the field-star population for its six background scenarios from a Gaia DR3 query made
+  inside target(). When the query fails it returns None without a message at verbose=0, and calc_probs skips those scenarios
+  but still returns an FPP. tools/fpp.py checked neither the population nor the output shape. One run produced uniform
+  probabilities (FPP exactly 20/21), and that was stored as a measurement.
+- Evidence: the installed triceratops.py (population query in __init__, `trilegal_missing` skip in calc_probs); an audit of
+  scenario CSVs found 4 of 59 in the B2 root, 93 of 885 in live candidates, 8 of 129 in the outbox, 0 of 68 in the B1 (0058)
+  root, and none among the 8 public objects' 20-run results. Found by the B2 robustness research (external-services strand),
+  then checked by reading the code and auditing the files.
+- Fix: fpp.py retries the population query; if it is still missing, the result is INCOMPLETE (retried, never packaged). Output
+  with blank scenario names, uniform or non-finite probabilities, or no background scenarios is rejected. Each run gets a
+  recorded seed, and the population source, file sha256 and star count are stored with the result. The 4 B2 objects are rerun
+  before B2 is graded (label-blind rule: every affected object). The live ones are redone by the v5.2 staged update.
+- Lesson: a third-party tool's "result" must be checked for completeness of its own inputs; a degraded input must never
+  produce a normal-looking number (CLAUDE.md rule 6). Audit stored outputs whenever a silent-fallback path is discovered.
+
+## L62 (2026-12-25): a CANDIDATE-gate relaxation was graded on labelled objects only; the gate's null copies caught 8 false alarms
+- What happened: 0107 removed FA:invalid_transits from the LEO gate and relaxed it above SNR 14. It was judged on TFOP FPs and
+  planets, plus 3,000 fresh noise copies that did not contain the failing case. The v5.2 regression gate's scrambled copies gave
+  8 CANDIDATEs (baseline 0; v5.1 had 1), all of them 2-3 transit coincidences. A5 on the release candidate (0107's mark 3) had
+  not finished before the gate.
+- Fix: decision 0111 restricts 0107 to signals with >= 4 transits (replay 8 -> 1; holdout FP rise none). Cost: A4 rises to 4.36%
+  (upper 5.41%), above its mark.
+- Lesson: any change that loosens the CANDIDATE gate needs a null-copy false-alarm mark (A5-type, on the same benchmark stars as
+  the gate) graded BEFORE the release-candidate gate.
+
+## L63 (2026-12-25): L58 repeated within four hours: the 0107 tests did not pin the new 0111 switch
+- What happened: the v5.2 try-3 release suite failed 3 tests in tests/test_leo_gate_0107.py. They set 0107's switches but not
+  leo_gate_0111, which changes the same function and was switched on in the release-candidate config. L58's lesson (run the
+  suite with the candidate config before committing it) was written but not followed.
+- Evidence: ~/m3/release_v52.suite (try 3): 3 failed, 293 passed.
+- Fix: the 0107 fixture pins leo_gate_0111 off. Before any release-candidate switch commit, the switch-related test files
+  (tests/test_leo_gate_*.py, test_candidate_0085.py, test_v3_phase3.py, test_loss_cause.py) are run with the candidate
+  config. That takes 16 s, against 15 min for a failed suite cycle.
+- Lesson: a new switch that changes an existing function must be added to every existing test fixture of that function in the
+  same commit. grep the tests for the function name before committing.

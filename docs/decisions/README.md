@@ -83,6 +83,18 @@ Entries are numbered and never edited after acceptance; a reversal is a new entr
 | [0099](0099-a3-scope.md) | 2026-12-24 | A3 scope: >= 3 transits; defect test with listed causes; A3b rate >= 95% (lower bound >= 90%) | Adopted |
 | [0100](0100-leo-noise-and-fit-fallback.md) | 2026-12-24 | LEO-Vetter on noise-homogeneous sectors; fixed-b fallback when its transit fit does not converge | Development |
 | [0101](0101-c4-twenty-runs.md) | 2026-12-24 | C4: the validated FPP level counts only from >= 20 TRICERATOPS runs (object rule) | ADOPTED (next gate) |
+| [0102](0102-a4-includes-leo-gate.md) | 2026-12-24 | A4 total includes the LEO gate; A3 defect only behind an unmeasured check | PROPOSED |
+| [0103](0103-c1-convergence-without-50-tau.md) | 2026-12-24 | C1: convergence by R-hat and ESS alone, 100k-step cap; fresh draw pre-registered | PROPOSED |
+| [0097b](0097b-redetrend-after-transits-only.md) | 2026-12-24 | Re-fit the trend only after masking a transit-like signal; a repeat with < 3 transits demotes nothing (0097 fails mark 1) | NOT ADOPTED |
+| [0104](0104-search-slots.md) | 2026-12-24 | Ten signal places per star (Kepler DR25); a repeat of an earlier period uses none (D1) | PROPOSED |
+| [0105](0105-d1-like-for-like.md) | 2026-12-24 | D1 like-for-like: detection (expected red SNR) and vetting (measured red SNR) separately | ADOPTED |
+| [0106](0106-size-flag-source.md) | Source of the 22 R_E size limit; raising it evaluated, not proposed | RECORD |
+| [0107](0107-leo-gate-per-test.md) | LEO noise tests gate only at SNR_red <= 14; invalid_transits, dmm dropped | PROPOSED |
+| [0108](0108-residual-window-and-duration-test.md) | Residual window from the earlier signal (Robovetter); physical-duration test at every SNR | PROPOSED |
+| [0109](0109-newest-search-supersedes.md) | 2026-12-24 | A star's newest search supersedes its earlier signals and reviews (no double counting after a re-search) | PROPOSED |
+| [0110](0110-c1-priors-match-simulations.md) | 2026-12-24 | C1 fit priors are physical ranges and the simulations draw truths from exactly those priors (SBC premise) | PROPOSED |
+| [0111](0111-leo-gate-few-transit.md) | 2026-12-25 | The 0107 LEO-gate relaxations apply only to signals with >= 4 transits (v5.2 gate escapes were 2-3 transit coincidences) | PROPOSED |
+| [0112](0112-b2-redesign.md) | 2026-12-25 | B2 redesign: capability estimand, worst-case verdict rule, B2b >= 124 FPs on a temporal holdout, vetting-only certification, run 1 UNRESOLVED | ADOPTED |
 | [0005](0005-phase1-batch-glitch-map-peaks-formats.md) | 2026-12-14 | Phase 1 batch: glitch map, below-threshold peaks, standard package formats, dev worktree | Accepted (index row added 2026-12-23 by tools/doc_check.py) |
 | [0006](0006-adaptive-biweight-detrending.md) | 2026-12-14 | Adaptive biweight detrending (switch off; recovery neutral) | Built, OFF; re-trialled as 0070 (index row added 2026-12-23 by tools/doc_check.py) |
 | [0007](0007-incomplete-checks-never-pass.md) | 2026-12-14 | A check that did not run never counts as passed; TRICERATOPS apertures for FFI-only stars | Accepted (index row added 2026-12-23 by tools/doc_check.py) |

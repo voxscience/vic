@@ -32,3 +32,11 @@ LEO unphysical_duration: its trapezoid duration is 8.3 h against the archive's 5
 curve has +300 to +600 ppm shoulders within 4-10 h of the transit (running median fitted with the 6-h transit inside its 1-day
 window), which widen the trapezoid. The existing masked re-detrend of the vet light curve (masked_redetrend, decision 0022)
 halves the shoulders but LEO still fails it. Cause demonstrated; it remains an A3 defect (detrending) under 0099.
+
+## Population result (23:35 UTC): mark 1 PASS
+Full population run, 2,637 keys paired with ~/rule-root-popv5 (tools/pop_grade.py; ~/m3/grade_0100.json):
+- TFOP FPs reaching CANDIDATE: 465 -> 469 (4 gained, 0 lost); one-sided McNemar p = 0.0625 >= 0.05. No significant rise -> PASS.
+  The margin is thin: one more gained FP would fail.
+- CP/KP: 1,234 -> 1,237 (3 gained, 0 lost).
+- A2 unchanged (TOI-1916.01; addressed by 0108).
+In the v5.2 candidate set.

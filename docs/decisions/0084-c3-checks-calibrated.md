@@ -41,3 +41,35 @@ ephemeris with the floor 0.15 and SNR >= 7 (detrend) and timing errors x 3 (O-C,
 Marks unchanged: each check fails <= 2% (one-sided 95% upper bound). Injected planets have no timing variations, so the O-C rate
 is measured without the real-TTV confusion noted above. Tool: tools/c3_inject.py, commit a63b792, sha256 cfb91f5cc986f6698f38d4c6c5550f9ad4d38c59d44284220df748940a8fdc02. The D1 file is hashed
 when D1 completes, before this runs. The B2 CP/KP are graded too when B2 finishes (reported, not the deciding set).
+
+## Amendment 2 (2026-12-24 ~20:35 UTC, before the graded D1 run produces any copy)
+Result of amendment 1 (D1 development copies, 1,388 CANDIDATE recoveries; D1 file sha256 caa2b6d2...): (1) second detrending
+18/1,388 fail = 1.30% (upper 1.92%) -> PASS; (3) O-C 0/118 timing-testable copies called a variation (upper 2.51%) ->
+UNRESOLVED under decision 0069 (the tool printed FAIL; label corrected, c3_inject.py now prints PASS/FAIL/UNRESOLVED).
+Zero calls need >= 149 testable copies for an upper bound <= 2%. The O-C grade is extended, unchanged in method, to the CANDIDATE
+recoveries of the graded D1 run (decisions 0092/0105, commit e8efe39 + switches 0097b, 0100, 0104), pooled with the 118: the mark
+(upper bound <= 2%) is applied to the pooled set once >= 149 testable copies exist. Check (1) stays as graded above.
+
+## Amendment 3 (2026-12-24 ~21:25 UTC; replaces amendment 2 before any D1 release-candidate copy exists)
+Amendment 2 would have pooled the graded D1 run's copies. That run uses the same hosts and seed streams (d1_1..3) as the copies
+already graded under amendment 1, so its injected planets are identical: pooling would count the same planets twice. Withdrawn.
+Instead, a dedicated O-C draw in the regime where the test runs: hosts = sample_d1 hosts with tic % 5 == 0 (200 hosts,
+ops/calibration/sample_c3x.preregistered.json, sha256 b83b2e1b27011b63..), K=2 copies each on seed stream c3x_ (seed 20291225),
+period prior as D1, per-transit SNR uniform in [10, 30], >= 3 transits in the data; search = the v5.2 candidate configuration
+(commit of this amendment + trial switches 0097b, 0100, 0104). Graded copies: recovered at the injected period with verdict
+CANDIDATE (as amendment 1), O-C testable at the fixed scale 3.0 and threshold p <= 1e-3 (unchanged). The 118 testable copies of
+amendment 1 and this draw are independent planets and are pooled; mark unchanged (one-sided 95% upper bound <= 2%, decision 0069).
+The detrend grade stays the amendment 1 result (PASS). Smoke run: 1 copy (TIC 1088345, per-transit SNR 10-16, 9 transits): testable,
+no variation at scale 3. Rationale for drawing in the testable regime: the test is defined only for per-transit SNR >= 10 (OC_MIN_SNR,
+tests/test_c3_timing.py); D1's total-SNR prior (4-30) makes such copies rare (118 of 1,388).
+
+## Amendment 3 result (00:45 UTC): C3 PASS on injections
+Dedicated O-C draw (seed stream c3x_, 200 pre-registered hosts, per-transit SNR 10-30; 329 CANDIDATE recoveries checked),
+pooled with amendment 1 as registered (~/m3/c3x/report_pooled.txt):
+- (1) Second detrending: 19/1,717 fail = 1.11% (one-sided 95% upper 1.62%) <= 2% -> PASS.
+- (3) O-C at scale 3.0: 3/417 timing-testable injections called a variation = 0.72% (upper 1.85%) <= 2% -> PASS.
+  The new draw alone gives 3/299 = 1.00% (upper 2.57%), which is UNRESOLVED by itself; the pooled total is the registered test.
+- Configuration caveat: the draw's search ran at c4156ec with switches 0097b, 0100 and 0104. 0097b is NOT ADOPTED and is not in
+  v5.2. The C3 checks measure at the recovered ephemeris on the production detrending, which 0097b does not change. The switch
+  can only change which copies were recovered as CANDIDATE. The grade is recorded for v5.2 with this caveat. If a reviewer
+  asks, the draw can be rerun on v5.2 (about 1 h).

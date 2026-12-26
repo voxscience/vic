@@ -9,11 +9,26 @@ import socket
 # existing retry loops (init(), skipped-sector retry) take over instead of waiting for the 30-min kill.
 socket.setdefaulttimeout(300)
 warnings.filterwarnings("ignore")
+import matplotlib; matplotlib.use("Agg")             # plot_fits must not need a display
 import numpy as np, pandas as pd, requests, os
 TAG = ("_" + os.environ["FPP_TAG"]) if os.environ.get("FPP_TAG") else ""
 from astropy.io import fits
 
 SAMPLES = (1_000_000, 300_000, 100_000, 30_000)      # tried in this order when memory runs out; the number used is stored with the result
+
+BG = ("DTP", "DEB", "DEBx2P", "BTP", "BEB", "BEBx2P")
+
+
+def check_probs(pr, run):
+    """L61: reject a TRICERATOPS scenario table that is degenerate (blank names, uniform or non-finite probabilities) or lacks the
+    background scenarios; return the summed background-scenario probability."""
+    names = [str(x).strip() for x in pr["scenario"]]; pv = np.asarray(pr["prob"], float)
+    if not names or not all(n and n != "nan" for n in names) or not np.all(np.isfinite(pv)) or np.ptp(pv) == 0:
+        raise SystemExit(f"ABORT: degenerate TRICERATOPS output in run {run} (blank scenario names or uniform/non-finite probabilities)")
+    if not any(n in BG for n in names):
+        raise SystemExit(f"ABORT: run {run} has no background scenarios although a population file was given")
+    return float(sum(p for n, p in zip(names, pv) if n in BG))
+
 
 def limit_memory():
     """Crowded fields made this program grow to 20 GB, and Linux killed it (2026-12-15, three times). With a limit it gets a MemoryError
@@ -157,9 +172,28 @@ def main():
         target, again = init(sectors)
         if again or len(target.pix_coords) != len(sectors): raise SystemExit("ABORT: TESScut cutouts keep failing")
     target.calc_depths(tdepth=depth, all_ap_pixels=aps)
+    # 2026-12-25 (L61): TRICERATOPS 1.1.0 builds the field-star population for the six background scenarios (DTP, DEB, DEBx2P,
+    # BTP, BEB, BEBx2P) from a Gaia DR3 query in target(); if that query fails it returns None silently (verbose=0) and calc_probs
+    # skips those scenarios, still returning an FPP. 4 of 59 B2 packages and 93 live scenario files were made that way. Now: retry
+    # the query; if it still fails, no result (INCOMPLETE), never an FPP without the background scenarios.
+    pop = getattr(target, "trilegal_fname", None)
+    for attempt in range(4):
+        if isinstance(pop, str) and os.path.exists(pop): break
+        print(f"background population missing (Gaia query failed): retry {attempt + 1}", flush=True); time.sleep(60 * (attempt + 1))
+        from triceratops.funcs import query_gaia_background
+        st = target.stars
+        try: pop = query_gaia_background(float(st["ra"].values[0]), float(st["dec"].values[0]), tic, verbose=1)
+        except Exception as e: print("Gaia background query error", repr(e)[:200], flush=True); pop = None
+        target.trilegal_fname = pop
+    if not (isinstance(pop, str) and os.path.exists(pop)):
+        raise SystemExit("ABORT: no background field-star population (Gaia DR3 query failed); an FPP without the background scenarios is not a result")
+    popinfo = dict(source=getattr(target, "background_population_source", "gaia"), file=os.path.basename(pop),
+                   sha256=hashlib.sha256(open(pop, "rb").read()).hexdigest(), stars=max(0, sum(1 for _ in open(pop)) - 1))
+    print("background population", popinfo, flush=True)
     res = []; level = int(os.environ.get("FPP_LEVEL", 0))
     while len(res) < runs:
-        i = len(res); t0 = time.time()
+        i = len(res); t0 = time.time(); seed = (int(tic) * 1000 + i) % 2 ** 32
+        np.random.seed(seed)                         # TRICERATOPS draws from numpy's global generator: each run reproducible (L61)
         try:
             target.calc_probs(time=bx, flux_0=by, flux_err_0=err, P_orb=P, contrast_curve_file=cc, filt=filt,
                               parallel=True, exptime=10 / 1440, verbose=0, N=SAMPLES[level])
@@ -171,7 +205,9 @@ def main():
             # started near the limit and 52 leads ended INCOMPLETE. A fresh process at the next level starts clean.
             os.environ["FPP_LEVEL"] = str(level); sys.stdout.flush()
             os.execv(sys.executable, [sys.executable, "-u"] + sys.argv)
-        res.append(dict(run=i + 1, FPP=float(target.FPP), NFPP=float(target.NFPP), seconds=round(time.time() - t0))); gc.collect()
+        bgp = check_probs(target.probs, i + 1)
+        res.append(dict(run=i + 1, seed=seed, FPP=float(target.FPP), NFPP=float(target.NFPP), seconds=round(time.time() - t0),
+                        background_prob=bgp)); gc.collect()
         print(res[-1], flush=True)
         if i == 0:
             target.probs.to_csv(folder / f"triceratops_scenarios_run1{TAG}.csv", index=False)
@@ -189,6 +225,7 @@ def main():
                sectors_for_apertures=used, contrast_curve=cc, contrast_filter=filt if cc else None,
                contrast_curve_sha256=hashlib.sha256(open(cc, "rb").read()).hexdigest() if cc else None,
                folded_points=len(bx), bin_minutes=width, flux_err=err, exptime_days=10 / 1440, N_samples=SAMPLES[level], runs=res,
+               background_population=popinfo,
                FPP_mean=float(fpp.mean()), FPP_std=float(fpp.std(ddof=1)) if runs > 1 else None,
                NFPP_mean=float(nfpp.mean()), NFPP_std=float(nfpp.std(ddof=1)) if runs > 1 else None,
                validation_thresholds="Giacalone et al. 2021: validated if FPP < 0.015 and NFPP < 0.001; likely planet if FPP < 0.5 and NFPP < 0.001")

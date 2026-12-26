@@ -55,6 +55,8 @@ def repeat_kind(P, t0, D, prev):
     Pp, tp = prev["period"], prev["t0"] - 2457000.0
     n = min((0.5, 1, 2), key=lambda k: abs(P / Pp - k))
     ph = ((t0 - tp) / Pp + 0.5) % 1 - 0.5; tol = 1.5 * max(D, prev["dur_h"] / 24) / Pp
+    if SWITCHES.get("repeat_window_0108"):    # decision 0108: Robovetter DR25 window, from the EARLIER signal only, capped
+        tol = min(0.25, 2.5 * (prev["dur_h"] / 24) / Pp)
     return ("residual" if n in (1, 2) and abs(ph) < tol else "second_dip"), float(ph)
 
 def _not_binary_evidence(P, prev, ph, ag, v, tol=0.05):
@@ -84,10 +86,22 @@ def occultation_albedo(prev, depth2_ppm, rho):
         return float(d2 * a_rs ** 2 / d1)
     except Exception: return None
 
-def strong_enough(snr, pink, sde_, fill=0.0, unique=None, fa_ok=None):
+LEO_0107_IGNORE = ("FA:chases", "FA:invalid_transits", "FA:dmm")   # decision 0107
+LEO_0107_NOISE_MAX = 14.0                                            # decision 0107: highest gated noise signal 13.3, rounded up
+LEO_0111_MIN_NTR = 4                                                 # decision 0111: 0107 relaxations need >= 4 transits
+
+
+def strong_enough(snr, pink, sde_, fill=0.0, unique=None, fa_ok=None, ntr=None):
     """The CANDIDATE limit (decision 0013): the live rule, or a trial rule when its switch is on. fill: duration / period.
     unique: callable -> bool, the model-shift uniqueness test (decision 0068, switch uniqueness_gate), evaluated only when needed."""
     if SWITCHES.get("pink_sde_gate") and SWITCHES.get("leo_fa_gate_0085") and fa_ok is not None:   # decision 0085: SNR 8, chases dropped
+        if SWITCHES.get("leo_gate_0107"):     # decision 0107: noise tests only where false alarms occur (SNR_red <= 14)
+            if pink > 20.0:   # decision 0108: the physical-duration test at every SNR
+                return fill <= PINK_FILL and (not SWITCHES.get("ud_all_snr_0108") or fa_ok(only=("FA:unphysical_duration",)))
+            if SWITCHES.get("leo_gate_0111") and (ntr or 0) < LEO_0111_MIN_NTR:   # decision 0111: 2-3 transits keep the 0085 gate
+                return fill <= PINK_FILL and pink > 8.0 and fa_ok(ignore=("FA:chases",))
+            only = None if pink <= LEO_0107_NOISE_MAX else ("FA:unphysical_duration",)
+            return fill <= PINK_FILL and pink > 8.0 and fa_ok(ignore=LEO_0107_IGNORE, only=only)
         return fill <= PINK_FILL and (pink > 20.0 or (pink > 8.0 and fa_ok(ignore=("FA:chases",))))
     if SWITCHES.get("pink_sde_gate") and SWITCHES.get("leo_fa_gate") and fa_ok is not None:     # decision 0071: no SDE
         return fill <= PINK_FILL and (pink > PINK_ALONE or (pink > PINK_SNR and fa_ok()))
@@ -109,12 +123,13 @@ def _leo_why(tic, rank, look, P, t0, D, rad, teff, v):
             v["leo_why"] = None; v["leo_error"] = repr(e)[:100]
     return v["leo_why"]
 
-def _leo_fa(tic, rank, look, P, t0, D, rad, teff, v, ignore=()):
+def _leo_fa(tic, rank, look, P, t0, D, rad, teff, v, ignore=(), only=None):
     """Decision 0071: the LEO-Vetter false-alarm tests (default thresholds) on the light curve the signal was found in. Records the
     tests that fired; a failure to compute counts as not passed (a check that did not run did not pass)."""
     why = _leo_why(tic, rank, look, P, t0, D, rad, teff, v)
     if why is None: v["leo_fa"] = [f"error: {v.get('leo_error')}"]; return False
-    v["leo_fa"] = [w for w in why if w.startswith("FA:")]; return not [w for w in v["leo_fa"] if w not in ignore]
+    v["leo_fa"] = [w for w in why if w.startswith("FA:")]
+    return not [w for w in v["leo_fa"] if w not in ignore and (only is None or w in only)]
 
 def _unique(tic, rank, look, P, t0, D, rad, teff, v):
     """Decision 0068: model-shift uniqueness (LEO-Vetter MS1-MS3, default thresholds) on the light curve the signal was found in.
@@ -156,8 +171,12 @@ def analyze(tic, d, meta, row, known, keep_work=False):
         # v2 crashed here ("zero-size array to reduction operation minimum") and retried the star three times.
         res.update(seconds=time.time() - t_start, note="masked_out", t=tm)
         return res, signals, d
-    rank = long_ = 0
-    while rank - long_ < MAX_SIGNALS and long_ < MAX_SIGNALS:      # LONG signals do not use up the places of short ones
+    rank = long_ = rep_ = 0
+    # decision 0104 (D1): 10 places as Kepler DR25 TPS (Twicken et al. 2016; the most KOIs on one star was 7), and a signal that
+    # repeats an earlier period (P/2, P, 2P) does not use a place (Kepler: a signal failing the vetoes never becomes a TCE and the
+    # search goes on); at most 2 x 10 searches per star.
+    nmax = 10 if SWITCHES.get("search_slots_0104") else MAX_SIGNALS
+    while rank - long_ - rep_ < nmax and long_ < nmax and rank < 2 * nmax:      # LONG signals do not use up the places of short ones
         if len(work["t"]) < 500:
             res["stop"] = dict(rank=rank, reason=f"{len(work['t'])} points left after masking (< 500)"); break   # record only (A1)
         rank += 1
@@ -200,7 +219,9 @@ def analyze(tic, d, meta, row, known, keep_work=False):
                 v["flags"].append("repeat-of-earlier-signal")
                 ag = occultation_albedo(prev, v.get("depth_ppm"), rho)
                 prev.setdefault("repeat_info", []).append(dict(period=P, kind=kind, phase=round(ph, 4), albedo=ag))
-                if SWITCHES.get("repeat_0087b") and kind == "second_dip" and _not_binary_evidence(P, prev, ph, ag, v):
+                if SWITCHES.get("search_redetrend_0097b") and (v.get("ntr") or 0) < 3:
+                    pass        # 0097b: a repeat with < 3 transits is not a valid periodic signal (DR25, LEO), so it is no evidence against the earlier one
+                elif SWITCHES.get("repeat_0087b") and kind == "second_dip" and _not_binary_evidence(P, prev, ph, ag, v):
                     pass        # decision 0087b: two dips per orbit, or an occultation a planet can make (2-sigma), is not binary evidence
                 elif SWITCHES.get("repeat_0087") and not (kind == "second_dip" and ag is not None and ag > 1.0):
                     pass        # decision 0087: a mask residual, or a second dip a planet's own occultation can explain, demotes nothing
@@ -213,7 +234,8 @@ def analyze(tic, d, meta, row, known, keep_work=False):
         if v["known"]:
             verdict = "KNOWN"
         elif strong_enough(v["snr"], v["snr_pink"], sde_spec[i], D / P, unique=lambda: _unique(tic, rank, look, P, t0, D, rad, teff, v),
-                           fa_ok=lambda ignore=(): _leo_fa(tic, rank, look, P, t0, D, rad, teff, v, ignore)) and not v["flags"]:
+                           fa_ok=lambda ignore=(), only=None: _leo_fa(tic, rank, look, P, t0, D, rad, teff, v, ignore, only),
+                           ntr=v.get("ntr")) and not v["flags"]:
             # LONG (decision 0020): own track, own C and R_FA. The search itself is not cut at cap: a longer planet would come
             # back at a fraction of its period and pass as a CANDIDATE (30 d seen as 12 d in a test).
             verdict = "CANDIDATE" if P <= cap else "LONG"
@@ -223,12 +245,15 @@ def analyze(tic, d, meta, row, known, keep_work=False):
                             sde=float(sde_spec[i]), verdict=verdict, **{k: v[k] for k in v if k != "flags"},
                             flags=",".join(v["flags"]), **({"_work": work} if keep_work else {})))
         work = mask(work, P, t0, D, MASK_FACTOR); long_ += P > cap
-        if SWITCHES.get("search_redetrend_0097"):
+        if SWITCHES.get("search_slots_0104") and P <= cap and "repeat-of-earlier-signal" in v["flags"]: rep_ += 1
+        if SWITCHES.get("search_redetrend_0097") or (SWITCHES.get("search_redetrend_0097b") and verdict in ("CANDIDATE", "KNOWN", "LONG")):
+            # 0097b: only after masking a transit-like signal; re-fitting after masking stellar variability biases the running median
+            # next to every gap and makes new dips at the same period (TOI-455, TOI-6004 in the 0097 population run)
             # decision 0097 (A2): the trend was fitted with this signal's transits in it; a running median pulled down by in-transit
             # points leaves a broad false dip about half an orbit away that the next search finds (TOI-1916.01). Fit the trend again
             # to the points that remain (all found transits removed), as Wotan recommends (Hippke et al. 2019 sec. 5.4)
             work = redetrend(work, P, t0, D, MASK_FACTOR)
-    res.setdefault("stop", dict(rank=rank, reason=f"signal slots used up ({rank - long_} short, {long_} long; max {MAX_SIGNALS})"))   # record only (A1)
+    res.setdefault("stop", dict(rank=rank, reason=f"signal slots used up ({rank - long_ - rep_} short, {long_} long, {rep_} repeats; max {nmax})"))   # record only (A1)
     # Lone dips: long-period planets with a single transit in the data.
     q = pc(); singles = single_events(work, SINGLE_SNR); tm["single"] += pc() - q
     for s, tc, D, dep in singles:

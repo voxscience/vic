@@ -10,7 +10,7 @@ import io, math, time, requests, numpy as np, pandas as pd
 from .config import STATE
 from .db import connect, now
 
-UA = {"User-Agent": "Vic/1.0 (hobby exoplanet search)"}
+UA = {"User-Agent": "vic-pipeline/1.0 (+https://github.com/voxscience/vic)"}
 
 from .ops.store import Heart
 from .sectors import get

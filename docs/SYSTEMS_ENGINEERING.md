@@ -42,20 +42,28 @@ Calibrations run on /opt/vic/calib-code (45ba016 + deep fix only). Public code: 
 Data: /var/lib/vic (live), trial roots for gates, ~/calib-root for calibration. Never test on the live root.
 
 ## 5. Verification matrix
-| Req | Test | Criterion | Status 2026-12-23 |
+| Req | Test | Criterion | Status 2026-12-24 20:00 UTC (live e92fa4f; v5.1 gate running) |
 |---|---|---|---|
-| R1 | A1 loss accounting, A2 self-demotion, A3 strong signals, A4 flag accuracy | 0060 A; 0069 bounds | **FAIL**: A3 19 strong known objects lost (3 CP); A4 variable-star 5.1% (3.1-8.2), secondary 3.0%, odd/even 2.7% of CP/KP; A1 61/61 causes and A2 0 (met, not yet recorded by a gate); flow F2 4/27 strong injections lost |
-| R2 | A5 scrambled/inverted copies | <= 4.1 / 1,000 (0069: 95% bound) | baseline met at 45ba016; flow 0/150 + 0/150; needs >= 730 copies to PASS by 0069 (W1.4) |
-| R3 | B1/B2 blind calibration; 0062 suite; flow F4 | B2: top-tier FP rate 95% bound <= 5% (0069) | **RUNNING** B1 deep 22/76; flow F4 FAIL (eb_secondary 28/148, eb_oddeven 3/148 at SHORTLIST) |
-| R4 | B3 report-field test | 0 mismatches | **FAIL**: tools/correlate.py B3: 195/197 stored packages print rho_ratio (code fixed in 0059; rebuild at next release) |
-| R5 | B4 correlation check | 100% consistent | 197/197 packages consistent (tools/correlate.py, mutation-tested); public records not covered (Zenodo hold) |
-| R6 | B5 published-claims monitor | alert on disagreement | **NOT BUILT**; blocked by the Zenodo hold |
-| R7 | C1-C6 | per candidate | **PARTIAL**: C4 7/7 meet thresholds (20 runs); C3 detrender 7/7 agree, O-C untested (low per-transit SNR); C1 fit built, 10-min cadence bias under study; C2, C5, C6 open |
-| R8 | scrub_package, export scan | 0 hits | **PASS** for GitHub and the 25472008 correction |
-| R9 | gate + decision record | always | PASS since 0012 incident |
-| R10 | A6 | <= 5% reviews degraded | **PASS** (gate 45ba016: 0 of 168) |
-| R11 | gate five numbers | published | PASS (README) |
-| R12 | science_value.py | every candidate | PARTIAL (script, not in pipeline or dashboard) |
+| R1 | A1 loss accounting | every loss has a cause | **PASS** (39/39, A1_LOSS_e92fa4f.md) |
+| R1 | A2 self-demotion | 0 confirmed planets self-demoted | **FAIL** (TOI-1916.01); fix 0097 in population run |
+| R1 | A3 strong signals kept / A3b rate | 0099 | A3 **FAIL** (421.02 fix 0100 pending; 4512.01 cause shown, 0102 proposed); A3b **PASS** 96.8% (lower 95.8%) |
+| R1 | A4 total planet loss | 0091: upper bound <= 5% | **PASS** on vet flags 2.99% (upper 3.88%); 0102 proposes adding the LEO gate: 4.59% (upper 5.66%) = UNRESOLVED |
+| R2 | A5 scrambled/inverted | 0069 | **PASS** |
+| R3 | B1 blind calibration | top-tier FP upper <= 5% | **PASS** (0/60, upper 4.87%; public cabb8f0) |
+| R3 | B2 release calibration | same, partially unblinded (L39) | **RUNNING** (deep stage, 8 of ~70) |
+| R4 | B3 report fields | 0 mismatches | live 146/148 (two packages await the v5.1 render fix; 148/148 on a snapshot rendered with it) |
+| R5 | B4 record correlation | 100% | packages **148/148** after retiring 47 superseded duplicates; public records 14/16 until the export with v5.1 sheets |
+| R7 | C1 physical fit | 0098 marks | **RUNNING** (fresh draw on the second machine, 15/17 converged so far; 0103 candidate ready) |
+| R7 | C2 pixel tests | 0077/0082 + FFI 0016 on sheets | sheets rebuilt with FFI positions and errors; 3 being redone |
+| R7 | C3 transit-level | 0084, amendment 1 | held-out grade on D1 injections armed |
+| R7 | C4 TRICERATOPS | >= 20 runs | 7/7 GOLD meet; rule 0101 in v5.1 |
+| R7 | C5 open and clean | reproducible from public files | reproduce.py 9/9; goes public with the v5.1 export |
+| R7 | D1 injection completeness | 0092 | run on the pre-v5 set = development (L51); repeat on the release candidate |
+| R8 | scrub_package, export scan | 0 hits | **PASS** (cabb8f0) |
+| R9 | gate + decision record | always | PASS |
+| R10 | A6 | <= 5% reviews degraded | **PASS** |
+| R11 | gate five numbers | published | PASS (README, reproduce.py) |
+| R12 | science_value.py | every candidate | PARTIAL |
 
 ## 6. Milestones (entry -> exit)
 | M | Exit criteria | Unlocks | Status |
@@ -128,3 +136,4 @@ systems-engineering auditor). Findings become public GitHub issues and entries i
 | 3 | 2026-12-23 05:20 | 0061 adopted (GOLD-count target retired; dashboard tracks trust standard, freeze banner). G1 done, G3/G4 files written, A6 in gate; gate on 45ba016 started. 20-run TRICERATOPS: 5 of 7 GOLD-era candidates FPP 0.0014-0.0090. Slip: ungated public export. |
 | 4 | 2026-12-23 06:10 | 0062 calibration suite pre-registered (EB, FA, PAR, TRI). Blinding leak found (I15). Early PAR: I13 depth bias, I14 overconfident period errors. G6 logging built. |
 | 5 | 2026-12-23 06:58 | Master manifest and plan (docs/PROJECT_PLAN.md); live release 45ba016; verification matrix refreshed (A4 FAIL, B3 FAIL, B4 197/197, A6 PASS, flow 0063 results, C1/C3/C4); 0069 bounds rule; loop register. |
+| 6 | 2026-12-24 20:00 | Verification matrix refreshed for v5 (5 of 16 trust tests pass); B3 live step, 47 duplicates retired, public push cabb8f0; 0101-0103 in progress. |

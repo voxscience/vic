@@ -1,8 +1,9 @@
 # Candidates
 
-Periodic transit signals that pass Vic's automated screening. **None is validated, confirmed or a TOI.** Vic's screening has not
-yet been calibrated against known false positives (see [`../calibration/`](../calibration/)); until it is, treat every entry as a
-candidate that needs independent vetting.
+Periodic transit signals that pass Vic's automated screening. **None is validated, confirmed or a TOI.** In the first blind
+calibration (decision 0058), 0 of 60 TFOP-confirmed false positives reached the top tier (one-sided 95% upper bound 4.9%) and 1 of
+60 confirmed planets did. The screening is strict, and its false-positive rate is bounded, not zero
+(see [`../docs/calibration/results/`](../docs/calibration/results/)). Treat every entry as a candidate that needs independent vetting.
 
 | Object | Period (d) | Depth (ppm) | Rp (R⊕) | Tmag | Gaia RUWE | Secondary FAP (S5) | Density bound (b=0) | Secondary 3σ limit (ppm) | Status | Vetting sheet | Zenodo |
 |---|---|---|---|---|---|---|---|---|---|---|---|

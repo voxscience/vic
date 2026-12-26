@@ -20,7 +20,7 @@ unmeasured check. It does not mean finding every planet that exists; completenes
 | Test | Criterion |
 |---|---|
 | B1 Blind calibration, current release | Run to completion as pre-registered (calibration/PROTOCOL.md) and published whatever it shows. |
-| B2 Blind calibration, fixed release | Second pre-registered run (new sample, drawn by the same rules, excluding the first 120): 0 TFOP false positives graded top tier (K1 excluded), reported with its 95% interval and with the planet pass rate. |
+| B2 Blind calibration, fixed release | As amended by 0112: B2b, a pre-registered temporal-holdout sample of >= 124 TFOP false positives, vetting-only at the TFOP ephemeris certifies; one-sided 95% Clopper-Pearson upper bound on the top-tier FP rate <= 5% with unmeasured FPs counted as top tier (PASS), > 5% from top-tier FPs alone (FAIL), else UNRESOLVED; planet recall at or above the pre-registered minimum; end to end reported. |
 | B3 Report fields | An automated test asserts that every number printed in reports, vetting sheets and records is the same quantity the deciding check used (0059 class of error: 0 cases). |
 | B4 Data correlation | Scorecard, package, vetting sheet, candidate list and public record of each candidate refer to the same signal: same signal id, period within 1e-4 relative, depth within 1 sigma. 100% consistent. |
 | B5 Published-claims monitor | Every public record is re-checked against the current standard on every rescore; any disagreement is an alert on the dashboard and in the activity log. |

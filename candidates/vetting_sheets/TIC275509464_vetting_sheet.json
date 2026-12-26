@@ -853,20 +853,20 @@
    "depth_needed": 0.5274
   },
   {
-   "source_id": 2192915919439655424,
-   "sep_arcsec": 133.5,
-   "pa_deg": 99.0,
-   "G": 13.21,
-   "dG": 2.25,
-   "depth_needed": 0.0044
-  },
-  {
    "source_id": 2192915747640962432,
    "sep_arcsec": 133.5,
    "pa_deg": 168.0,
    "G": 17.37,
    "dG": 6.41,
    "depth_needed": 0.1791
+  },
+  {
+   "source_id": 2192915919439655424,
+   "sep_arcsec": 133.5,
+   "pa_deg": 99.0,
+   "G": 13.21,
+   "dG": 2.25,
+   "depth_needed": 0.0044
   },
   {
    "source_id": 2192915747640962688,
@@ -1126,7 +1126,8 @@
    "sectors": [
     85,
     84
-   ]
+   ],
+   "quality_min": 0.7
   },
   "ghost": false,
   "far": false,
@@ -1215,8 +1216,19 @@
    16
   ]
  },
+ "status": "withdrawn: withdrawn as a recommended candidate on 2026-12-23: fails the S5 secondary-eclipse false-alarm test (FAP 0.028)",
  "followup": null,
- "triceratops": null,
+ "triceratops": {
+  "n": 20,
+  "file": "TIC275509464_221113.log",
+  "fpp_mean": 0.007975888092448813,
+  "fpp_sd": 0.001260793939401221,
+  "fpp_min": 0.005010132114991905,
+  "fpp_max": 0.009910589215605059,
+  "nfpp_mean": 0.00031610096297189763,
+  "nfpp_max": 0.00039111732856466567,
+  "meets_c4": true
+ },
  "c3": {
   "detrend": {
    "vic_depth_ppm": 487.74497206020044,

@@ -4,6 +4,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [4.0.0a4] - 2026-12-26
+Export of gated release v5.2 (production stays frozen until the trust standard passes; 9 of 16 tests pass at this export:
+A1, A2, A5, A6, B1, B3, B4, C3, D1).
+### Changed
+- Vetting rule: LEO-Vetter noise-floor fix (decision 0100); the LEO-Vetter false-alarm gate is applied per test, with its
+  relaxations only for signals with at least 4 transits (0107, 0111); repeat-detection window as the Kepler Robovetter and LEO's
+  unphysical-duration test at every SNR (0108); a star's newest search supersedes its earlier signals (0109).
+- TRICERATOPS runs (`tools/fpp.py`) require the background field-star population: the query is retried, and a run without it
+  is reported INCOMPLETE instead of an FPP that silently lacks the six background scenarios.
+- Vetting sheets: all 8 carry 20 TRICERATOPS runs, including the withdrawn object, whose sheet states the withdrawal.
+- Outgoing web requests identify as `vic-pipeline` with this repository's link.
+### Known issue (fixed for the next release)
+- In the vetting-sheet JSON, `ffi_diff_0016.combined.offset_sigma` treats the ratio of the all-sector offset to its
+  sector-scatter error as normal. With few sectors it follows Student's t: TIC 21031853 (2 sectors, listed 7.4) is equivalent
+  to 1.7 sigma, and TIC 230227930 (6 sectors, listed 3.2) to 2.3 sigma. The printed sheets give the offset with its error and
+  are not affected.
+
 ## [4.0.0a3] - 2026-12-24
 Second release candidate; production stays frozen until the trust standard passes (7 of 16 tests pass at this export: A1, A4, A5, A6, B1, B3, C3).
 ### Changed

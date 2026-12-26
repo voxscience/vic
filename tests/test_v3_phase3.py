@@ -82,6 +82,7 @@ def test_leo_fa_gate_rule(monkeypatch):
 def test_leo_fa_gate_0085_rule(monkeypatch):
     """Decision 0085: red-noise SNR > 20 alone, or > 8 with no LEO false-alarm test failing except FA:chases."""
     monkeypatch.setitem(config.SWITCHES, "pink_sde_gate", True); monkeypatch.setitem(config.SWITCHES, "leo_fa_gate_0085", True)
+    monkeypatch.setitem(config.SWITCHES, "leo_gate_0107", False)       # the 0085 rule itself (0107 is tested in test_leo_gate_0107.py)
     ok = lambda ignore=(): True; bad = lambda ignore=(): False; chases_only = lambda ignore=(): "FA:chases" in ignore
     assert A.strong_enough(9, 8.5, 0, 0.02, fa_ok=ok) and not A.strong_enough(9, 8.5, 0, 0.02, fa_ok=bad)
     assert A.strong_enough(9, 8.5, 0, 0.02, fa_ok=chases_only) and A.strong_enough(9, 20.5, 0, 0.02, fa_ok=bad)

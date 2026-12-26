@@ -3,7 +3,7 @@ Archive confirmed planets. Used to mask known transits and to label re-detection
 import io, requests, numpy as np, pandas as pd
 from .config import STATE
 
-UA = {"User-Agent": "Vic/1.0"}
+UA = {"User-Agent": "vic-pipeline/1.0 (+https://github.com/voxscience/vic)"}
 
 def _csv(url):
     r = requests.get(url, timeout=300, headers=UA); r.raise_for_status()

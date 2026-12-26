@@ -210,13 +210,17 @@ def combined_position(rows, q=None, snr=None):
     scatter / sqrt(n) (Bryson et al. 2013 sec. 5 combine per-quarter offsets; with no per-sector fit error, the scatter is the
     measured error). Needs >= 2 such sectors; None otherwise."""
     use = [r for r in rows if r.get("cd") and r["quality"] >= (QUALITY_MIN if q is None else q) and r["fit_snr"] >= (SNR_MIN if snr is None else snr)]
+    qlim = QUALITY_MIN if q is None else q
+    if len(use) < 2 and q is None:
+        # fallback for a position only (never a verdict): sectors with fit quality >= 0.5; the scatter error grows with them
+        use = [r for r in rows if r.get("cd") and r["quality"] >= 0.5 and r["fit_snr"] >= (SNR_MIN if snr is None else snr)]; qlim = 0.5
     if len(use) < 2: return None
     en = np.array([np.asarray(r["cd"], float) @ np.array([r["dx"], r["dy"]], float) for r in use])
     m, e = en.mean(axis=0), en.std(axis=0, ddof=1) / np.sqrt(len(use))
     e = np.maximum(e, 1.0)          # floor 1" (0.05 px), chosen so two agreeing sectors cannot claim sub-arcsecond precision (project choice)
     off = float(np.hypot(*m)); sig = float(off / np.hypot(*(e * m / max(off, 1e-9)))) if off > 0 else 0.0
     return dict(east_arcsec=round(float(m[0]), 2), north_arcsec=round(float(m[1]), 2), err_east=round(float(e[0]), 2), err_north=round(float(e[1]), 2),
-                offset_arcsec=round(off, 2), offset_sigma=round(sig, 2), n_sectors=len(use), sectors=[r["sector"] for r in use])
+                offset_arcsec=round(off, 2), offset_sigma=round(sig, 2), n_sectors=len(use), sectors=[r["sector"] for r in use], quality_min=qlim)
 
 def run(tic, ra, dec, P, t0, T14, others=(), sectors=None, n_sectors=MAX_SECTORS, images=None, expect=None):
     """t0 in BJD - 2457000, T14 in days. images: dict that receives each sector's images."""
@@ -283,7 +287,7 @@ def shadow(limit=20, run_id=None, beat=lambda *a, **k: None, stopping=lambda: Fa
     for sid, tic, ra, dec, P, t0, dur, two, st, dep, tm in pending(c, limit):
         if stopping(): break
         beat(f"difference images TIC {tic}", force=True)
-        oth = [(p, e - 2457000, d / 24) for p, e, d in c.execute("SELECT period, t0, dur_h FROM signals WHERE tic=? AND id<>? AND period > 0", (tic, sid))
+        oth = [(p, e - 2457000, d / 24) for p, e, d in c.execute("SELECT period, t0, dur_h FROM signals WHERE tic=? AND id<>? AND period > 0 AND verdict IS NOT 'SUPERSEDED'", (tic, sid))
                if not same_period(p, P)]
         r = run(tic, ra, dec, P, t0 - 2457000, dur / 24, oth, expect=expected_flux(dep / 1e6, tm) if dep and tm else None); dv = spoc_dv(tic, P) if two else None
         save(c, sid, tic, "signal", r, dv, run_id); n += 1

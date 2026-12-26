@@ -136,8 +136,27 @@ def m0009_keep_reviewed_signals(c):
                  WHEN EXISTS (SELECT 1 FROM reviews WHERE signal_id = OLD.id)
                  BEGIN SELECT RAISE(ABORT, 'signal has a review; delete the review first (B4)'); END""")
 
+def m0010_supersede(c):
+    """Decision 0109: a star's newest search supersedes its earlier signals and their reviews (history kept, never deleted)."""
+    for t, col, typ in (("signals", "superseded_run", "INTEGER"), ("signals", "superseded_verdict", "TEXT"), ("reviews", "superseded_status", "TEXT")):
+        if col not in [x[1] for x in c.execute(f"PRAGMA table_info({t})").fetchall()]:
+            c.execute(f"ALTER TABLE {t} ADD COLUMN {col} {typ}")
+
+def supersede(c, tic, keep_ids, run_id):
+    """Decision 0109: inside the transaction that writes a search of `tic`, supersede every earlier signal row of the star that
+    this search did not reproduce (keep_ids = rows written or reused by decision 0047), and the reviews of those rows.
+    Returns (signals superseded, reviews superseded)."""
+    keep = sorted({int(i) for i in keep_ids})
+    notin = f" AND id NOT IN ({','.join('?' * len(keep))})" if keep else ""    # NOT IN (NULL) would match nothing
+    old = [r[0] for r in c.execute(f"SELECT id FROM signals WHERE tic=? AND verdict IS NOT 'SUPERSEDED'{notin}", [tic] + keep)]
+    if not old: return 0, 0
+    q = ",".join("?" * len(old))
+    c.execute(f"UPDATE signals SET superseded_run=?, superseded_verdict=verdict, verdict='SUPERSEDED' WHERE id IN ({q})", [run_id] + old)
+    nr = c.execute(f"UPDATE reviews SET superseded_status=status, status='SUPERSEDED' WHERE signal_id IN ({q}) AND status IS NOT 'SUPERSEDED'", old).rowcount
+    return len(old), nr
+
 MIGRATIONS = [m0001_baseline, m0002_runs, m0003_truth_meter, m0004_peaks, m0005_ops_and_tces, m0006_phase1_phase2, m0007_star_props, m0008_scores,
-              m0009_keep_reviewed_signals]
+              m0009_keep_reviewed_signals, m0010_supersede]
 
 def migrate(c):
     c.execute("CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, name TEXT, applied_utc TEXT)")

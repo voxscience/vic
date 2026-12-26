@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings("ignore")
 DL = "https://mast.stsci.edu/api/v0.1/Download/file?uri="
 _session = requests.Session()
-_session.headers["User-Agent"] = "Vic/1.0"
+_session.headers["User-Agent"] = "vic-pipeline/1.0 (+https://github.com/voxscience/vic)"
 
 def products(tics):
     """Map tic -> list of (sector, kind, dataURI)."""

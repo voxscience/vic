@@ -160,7 +160,7 @@ def review_signal(c, sig_row, pool, known):
             if np.isfinite(kp + ke) and kp > 0: d = mask(d, kp, ke, kd / 24, 2.0)
         except (TypeError, ValueError):
             pass
-    for (oP, ot0, od) in c.execute("select period,t0,dur_h from signals where tic=? and kind='periodic' and id<>?", (tic, sid)).fetchall():
+    for (oP, ot0, od) in c.execute("select period,t0,dur_h from signals where tic=? and kind='periodic' and id<>? and verdict IS NOT 'SUPERSEDED'", (tic, sid)).fetchall():
         if oP and abs(oP / P - 1) > 0.003:
             d = mask(d, oP, ot0 - 2457000, od / 24, 1.5)
     t0 = t0bjd - 2457000

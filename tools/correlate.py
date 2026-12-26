@@ -89,7 +89,12 @@ def b3_fields(pkg, fit, sig):
         got = row(label)
         out.append(("REPORT.md", label, got is not None and val is not None and abs(float(got) - val) <= 0.51 * 10 ** -_digits(got) + 1e-9 * abs(val)
                     if got and "e" not in got else got is not None and val is not None and abs(float(got) / val - 1) < 0.05, got))
-    if "Transit-derived / catalogue stellar density" in t:
+    if "rho_max_ratio" not in fit and fit.get("rho_ratio") is not None:
+        # fit stored before decision 0059 (8236a19, 2026-12-14): that review was decided on rho_ratio, so the row must print it,
+        # labelled as the old rule (review.render_report)
+        got = row("Transit-implied stellar density (fitted b) / catalogue density")
+        out.append(("REPORT.md", "density = rho_ratio of the pre-0059 rule that decided it", got is not None and abs(float(got) / fit["rho_ratio"] - 1) < 0.05, got))
+    elif "Transit-derived / catalogue stellar density" in t:
         out.append(("REPORT.md", "density row prints rho_ratio, not the deciding rho_max_ratio (0059)", False, row("Transit-derived / catalogue stellar density")))
     else:
         got = row("Max transit-implied stellar density")

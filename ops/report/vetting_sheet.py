@@ -28,6 +28,13 @@ from vic import ffi_diff
 TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
 SV = __import__("vic.config", fromlist=["ROOT"]).ROOT / "state" / "science_value.json"   # follow-up block (K, TSM, ESM)
 
+
+def _withdrawn():
+    """Objects withdrawn as recommended candidates (ops/publish/overlay/candidates/withdrawn.json; CORRECTIONS.md is the record)."""
+    import json as _j, pathlib as _pl
+    f = _pl.Path(__file__).resolve().parents[1] / "publish" / "overlay" / "candidates" / "withdrawn.json"
+    return {k: v for k, v in _j.loads(f.read_text()).items() if not k.startswith("_")} if f.exists() else {}
+
 def gaia_cone(ra, dec, r_arcmin=2.5):
     q = (f"SELECT source_id, ra, dec, phot_g_mean_mag, ruwe, astrometric_excess_noise, astrometric_excess_noise_sig FROM gaiadr3.gaia_source WHERE "
          f"1=CONTAINS(POINT(ra,dec),CIRCLE({ra},{dec},{r_arcmin / 60})) AND phot_g_mean_mag IS NOT NULL")
@@ -138,12 +145,12 @@ def main():
         except Exception as e:
             print("pixel tests not measured:", repr(e)[:200])
     ffi = None
-    if not any(f.get("kind") == "tpf" for f in ver.get("input_files", [])):
+    if not any(f.get("kind") == "tpf" for f in ver.get("input_files", [])) or (ver.get("diff_image_0077") or {}).get("verdict") == "inconclusive":
         # C2 for stars without 2-minute target pixel files: PRF-fitted TESScut difference images (decision 0016, validated in
         # docs/ops/ffi_validation.md), with the sky-frame combined position and its error from the sector scatter
         try:
             from vic import ffi_diff as _fd      # alias: a bare name here would shadow the module-level ffi_diff in main()
-            ffi = _fd.run(tic, row["ra"], row["dec"], P, t0, D, n_sectors=10)
+            ffi = _fd.run(tic, row["ra"], row["dec"], P, t0, D, n_sectors=20)
             b_ = ffi.get("best") or {}
             ffi = dict(rule="0016", verdict=ffi["verdict"], best_sector=b_.get("sector"), best_offset_arcsec=b_.get("offset_arcsec"), best_quality=b_.get("quality"),
                        aperture_sig=b_.get("aperture_sig"), halo_ratio=b_.get("halo_ratio"), combined=ffi.get("combined"), ghost=ffi.get("ghost"), far=ffi.get("far"),
@@ -186,9 +193,13 @@ def main():
                 fit_package=fit_source, neb=neb, n_gaia_2p5arcmin=len(gt) if gt else None, diff_sector=img and img["sector"],
                 diff_image_0077=ver.get("diff_image_0077"), aperture_0082=ver.get("aperture_0082"), pixel_tests_measured_for_sheet=bool(ver.get("_measured_for_sheet")), ffi_diff_0016=ffi)
 
+    info["status"] = ("withdrawn: " + _withdrawn()[str(tic)]) if str(tic) in _withdrawn() else "planet candidate, not validated"
     with PdfPages(outdir / f"TIC{tic}_VETTING_SHEET.pdf") as pdf:
         fig = plt.figure(figsize=(8.27, 11.69))
-        fig.text(0.05, 0.965, f"TIC {tic}: vetting sheet (planet candidate, not validated)", size=14, weight="bold")
+        wd = _withdrawn().get(str(tic))
+        fig.text(0.05, 0.965, f"TIC {tic}: vetting sheet " + ("(WITHDRAWN, see CORRECTIONS.md)" if wd else "(planet candidate, not validated)"),
+                 size=14, weight="bold", color="firebrick" if wd else "black")
+        if wd: fig.text(0.05, 0.952, wd, size=8, color="firebrick")
         fig.text(0.05, 0.945, f"P = {P:.6f} d   T0 = {t0 + 2457000:.5f} BJD_TDB   T14 = {D * 24:.2f} h   depth = {dep_ppm:.0f} +/- {dep_err:.0f} ppm (review fit; "
                               f"box on this fold {prim['depth'] * 1e6:.0f} +/- {prim['err'] * 1e6:.0f})   {len(np.unique(epoch[np.abs(ph * P) < D / 2]))} transits", size=8.5)
         r_ = lambda v, n: "n/a" if v is None else round(float(v), n)
@@ -271,9 +282,9 @@ def main():
         if ffi:
             cb = ffi.get("combined")
             import textwrap as _tw
-            _t = (f"no 2-min pixel files: TESScut PRF difference images (0016; on-target injections 80/84 recovered): {ffi['verdict']}, best S{ffi['best_sector']} "
+            _t = (("no 2-min pixel files" if not any(f_.get("kind") == "tpf" for f_ in ver.get("input_files", [])) else "2-min difference image inconclusive") + f": TESScut PRF difference images (0016; on-target injections 80/84 recovered): {ffi['verdict']}, best S{ffi['best_sector']} "
                      f"{(ffi['best_offset_arcsec'] or 0):.1f}\" (fit quality {(ffi['best_quality'] or 0):.2f}); "
-                     + (f"all-sector position {cb['offset_arcsec']:.1f}\" +- {max(cb['err_east'], cb['err_north']):.1f}\" ({cb['n_sectors']} sectors); " if cb else "all-sector position: < 2 sectors pass the fit limits; ")
+                     + (f"all-sector position {cb['offset_arcsec']:.1f}\" +- {max(cb['err_east'], cb['err_north']):.1f}\" ({cb['n_sectors']} sectors, fit quality >= {cb.get('quality_min', 0.7)}); " if cb else "all-sector position: < 2 sectors pass the fit limits; ")
                      + f"aperture test (ring minus core depth): {(ffi['aperture_sig'] or 0):+.1f} sigma")
             for k_, l_ in enumerate(_tw.wrap(_t, 100)[:3]): fig.text(0.53, 0.376 - 0.0085 * k_, l_, size=5.2)
         elif apv or d7:

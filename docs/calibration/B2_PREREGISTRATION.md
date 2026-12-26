@@ -27,3 +27,16 @@ separately. A fully blind repeat needs TFOP dispositions made after 2026-12-23 2
 "run it now labelled partially unblinded, blind repeat later": B2 runs on the release as pre-registered and is reported as
 **partially unblinded (aggregate development exposure)**, holdout subset shown separately. A fully blind B2 repeat (B2b) is drawn
 from TFOP dispositions made after 2026-12-23 21:09 UTC when at least 59 new eligible false positives exist.
+
+## Execution change (2026-12-24 ~22:00 UTC; parallelism only, no method change)
+TRICERATOPS runs are dispatched by ~/m3/tri_wrap.sh: one run at a time on the second machine (same code e92fa4f, same pinned
+TRICERATOPS environment, the decision-0009 patched package copied across: marginal_likelihoods.py sha256 f04bcc0f..., recorded in
+every result file), the rest locally (at most 2, >= 10 GB free as decision 0057). Equivalence check on a finished B2 lead
+(TIC 26078330): remote FPP 0.0763 +/- 0.0087 vs local 0.0775; NFPP 3.07e-2 vs 3.06e-2 (within run-to-run scatter). The deep stage's
+own slot count was raised from 2 to 4 (b2-code/config/ops.toml; the wrapper enforces the local memory budget). 4 deep workers.
+
+## Execution note (2026-12-25 04:17 UTC, no label read)
+The measure step was rerun twice for execution faults, not for any result: (1) all 65 objects were refused by the provenance guard
+because a TRICERATOPS slot setting had been edited inside the frozen code folder (L59; setting restored); (2) the rerun crashed on a
+1 h D3 timeout under load after A2 and S5 completed. Second rerun uses measure_b.py (timeout logged and the run continues, 2 h limit,
+FAP_WORKERS per decision 0051, which gives the same result) and starts after the v5.2 gate. Grading and analysis code unchanged.

@@ -47,6 +47,9 @@ def limit_failures(h, cand_snr, cand_sde):
     if SWITCHES.get("pink_sde_gate") and (SWITCHES.get("leo_fa_gate_0085") or SWITCHES.get("leo_fa_gate")):   # 0085 / 0071: no SDE
         lo, alone, ign = (8.0, 20.0, ("FA:chases",)) if SWITCHES.get("leo_fa_gate_0085") else (PINK_SNR, PINK_ALONE, ())
         fa = [w for w in (h.get("leo_fa") or []) if w not in ign]
+        if SWITCHES.get("leo_fa_gate_0085") and SWITCHES.get("leo_gate_0107") and not (
+                SWITCHES.get("leo_gate_0111") and (h.get("ntr") or 0) < 4):   # decision 0107 (0111: only with >= 4 transits)
+            fa = [w for w in fa if w not in ("FA:invalid_transits", "FA:dmm") and (pink <= 14.0 or w == "FA:unphysical_duration")]
         why = [f"duration/period {fill:.3f} > {PINK_FILL}" if fill > PINK_FILL else None]
         if not (pink > alone):
             why += [f"red-noise SNR {pink:.1f} <= {lo}" if pink <= lo else None,

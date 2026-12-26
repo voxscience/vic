@@ -3,7 +3,7 @@ import json, queue, threading, time, traceback
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from .config import *
-from .db import connect, now
+from .db import connect, now, supersede
 from .fetch import plan, download_star, fetch_blobs, assemble
 from .analyze import prepare, analyze, stellar
 from .plot import plot
@@ -156,6 +156,8 @@ def search_star(c, run, item, known, leo):
             if same: ids[id(s)] = same; run.count("signals_unchanged"); continue
             ids[id(s)] = c.execute(f"INSERT INTO signals({','.join(SIG_COLS)}) VALUES({','.join('?' * len(SIG_COLS))})",
                                    [tce._v(s.get(k)) for k in SIG_COLS]).lastrowid
+        ns, nr = supersede(c, tic, ids.values(), run.id)      # decision 0109: the newest search of a star is the current one
+        if ns: run.count("signals_superseded", ns); run.count("reviews_superseded", nr)
         tces = tce.record(c, run.id, tic, "real", 0, sigs, signal_ids=ids)
         c.execute("INSERT OR REPLACE INTO results(tic, nsec, npts, baseline_d, cdpp_ppm, nsignals, seconds, utc, note, run_id) "
                   "VALUES(?,?,?,?,?,?,?,?,?,?)",

@@ -5,7 +5,7 @@ from vic.config import SWITCHES
 
 def test_0085_rule(monkeypatch):
     monkeypatch.setitem(SWITCHES, "pink_sde_gate", True); monkeypatch.setitem(SWITCHES, "leo_fa_gate", True)
-    monkeypatch.setitem(SWITCHES, "leo_fa_gate_0085", True)
+    monkeypatch.setitem(SWITCHES, "leo_fa_gate_0085", True); monkeypatch.setitem(SWITCHES, "leo_gate_0107", False)   # the 0085 rule itself
     only_chases = lambda ignore=(): not [w for w in ["FA:chases"] if w not in ignore]
     weak = lambda ignore=(): False
     assert analyze.strong_enough(9, 9.0, 3, 0.01, fa_ok=only_chases)            # SNR 9, only chases fired -> CANDIDATE

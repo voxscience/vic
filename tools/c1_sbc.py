@@ -12,6 +12,16 @@ def draw(i):
     rng = np.random.default_rng(int(os.environ.get("C1_SEED_BASE", 20270101)) + i)     # 0098: fresh draw = new base
     rp = rng.uniform(0.02, 0.12); b = rng.uniform(0, 0.9); rho = 10 ** rng.uniform(-0.7, 0.7)     # g/cm3 (Sun 1.41)
     P = rng.uniform(2, 10); snr = rng.uniform(15, 60); u1, u2 = 0.36 + rng.normal(0, 0.05), 0.30 + rng.normal(0, 0.05)
+    if os.environ.get("C1_PRIOR") == "0110":      # decision 0110: truths drawn from the fit's own priors (Talts et al. 2018)
+        from vic.physfit import PRIOR_0110 as Q, _ld
+        u1p, u2p = _ld(5700.0)
+        rp = rng.uniform(*Q["rp"]); b = rng.uniform(0, 1 + rp); rho = 10 ** rng.uniform(*Q["lrho"])
+        while True:                                  # the fit's limb-darkening prior, restricted to physical (q1, q2) in (0, 1)
+            u1, u2 = u1p + rng.normal(0, Q["ld_sigma"]), u2p + rng.normal(0, Q["ld_sigma"])
+            q1 = (u1 + u2) ** 2; q2 = u1 / (2 * (u1 + u2)) if u1 + u2 != 0 else -1
+            if 0 < q1 < 1 and 0 < q2 < 1: break
+        lnj_rel = rng.uniform(*Q["lnj_rel"])
+        return dict(i=i, rp=rp, b=b, rho=rho, P=P, snr=snr, u1=u1, u2=u2, lnj_rel=lnj_rel, seed=int(rng.integers(1 << 30)))
     return dict(i=i, rp=rp, b=b, rho=rho, P=P, snr=snr, u1=u1, u2=u2, seed=int(rng.integers(1 << 30)))
 
 
@@ -19,7 +29,7 @@ def run(out, shard, nsh, n=60):
     from vic import physfit
     outp = _p.Path(out); done = {json.loads(l)["i"] for l in open(outp)} if outp.exists() else set()
     for i in range(int(shard), int(n), int(nsh)):
-        if i in done: continue
+        if i in done or (os.environ.get("C1_ONLY") and str(i) not in os.environ["C1_ONLY"].split(",")): continue
         x = draw(i); rng = np.random.default_rng(x["seed"])
         t = np.arange(1500.0, 1527.0, 2 / 1440); t0 = 1500.0 + rng.uniform(0, x["P"])
         q1 = (x["u1"] + x["u2"]) ** 2; q2 = x["u1"] / (2 * (x["u1"] + x["u2"]))
@@ -27,10 +37,11 @@ def run(out, shard, nsh, n=60):
         dur = x["P"] / np.pi * np.arcsin(min(1.0, np.sqrt(max((1 + x["rp"]) ** 2 - x["b"] ** 2, 1e-9)) / a))
         intr = np.abs((((t - t0) / x["P"] + 0.5) % 1 - 0.5) * x["P"]) < dur / 2
         noise = x["rp"] ** 2 * np.sqrt(max(intr.sum(), 1)) / x["snr"]
-        r = mod + noise * rng.standard_normal(len(t))
+        if "lnj_rel" in x: noise = noise / np.sqrt(1 + np.exp(2 * x["lnj_rel"]))   # 0110: white sigma + jitter keep the drawn SNR
+        r = mod + noise * np.sqrt(1 + np.exp(2 * x.get("lnj_rel", -np.inf))) * rng.standard_normal(len(t))
         rec = dict(x, a_rs=float(a), dur_h=float(dur * 24), noise=float(noise))
         try:
-            o = physfit.fit(t, r, np.full(len(t), noise), x["P"], t0, dur, x["rp"] ** 2, teff=5700, rho_cat=x["rho"], exp_min=2.0, seed=1, conv=os.environ.get("C1_CONV"))
+            o = physfit.fit(t, r, np.full(len(t), noise), x["P"], t0, dur, x["rp"] ** 2, teff=5700, rho_cat=x["rho"], exp_min=2.0, seed=1, conv=os.environ.get("C1_CONV"), prior=os.environ.get("C1_PRIOR"))
             rec.update(rp_rs=o.get("rp_rs"), b_95=o.get("b_95"), rho_ratio_95=o.get("rho_ratio_95"), rho_ratio=o.get("rho_ratio"),
                        converged=o.get("converged"), autocorr_steps=o.get("autocorr_steps"), rhat_max=o.get("rhat_max"), ess_min=o.get("ess_min"), error=o.get("error"),
                        ess_bulk=o.get("ess_bulk"), ess_tail=o.get("ess_tail"), n_distinct_starts=o.get("n_distinct_starts"), convergence_rule=o.get("convergence_rule"), sampler=o.get("sampler"))

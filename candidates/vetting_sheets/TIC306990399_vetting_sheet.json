@@ -533,20 +533,20 @@
    "depth_needed": 0.1241
   },
   {
-   "source_id": 5909771885722773504,
-   "sep_arcsec": 85.2,
-   "pa_deg": 211.0,
-   "G": 17.49,
-   "dG": 4.87,
-   "depth_needed": 0.1267
-  },
-  {
    "source_id": 5909772405422169472,
    "sep_arcsec": 85.2,
    "pa_deg": 329.0,
    "G": 15.44,
    "dG": 2.81,
    "depth_needed": 0.0203
+  },
+  {
+   "source_id": 5909771885722773504,
+   "sep_arcsec": 85.2,
+   "pa_deg": 211.0,
+   "G": 17.49,
+   "dG": 4.87,
+   "depth_needed": 0.1267
   },
   {
    "source_id": 5909760585671989632,
@@ -709,14 +709,6 @@
    "depth_needed": 0.5947
   },
   {
-   "source_id": 5909771851363027712,
-   "sep_arcsec": 103.3,
-   "pa_deg": 202.0,
-   "G": 18.11,
-   "dG": 5.49,
-   "depth_needed": 0.2232
-  },
-  {
    "source_id": 5911273582391958144,
    "sep_arcsec": 103.3,
    "pa_deg": 7.0,
@@ -725,12 +717,12 @@
    "depth_needed": 0.0974
   },
   {
-   "source_id": 5909772469838344320,
-   "sep_arcsec": 103.4,
-   "pa_deg": 291.0,
-   "G": 17.92,
-   "dG": 5.29,
-   "depth_needed": 0.1868
+   "source_id": 5909771851363027712,
+   "sep_arcsec": 103.3,
+   "pa_deg": 202.0,
+   "G": 18.11,
+   "dG": 5.49,
+   "depth_needed": 0.2232
   },
   {
    "source_id": 5911273582381881728,
@@ -739,6 +731,14 @@
    "G": 17.22,
    "dG": 4.6,
    "depth_needed": 0.0993
+  },
+  {
+   "source_id": 5909772469838344320,
+   "sep_arcsec": 103.4,
+   "pa_deg": 291.0,
+   "G": 17.92,
+   "dG": 5.29,
+   "depth_needed": 0.1868
   },
   {
    "source_id": 5909772366759140992,
@@ -973,20 +973,20 @@
    "depth_needed": 0.0574
   },
   {
-   "source_id": 5911273582381892224,
-   "sep_arcsec": 121.1,
-   "pa_deg": 355.0,
-   "G": 18.87,
-   "dG": 6.24,
-   "depth_needed": 0.4475
-  },
-  {
    "source_id": 5909760547009123712,
    "sep_arcsec": 121.1,
    "pa_deg": 89.0,
    "G": 18.67,
    "dG": 6.04,
    "depth_needed": 0.3714
+  },
+  {
+   "source_id": 5911273582381892224,
+   "sep_arcsec": 121.1,
+   "pa_deg": 355.0,
+   "G": 18.87,
+   "dG": 6.24,
+   "depth_needed": 0.4475
   },
   {
    "source_id": 5911273651111439360,
@@ -1349,20 +1349,20 @@
    "depth_needed": 0.7255
   },
   {
-   "source_id": 5911261861416327680,
-   "sep_arcsec": 140.9,
-   "pa_deg": 26.0,
-   "G": 19.39,
-   "dG": 6.76,
-   "depth_needed": 0.7211
-  },
-  {
    "source_id": 5911273612446855168,
    "sep_arcsec": 140.9,
    "pa_deg": 8.0,
    "G": 17.78,
    "dG": 5.15,
    "depth_needed": 0.1644
+  },
+  {
+   "source_id": 5911261861416327680,
+   "sep_arcsec": 140.9,
+   "pa_deg": 26.0,
+   "G": 19.39,
+   "dG": 6.76,
+   "depth_needed": 0.7211
   },
   {
    "source_id": 5911261865721505536,
@@ -1381,20 +1381,20 @@
    "depth_needed": 0.533
   },
   {
-   "source_id": 5911261762641936384,
-   "sep_arcsec": 141.5,
-   "pa_deg": 80.0,
-   "G": 16.95,
-   "dG": 4.33,
-   "depth_needed": 0.0776
-  },
-  {
    "source_id": 5909760516952502656,
    "sep_arcsec": 141.5,
    "pa_deg": 115.0,
    "G": 14.4,
    "dG": 1.78,
    "depth_needed": 0.0087
+  },
+  {
+   "source_id": 5911261762641936384,
+   "sep_arcsec": 141.5,
+   "pa_deg": 80.0,
+   "G": 16.95,
+   "dG": 4.33,
+   "depth_needed": 0.0776
   },
   {
    "source_id": 5911273612446853760,
@@ -1477,20 +1477,20 @@
    "depth_needed": 0.1779
   },
   {
-   "source_id": 5909760547017655040,
-   "sep_arcsec": 146.2,
-   "pa_deg": 90.0,
-   "G": 19.17,
-   "dG": 6.55,
-   "depth_needed": 0.5904
-  },
-  {
    "source_id": 5911261865721506176,
    "sep_arcsec": 146.2,
    "pa_deg": 37.0,
    "G": 16.1,
    "dG": 3.47,
    "depth_needed": 0.0362
+  },
+  {
+   "source_id": 5909760547017655040,
+   "sep_arcsec": 146.2,
+   "pa_deg": 90.0,
+   "G": 19.17,
+   "dG": 6.55,
+   "depth_needed": 0.5904
   },
   {
    "source_id": 5909760551315040896,
@@ -1596,6 +1596,7 @@
  },
  "pixel_tests_measured_for_sheet": true,
  "ffi_diff_0016": null,
+ "status": "planet candidate, not validated",
  "followup": {
   "tic": 306990399,
   "provisional": false,

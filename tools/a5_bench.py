@@ -59,6 +59,8 @@ def run():
     from vic import truth, campaign
     sys.path.insert(0, str(REPO / 'tools')); from flowcal import _gate_timed_step
     S = json.load(open(SAMPLE))["sample"]; OUT.mkdir(parents=True, exist_ok=True); outp = OUT / "a5.jsonl"
+    if os.environ.get("A5_SHARD"):       # "i/n": hosts i, i+n, ... into a5_s<i>.jsonl (parallel runs; concatenate before report)
+        i, n = map(int, os.environ["A5_SHARD"].split("/")); S = S[i::n]; outp = OUT / f"a5_s{i}.jsonl"
     done = {(json.loads(l)["tic"], json.loads(l)["copy"]) for l in open(outp)} if outp.exists() else set()
     live = sqlite3.connect(f"file:{LIVE_DB}?mode=ro", uri=True)
     with ThreadPoolExecutor(12) as pool:
@@ -79,6 +81,9 @@ def run():
                     per = [s for s in sx if s["kind"] == "periodic"]
                     recs.append(dict(tic=x["tic"], copy=c, n_signals=len(per), n_candidate=sum(s["verdict"] == "CANDIDATE" for s in per),
                                      candidates=[dict(period=s["period"], snr_pink=s.get("snr_pink"), sde=s["sde"]) for s in per if s["verdict"] == "CANDIDATE"],
+                                     # 0107: every signal the LEO gate judged, so any gate subset can be re-applied offline
+                                     leo=[dict(period=s["period"], snr_pink=s.get("snr_pink"), verdict=s["verdict"], flags=s.get("flags"), fill=s.get("fill"),
+                                               leo_fa=s.get("leo_fa")) for s in per if s.get("leo_fa") is not None],
                                      seconds=round(time.time() - t1, 1)))
             except Exception as e:
                 recs = [dict(tic=x["tic"], copy=c, error=repr(e)[:200]) for c in copies]

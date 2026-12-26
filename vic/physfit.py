@@ -10,6 +10,12 @@ import numpy as np
 G_CGS = 6.674e-8
 
 
+# Decision 0110: priors of the fit = the distribution the C1 simulations draw their truths from (Talts et al. 2018).
+# Rp/R* 0.01-0.3 (deeper dips are binaries for this pipeline's purpose); b U(0, 1 + Rp/R*); log10 rho* U(-2, 2) g/cm3
+# (0.01: evolved subgiants; 100: late M dwarfs, TRAPPIST-1 ~ 53 rho_sun = 75 g/cm3); jitter ln(j/sigma) U(-5, 0); limb darkening
+# Gaussian(table value, 0.1) in u1, u2 as before.
+PRIOR_0110 = dict(rp=(0.01, 0.3), lrho=(-2.0, 2.0), lnj_rel=(-5.0, 0.0), ld_sigma=0.1)
+
 def _a_rs(rho_cgs, P_d):
     return (G_CGS * rho_cgs * (P_d * 86400.0) ** 2 / (3 * np.pi)) ** (1 / 3)
 
@@ -42,7 +48,7 @@ def _split_rhat_ess(chain, tau):
     ess = chain.shape[0] * chain.shape[1] / np.asarray(tau)
     return float(np.nanmax(rhat)), float(np.nanmin(ess))
 
-V3_K, V3_PARAMS = 4, (0, 1, 2, 3, 4)       # ensembles; diagnosed parameters: t0, dP, Rp/R*, b, log10 rho (the reported quantities)
+V3_K, V3_PARAMS, V4_MAX_STEPS = 4, (0, 1, 2, 3, 4), 100000       # ensembles; diagnosed parameters: t0, dP, Rp/R*, b, log10 rho (the reported quantities)
 
 
 def _v3_draws(sampler, tau):
@@ -52,7 +58,7 @@ def _v3_draws(sampler, tau):
     return sampler.get_chain(discard=2 * t_, thin=max(1, t_), flat=True)
 
 
-def _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p, u2p, t, nwalkers, rho_cat):
+def _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p, u2p, t, nwalkers, rho_cat, conv="v3"):
     """Decision 0098 (C1): V3_K independent ensembles, each started at a different optimum of the multi-start search (the K best
     distinct in b; repeats of the best if fewer), sampled until every ensemble is longer than 50 of its own autocorrelation times;
     converged when the rank-normalised split-R-hat across ensembles is <= 1.01 and bulk and tail ESS >= 400 for every reported
@@ -73,11 +79,19 @@ def _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p
         sm = emcee.EnsembleSampler(per, nd, lnprob, moves=[(emcee.moves.DEMove(), 0.8), (emcee.moves.DESnookerMove(), 0.2)])
         sm.random_state = np.random.RandomState(seed * 100 + k).get_state(); samplers.append(sm); states.append(st)
     converged, rh, ess_b, ess_t, taus = False, np.inf, 0.0, 0.0, None
+    v4 = conv == "v4"
     while samplers[0].iteration < max_steps:
         states = [sm.run_mcmc(st, nsteps, progress=False) for sm, st in zip(samplers, states)]
         taus = [sm.get_autocorr_time(tol=0) for sm in samplers]
-        if not all(np.all(np.isfinite(tt)) and sm.iteration > 50 * np.nanmax(tt) for sm, tt in zip(samplers, taus)): continue
-        dr = [_v3_draws(sm, tt) for sm, tt in zip(samplers, taus)]; n = min(len(d) for d in dr)
+        if v4:
+            # decision 0103: no 50-tau precondition (that is emcee's advice for a reliable tau estimate, not a convergence test);
+            # R-hat and ESS decide (Vehtari et al. 2021). Draws: second half of each ensemble, thinned by its current tau estimate.
+            if not all(np.all(np.isfinite(tt)) for tt in taus): continue
+            dr = [sm.get_chain(discard=sm.iteration // 2, thin=max(1, int(np.ceil(np.nanmax(tt)))), flat=True) for sm, tt in zip(samplers, taus)]
+        else:
+            if not all(np.all(np.isfinite(tt)) and sm.iteration > 50 * np.nanmax(tt) for sm, tt in zip(samplers, taus)): continue
+            dr = [_v3_draws(sm, tt) for sm, tt in zip(samplers, taus)]
+        n = min(len(d) for d in dr)
         if n < 50: continue
         arr = np.stack([d[-n:][:, V3_PARAMS] for d in dr])                    # (chains, draws, params)
         rh = max(float(az.rhat(arr[:, :, j], method="rank")) for j in range(arr.shape[2]))
@@ -91,7 +105,8 @@ def _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p
                autocorr_steps=float(max(np.nanmax(tt) for tt in taus)) if ok else None, rhat_max=rh, ess_min=min(ess_b, ess_t),
                ess_bulk=ess_b, ess_tail=ess_t, n_distinct_starts=len({round(float(x[3]), 2) for x in starts}),
                acceptance=float(np.mean([np.mean(sm.acceptance_fraction) for sm in samplers])),
-               convergence_rule="0098 (K=4 ensembles, rank-normalised split-R-hat <= 1.01, bulk and tail ESS >= 400; ArviZ)")
+               convergence_rule=("0103 (K=4 ensembles, no 50-tau precondition, max 100,000 steps; " if conv == "v4" else "0098 (K=4 ensembles, ")
+               + "rank-normalised split-R-hat <= 1.01, bulk and tail ESS >= 400; ArviZ)")
     return out
 
 
@@ -115,7 +130,7 @@ def _summarise(ch, P, u1p, u2p, t, rho_cat):
     return out
 
 
-def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, nsteps=2000, burn=1000, exp_min=10.0, seed=1, max_steps=40000, conv=None):
+def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, nsteps=2000, burn=1000, exp_min=10.0, seed=1, max_steps=40000, conv=None, prior=None):
     """t in days (BTJD), r = relative flux - 1, sig errors. Returns a dict of posterior summaries."""
     import emcee
     t = np.asarray(t, float); r = np.asarray(r, float); sig = np.asarray(sig, float)
@@ -128,10 +143,14 @@ def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, 
     rho0 = 3 * np.pi / (G_CGS * (P * 86400) ** 2) * (P / (np.pi * dur_d)) ** 3          # b = 0, Rp << R* (Seager & Mallen-Ornelas 2003)
     lrho0 = float(np.log10(np.clip(rho0, 1e-3, 1e3)))
     nep = max(1.0, (t.max() - t.min()) / P)
+    lns = float(np.log(np.median(sig)))
 
     def lnprob(x):
         t0_, dP, rp, b, lrho, q1, q2, lnj = x
-        if not (0 < rp < 0.5 and 0 <= b < 1 + rp and -3 < lrho < 3 and 0 < q1 < 1 and 0 < q2 < 1 and -15 < lnj < -2): return -np.inf
+        if prior == "0110":   # decision 0110: physical ranges, the same priors the simulations (C1) draw from
+            if not (PRIOR_0110["rp"][0] < rp < PRIOR_0110["rp"][1] and 0 <= b < 1 + rp and PRIOR_0110["lrho"][0] < lrho < PRIOR_0110["lrho"][1]
+                    and 0 < q1 < 1 and 0 < q2 < 1 and lns + PRIOR_0110["lnj_rel"][0] < lnj < lns + PRIOR_0110["lnj_rel"][1]): return -np.inf
+        elif not (0 < rp < 0.5 and 0 <= b < 1 + rp and -3 < lrho < 3 and 0 < q1 < 1 and 0 < q2 < 1 and -15 < lnj < -2): return -np.inf
         if abs(t0_ - t0) > dur_d or abs(dP) > dur_d / nep: return -np.inf
         u1, u2 = 2 * np.sqrt(q1) * q2, np.sqrt(q1) * (1 - 2 * q2)
         lp = -0.5 * (((u1 - u1p) / 0.1) ** 2 + ((u2 - u2p) / 0.1) ** 2)
@@ -143,6 +162,8 @@ def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, 
 
     rng = np.random.default_rng(seed)
     q1p = (u1p + u2p) ** 2; q2p = u1p / (2 * (u1p + u2p))
+    if prior == "0110":
+        rp0 = float(np.clip(rp0, PRIOR_0110["rp"][0] * 1.05, PRIOR_0110["rp"][1] * 0.95)); lrho0 = float(np.clip(lrho0, PRIOR_0110["lrho"][0] + 0.05, PRIOR_0110["lrho"][1] - 0.05))
     p0 = np.array([t0, 0.0, rp0, 0.3, lrho0, q1p, q2p, np.log(np.median(sig) * 0.1)])
     scale = np.array([dur_d * 0.02, dur_d * 0.002 / nep, rp0 * 0.05, 0.1, 0.1, 0.05, 0.05, 0.5])
     # Start: maximum a posteriori from a multi-start optimisation over the geometry (b in 0..1.1 and Rp/R* up to 3x the box
@@ -167,8 +188,8 @@ def fit(t, r, sig, P, t0, dur_d, depth, teff=5700.0, rho_cat=None, nwalkers=48, 
     # `nsteps` until the chain is longer than 50 integrated autocorrelation times and the estimate changed by < 1%, up to max_steps.
     # Differential-evolution moves (Ter Braak 2006; Nelson et al. 2014; emcee 3 docs "Moves") mix far faster than the default
     # stretch move on the strongly correlated b / Rp/R* / density posterior of a transit (tau ~ 900-2200 steps with stretch).
-    if conv == "v3":
-        return _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max_steps, P, u1p, u2p, t, nwalkers, rho_cat)
+    if conv in ("v3", "v4"):
+        return _fit_v3(lnprob, sols, best, tiny, rng, seed, nsteps, burn, max(max_steps, V4_MAX_STEPS) if conv == "v4" else max_steps, P, u1p, u2p, t, nwalkers, rho_cat, conv)
     sampler = emcee.EnsembleSampler(nwalkers, len(p0), lnprob, moves=[(emcee.moves.DEMove(), 0.8), (emcee.moves.DESnookerMove(), 0.2)])
     sampler.random_state = np.random.RandomState(seed).get_state()     # reproducible: same data and seed give the same chain
     state, old_tau, converged, tau = start, np.inf, False, np.full(len(p0), np.nan)

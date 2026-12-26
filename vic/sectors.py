@@ -4,7 +4,7 @@ import io, json, time, requests, pandas as pd
 from .config import STATE
 from .db import connect
 
-UA = {"User-Agent": "Vic/1.0"}
+UA = {"User-Agent": "vic-pipeline/1.0 (+https://github.com/voxscience/vic)"}
 
 def get(url, missing=(404,), tries=4, **kw):
     """GET that tells 'not published yet' (None) from an outage (NetworkError), so a bad hour at the archive can never

@@ -24,3 +24,8 @@ Fresh draw: 60 simulations, C1_SEED_BASE = 20280101 (the 0079/0089 draws used 20
 2. Convergence: >= 54 of 60 fits converge (90%).
 3. Every non-converged fit is labelled so wherever a fit is shown.
 Tool hashes (sha256, first 16): physfit.py b7b7c53780e56417, c1_sbc.py 22634cb656af8490.
+
+## Result (2026-12-24 ~20:45 UTC): mark 2 FAILS; draw stopped
+34 of 60 simulations done on the second machine: 27 converged, 7 did not (sims 9, 11, 12, 14, 16, 17, 30); the mark allows at most
+6 of 60, so it cannot be met. The failures are the 50-tau precondition never being reached (L52). Draw stopped to free capacity;
+partial results kept (~/m3/c1v3/partial.jsonl). C1 is graded under 0103 (fresh draw, seed base 20290101).

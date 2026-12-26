@@ -275,7 +275,204 @@
   "why": "1 transits with aperture depths (< 4)"
  },
  "pixel_tests_measured_for_sheet": true,
- "ffi_diff_0016": null,
+ "ffi_diff_0016": {
+  "rule": "0016",
+  "verdict": "ON_TARGET",
+  "best_sector": 83,
+  "best_offset_arcsec": 6.167361918306455,
+  "best_quality": 0.842263629275564,
+  "aperture_sig": 1.1004446757358808,
+  "halo_ratio": 33.36568561589424,
+  "combined": {
+   "east_arcsec": 1.38,
+   "north_arcsec": -3.03,
+   "err_east": 1.37,
+   "err_north": 2.1,
+   "offset_arcsec": 3.33,
+   "offset_sigma": 1.67,
+   "n_sectors": 8,
+   "sectors": [
+    83,
+    82,
+    81,
+    79,
+    59,
+    58,
+    56,
+    54
+   ],
+   "quality_min": 0.7
+  },
+  "ghost": false,
+  "far": false,
+  "sectors": [
+   {
+    "sector": 86,
+    "offset_arcsec": 110.46407329820086,
+    "quality": 0.3234905281390796,
+    "fit_snr": 1.3743700796139466,
+    "aperture_sig": -0.1937102508481071
+   },
+   {
+    "sector": 85,
+    "offset_arcsec": 20.429904700160726,
+    "quality": 0.5966101100249506,
+    "fit_snr": 27.52373720198421,
+    "aperture_sig": 4.110724215560223
+   },
+   {
+    "sector": 84,
+    "offset_arcsec": 9.848166405298644,
+    "quality": 0.6107152719409472,
+    "fit_snr": 3.141337382533189,
+    "aperture_sig": -0.34239740510136
+   },
+   {
+    "sector": 83,
+    "offset_arcsec": 6.167361918306455,
+    "quality": 0.842263629275564,
+    "fit_snr": 5.093940528130062,
+    "aperture_sig": 1.1004446757358808
+   },
+   {
+    "sector": 82,
+    "offset_arcsec": 12.333831902167129,
+    "quality": 0.7471785309593382,
+    "fit_snr": 3.0454113008777215,
+    "aperture_sig": 0.20113653871589057
+   },
+   {
+    "sector": 81,
+    "offset_arcsec": 2.911696379910557,
+    "quality": 0.722278248989813,
+    "fit_snr": 2.668547780650883,
+    "aperture_sig": 0.35339080689633895
+   },
+   {
+    "sector": 79,
+    "offset_arcsec": 2.5708127014874185,
+    "quality": 0.7425467088655107,
+    "fit_snr": 4.453493373277284,
+    "aperture_sig": 0.40767451863262916
+   },
+   {
+    "sector": 77,
+    "offset_arcsec": 4.517972426179148,
+    "quality": 0.5964603116000601,
+    "fit_snr": 4.5285717483084245,
+    "aperture_sig": 1.1376378060991437
+   },
+   {
+    "sector": 76,
+    "offset_arcsec": 6.825907100555485,
+    "quality": 0.5933840215149363,
+    "fit_snr": 3.384948951127196,
+    "aperture_sig": 0.8599751921928593
+   },
+   {
+    "sector": 75,
+    "offset_arcsec": 13.935788169130422,
+    "quality": 0.5389251469130872,
+    "fit_snr": 3.0732745628326468,
+    "aperture_sig": 0.7034768236897228
+   },
+   {
+    "sector": 74,
+    "offset_arcsec": 10.545400243197115,
+    "quality": 0.43101786190832386,
+    "fit_snr": 0.7954936433284503,
+    "aperture_sig": -0.25484496601650725
+   },
+   {
+    "sector": 60,
+    "offset_arcsec": 7.398604817720494,
+    "quality": 0.5934782617166791,
+    "fit_snr": 3.3428181611608876,
+    "aperture_sig": -0.49090302911399664
+   },
+   {
+    "sector": 59,
+    "offset_arcsec": 4.215557247267174,
+    "quality": 0.7351072570264485,
+    "fit_snr": 1.09044012199961,
+    "aperture_sig": 0.03264916997609465
+   },
+   {
+    "sector": 58,
+    "offset_arcsec": 7.4895535679416785,
+    "quality": 0.8207963459744724,
+    "fit_snr": 3.465958454132788,
+    "aperture_sig": 0.30397551897744185
+   },
+   {
+    "sector": 56,
+    "offset_arcsec": 3.6645334534956038,
+    "quality": 0.726760301101146,
+    "fit_snr": 3.960253599126435,
+    "aperture_sig": 1.177649488554518
+   },
+   {
+    "sector": 55,
+    "offset_arcsec": 13.891781952935705,
+    "quality": 0.5031873939573572,
+    "fit_snr": 0.9806911114142097,
+    "aperture_sig": -0.19377166345974917
+   },
+   {
+    "sector": 54,
+    "offset_arcsec": 13.81585238276593,
+    "quality": 0.7774517187454061,
+    "fit_snr": 1.6986591855927582,
+    "aperture_sig": 0.04381577856389535
+   },
+   {
+    "sector": 52,
+    "offset_arcsec": 7.717340609072311,
+    "quality": 0.5782161648292417,
+    "fit_snr": 1.3089103727815101,
+    "aperture_sig": -0.23813546064888058
+   },
+   {
+    "sector": 51,
+    "offset_arcsec": 8.342793865994972,
+    "quality": 0.6226221203197637,
+    "fit_snr": 1.9789235435355397,
+    "aperture_sig": -0.09956307216960021
+   },
+   {
+    "sector": 50,
+    "offset_arcsec": 5.778145512975112,
+    "quality": 0.22683680841017095,
+    "fit_snr": 0.16329970679470135,
+    "aperture_sig": -0.037743926801895894
+   }
+  ],
+  "tried": [
+   86,
+   85,
+   84,
+   83,
+   82,
+   81,
+   79,
+   78,
+   77,
+   76,
+   75,
+   74,
+   60,
+   59,
+   58,
+   57,
+   56,
+   55,
+   54,
+   52,
+   51,
+   50
+  ]
+ },
+ "status": "planet candidate, not validated",
  "followup": {
   "tic": 353855214,
   "provisional": false,

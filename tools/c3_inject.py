@@ -12,13 +12,14 @@ from concurrent.futures import ThreadPoolExecutor
 
 FLOOR = 0.15          # decision 0084: detrender systematic, 15% of the depth (fixed on development CP/KP)
 OC_SCALE = 3.0        # decision 0084 development: best scale tried (still above the bound there); fixed before this run
+PFX = __import__("os").environ.get("D1_PREFIX", "d1_")   # 0084 am. 3: "c3x_" for the dedicated O-C draw
 COLS = ("tic", "priority", "nsec", "tmag", "teff", "rad", "known_toi", "ra", "dec", "sectors")
 
 
 def select(d1):
     """The pre-registered selection: recovered at the injected period with verdict CANDIDATE, all of them, in key order."""
     R = [json.loads(l) for l in open(d1)]
-    R = [r for r in R if r.get("recovered") == 1 and r.get("recovered_as") == "period" and r.get("rec_verdict") == "CANDIDATE" and ":d1_" in r["key"]]
+    R = [r for r in R if r.get("recovered") == 1 and r.get("recovered_as") == "period" and r.get("rec_verdict") == "CANDIDATE" and f":{PFX}" in r["key"]]
     return sorted(R, key=lambda r: r["key"])
 
 
@@ -40,7 +41,7 @@ def run(d1, out, shard, nsh):
                 row = dict(zip(COLS, live.execute(f"SELECT {','.join(COLS)} FROM targets WHERE tic=?", (r["tic"],)).fetchone()))
                 lc = download_star(r["tic"], plan(r["tic"], row["ra"], row["dec"], row["sectors"]), pool)
                 rad, teff = float(row["rad"] or 1.0), float(row["teff"] or 5500.0)
-                j = r["key"].split(":d1_")[1]; tag = f"d1_{j}" + (f"_{r['redraws']}" if r.get("redraws") else "")
+                j = r["key"].split(f":{PFX}")[1]; tag = f"{PFX}{j}" + (f"_{r['redraws']}" if r.get("redraws") else "")
                 lcx, prm = truth.inject(lc, rad, teff, r["tic"], p_range=(0.5, 100.0), rp_re=r["truth"]["rp_re"], tag=tag)
                 if abs(prm["period"] / r["truth"]["period"] - 1) > 1e-9: raise RuntimeError("injection not reproduced (period differs)")
                 sg = [s for s in r["signals"] if abs(s["period"] / r["rec_period"] - 1) < 1e-9][0]
@@ -68,10 +69,12 @@ def report(out):
     from scipy.stats import beta
     R = [json.loads(l) for l in open(out)]; G = [r for r in R if "error" not in r]
     up = lambda k, n: beta.ppf(0.95, k + 1, n - k) if n else float("nan")
+    lo = lambda k, n: beta.ppf(0.05, k, n - k + 1) if k else 0.0
+    verdict = lambda k, n: "PASS" if n and up(k, n) <= 0.02 else "FAIL" if n and lo(k, n) > 0.02 else "UNRESOLVED"   # decision 0069
     k = sum(not r["detrend_passes"] for r in G); n = len(G)
     print(f"C3 held-out on injections: {len(R)} copies, {len(R) - n} errors")
     print(f"(1) second detrending: {k}/{n} fail = {100 * k / max(n, 1):.2f}% (one-sided 95% upper {100 * up(k, n):.2f}%); mark <= 2% upper -> "
-          f"{'PASS' if up(k, n) <= 0.02 else 'FAIL'}")
+          f"{verdict(k, n)}")
     import c3_check as C
     kv = nt = 0
     for r in G:     # O-C at the fixed error scale (timing errors x OC_SCALE), variation called at p <= 1e-3 as in 0084
@@ -81,7 +84,7 @@ def report(out):
         nt += 1; kv += o["p_constant_period"] <= 1e-3
     T = range(nt)
     print(f"(3) O-C at scale {OC_SCALE}: {kv}/{len(T)} timing-testable injections called a variation = {100 * kv / max(len(T), 1):.2f}% "
-          f"(upper {100 * up(kv, len(T)):.2f}%); mark <= 2% upper -> {'PASS' if len(T) and up(kv, len(T)) <= 0.02 else 'FAIL'}")
+          f"(upper {100 * up(kv, len(T)):.2f}%); mark <= 2% upper -> {verdict(kv, len(T))}")
 
 
 if __name__ == "__main__":

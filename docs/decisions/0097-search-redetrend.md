@@ -21,3 +21,7 @@ and window), and the next search runs on that light curve. The first search is u
    McNemar p >= 0.05); CP/KP reaching CANDIDATE not fewer (p >= 0.05 for a fall).
 2. A2 = 0 CP/KP demoted by a mask residual; A4 total flag loss upper bound still <= 5%.
 3. Trial gate (benchmark, injections, null copies with the 0095 leak rule) and the regression gate.
+
+## Result (2026-12-24 20:17 UTC): NOT ADOPTED
+Population run stopped at 1,954 of 2,764 paired TOIs once mark 1 had failed decisively: CP/KP reaching CANDIDATE 942 -> 931
+(1 gained, 12 lost; one-sided McNemar p = 0.0017; FPs 7 gained, 7 lost). Two new A2 demotions. Cause and replacement: 0097b.

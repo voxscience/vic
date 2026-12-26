@@ -37,7 +37,7 @@ def site(name):
     t = time.time()
     for url in SITES[name]:
         try:
-            with requests.get(url, timeout=30, stream=True, headers={"User-Agent": "Vic/3", "Range": "bytes=0-2879"}) as r:
+            with requests.get(url, timeout=30, stream=True, headers={"User-Agent": "vic-pipeline/1.0 (+https://github.com/voxscience/vic)", "Range": "bytes=0-2879"}) as r:
                 head = next(r.iter_content(2880), b"")
             if r.status_code not in (200, 206) or (url.endswith(".fits") and head[:6] != b"SIMPLE"):
                 return False, None, f"HTTP {r.status_code} from {url.split('/')[2]}"

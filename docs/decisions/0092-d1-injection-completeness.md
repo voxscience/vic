@@ -24,3 +24,7 @@ Source: LEO-Vetter 96.2% completeness at SNR > 12 and >= 5 transits (Kunimoto et
 Reported with it: completeness by SNR bin, period and transit count; the search-only rate (found at any verdict); loss causes.
 Control: null copies matched at the drawn period must be <= 1% (chance level); otherwise the match is too lenient and D1 is void.
 Caveat fixed now: expected SNR is white-noise; Vic's red-noise SNR on the same copies is recorded so the relation can be measured.
+
+## Amendment 1 (2026-12-24 20:25 UTC, R Carter): graded by decision 0105
+D1 passes when D1a (detection at expected red-noise SNR >= 15, >= 4 transits) and D1b (vetting at measured red-noise SNR > 12,
+>= 5 transits) each have a one-sided 95% lower bound >= 90%. The mark above (expected white-noise SNR) is still reported.
